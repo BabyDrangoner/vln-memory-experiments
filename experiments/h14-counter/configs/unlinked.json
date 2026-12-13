@@ -1,0 +1,30 @@
+{
+  "method": "H14 branch comparison without explicit preview correspondence",
+  "fit": "frozen H14, CE + success ranking + squared loss on train_fit",
+  "scope": "tour",
+  "defer": true,
+  "tour_routes": true,
+  "plan_aim": true,
+  "pose_capacity": 128,
+  "steps": 15,
+  "selection": "train_dev ablation only with identical routing and cutoff",
+  "decoder": {
+    "mode": "field",
+    "temperature": 1.0,
+    "safe": true,
+    "threshold": 0.03,
+    "penalty": 0.0
+  },
+  "head_sha256": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313",
+  "training_sha256": "e661bc8550c038bd19e8a4a036093e2370d0ecb803cd8d523dabcbde4148449f",
+  "routing": "forward_complete",
+  "fork": {
+    "kind": "unlinked",
+    "threshold": 0.01,
+    "weight": 0.15,
+    "sha256": "d77deb929923e9812f4a359d97fbb99a7f54c15110409b58c0f5f4ae6819a780"
+  },
+  "fork_choice_sha256": "8ece801ecd008eeae7c4e5f16d76696e0d902a087dbcc2dabe3acabccb9ac7ec",
+  "max_forks": 2,
+  "trigger_gap": 4.0
+}

@@ -1,5 +1,11 @@
 # Memoir 实验结果
 
+## H14 岔路预演实验
+
+[2026-12-13 实验报告](20261213-h14-counter/README.md) · [结构与消融](20261213-h14-counter/method.md) · [训练和推理代码](../experiments/h14-counter/README.md)
+
+在 IR2R val_unseen 的 2,349 条指令上，单 H14 成对预演并对齐两路共同视点，取得 **83.23% SR、79.07% SPL**，较 V2 净增 14 条成功。移除显式对齐与互证后为 83.01% SR、78.84% SPL。两次均为 batch 8、seed 0 的单次完整验证。
+
 ## 世界模型导航结果对比（Table II）
 
 ![IR2R Table II。单 H14 加跨指令记忆的 t-nDTW 在已见划分为 68.11，在未见划分为 69.46。](20261130-table-ii-multiseed/table-ii.png)
