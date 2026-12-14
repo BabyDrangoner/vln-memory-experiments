@@ -1,0 +1,123 @@
+{
+  "source_sha256": "bb1010069189ef4d884d9b3279cab7e479743594b88595c0e35fb2abf4470792",
+  "owners": 33,
+  "counts": {
+    "records": 2349,
+    "panoramas": 2429,
+    "queries": 16315,
+    "edges": 12320,
+    "aim_rotations": 14464,
+    "moves": 3929,
+    "meters": 23663.321092701062,
+    "off_location_queries": 12042
+  },
+  "examples": [
+    {
+      "iid": "4592_0",
+      "physical": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037",
+          "c9b5c7e60e7c42b48598171d960ec6c4",
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "virtual": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037"
+        ],
+        [
+          "c9b5c7e60e7c42b48598171d960ec6c4"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ],
+        [
+          "a51a0e2811f342a599ae4cdb9b84ff23"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "prior_source_examples": [
+        [
+          1,
+          "2250_0",
+          5
+        ],
+        [
+          2,
+          "2250_0",
+          2
+        ]
+      ],
+      "metres": 2.965116160950103
+    },
+    {
+      "iid": "1744_2",
+      "physical": [
+        [
+          "c14db1c9fdcb4f96b202b49a91c45f14"
+        ],
+        [
+          "f1f7c280b9fe489581bc3fe0b7088468",
+          "070b40c1eeb04680a0dc335c5ea121cf"
+        ]
+      ],
+      "virtual": [
+        [
+          "c14db1c9fdcb4f96b202b49a91c45f14"
+        ],
+        [
+          "69d18f7069e44875bc6459bb25804499"
+        ],
+        [
+          "a313bf96ab8b4693b32d558920f4b4cb"
+        ],
+        [
+          "a0ee6f0d6b5545f6a17cb7385b56ca0d"
+        ],
+        [
+          "a313bf96ab8b4693b32d558920f4b4cb",
+          "fe326a17d5f44104befb9c5a8da24127"
+        ],
+        [
+          "f113a975447c4f9dbac6564c10ed67d1"
+        ],
+        [
+          "0ae9a10c4c974a6f94b251899e1c3322"
+        ],
+        [
+          "f113a975447c4f9dbac6564c10ed67d1",
+          "fe326a17d5f44104befb9c5a8da24127",
+          "a313bf96ab8b4693b32d558920f4b4cb",
+          "a0ee6f0d6b5545f6a17cb7385b56ca0d",
+          "274c722ed45e4400b519611e2ca9c200"
+        ],
+        [
+          "070b40c1eeb04680a0dc335c5ea121cf"
+        ]
+      ],
+      "prior_source_examples": [
+        [
+          1,
+          "625_2",
+          4
+        ],
+        [
+          2,
+          "4431_2",
+          6
+        ]
+      ],
+      "metres": 3.268556474996638
+    }
+  ],
+  "additional_memory_forwards": {},
+  "cross_instruction_queries": 13886
+}

@@ -1,0 +1,134 @@
+{
+  "config": {
+    "batch": 8,
+    "seed": 0,
+    "arm": "h14_cfmem",
+    "strength": 1.0,
+    "controller": "bundle.make_policy",
+    "native_config_sha256": "7078956ac33a8ce08f40e5f8e43b4cc0d75ae1a2811754952e03e540f2cc71c1",
+    "weights": {
+      "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+      "bundle_assets": {
+        "config.json": "1e3afd1ed71cbc3d9411e4e8ec5078e257005a165d52d79e2cac117330f29752",
+        "deploy.pt": "715ac30d90b0a4db3e3925086eb6bab11dacdc19de135d3ef6a0b652f8f74be8",
+        "head.pt": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313",
+        "policy.json": "a6e79e8a9af6d51b9fedfd9b13e8cd0dbabed36bad9bdd4a8e7088a2b4b05b68",
+        "teacher.pt": "7d1faa147eb7fd5df7bb9d1f34dc195cbbe56454f1c276a36cb962ea194773ca"
+      },
+      "memoir": {
+        "weights": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+        "features": "ea3142b464428771539548237826b389162818477c3952358b19be11ab33bf56",
+        "cfg": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+        "t5": "95cbda47fef2c8d2c4c75877fdada4e203a24228dbd918e3836bb8e092b9f148"
+      }
+    },
+    "max_action_len": 15,
+    "robots": 1,
+    "instruction_reset": false,
+    "policy": {
+      "method": "Paired H14 V2 previews with stepwise Memoir landmark evidence",
+      "fit": "Frozen V2 and Memoir, paired value trained on train_fit",
+      "scope": "tour",
+      "defer": true,
+      "tour_routes": true,
+      "plan_aim": true,
+      "pose_capacity": 128,
+      "steps": 15,
+      "selection": "train_dev discovery",
+      "decoder": {
+        "mode": "field",
+        "temperature": 1.0,
+        "safe": true,
+        "threshold": 0.03,
+        "penalty": 0.0
+      },
+      "head_sha256": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313",
+      "training_sha256": "e661bc8550c038bd19e8a4a036093e2370d0ecb803cd8d523dabcbde4148449f",
+      "routing": "forward_complete",
+      "max_forks": 2,
+      "trigger_gap": 4.0,
+      "crossmem": {
+        "threshold": 0.01,
+        "weight": 0.15,
+        "seed": 417,
+        "arm": "exclusive",
+        "method": "Memoir evidence conditioned paired H14 previews",
+        "train_sha": "6fea4b66dab9555dc97324411855c0395131e1fe5ce8eae24ec9358a6f926ea8",
+        "weights_sha": "715ac30d90b0a4db3e3925086eb6bab11dacdc19de135d3ef6a0b652f8f74be8",
+        "teacher": "7d1faa147eb7fd5df7bb9d1f34dc195cbbe56454f1c276a36cb962ea194773ca",
+        "world_sha": "481bc34331bad4ade200068fcb172c88849eba2086a6e8e0a1bad29b17cedb63",
+        "assets": {
+          "weights": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+          "features": "ea3142b464428771539548237826b389162818477c3952358b19be11ab33bf56",
+          "cfg": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+          "model": "9f51ed8b28a3933a9d39fbf8a5a462fada2cb8abb0d0855bbd97aadff87cc7e9",
+          "t5": "95cbda47fef2c8d2c4c75877fdada4e203a24228dbd918e3836bb8e092b9f148",
+          "ops": "74bfc00fe53a5eac253c30e399d0d3c1c810c628a541358a8fda8c3c95366bd7"
+        },
+        "code": {
+          "value.py": "fe45dd36d011878ff003d05292c43c504d947c1afb0380551bd7cc21ad5394db",
+          "paired.py": "2232d42d2c99190ff46ba6fe705b092559cbe0f0f155641582c8e953324d4d30",
+          "evidence.py": "7ffb97f07f8d04661dbf1c1d56a49412e41fc813b8171fcb23f010e187450311",
+          "cross.py": "88f159950b636b639e97c5a07be2e2204e5238f5a3cc79b3df61b11704768786",
+          "memory.py": "a827c29c4ab807ddf562ae181da9689900b66ae4c68544bfe86ab17c50fe1a07"
+        },
+        "mode": "nokey",
+        "posthoc": true
+      },
+      "crossmem_policy_sha256": "a6e79e8a9af6d51b9fedfd9b13e8cd0dbabed36bad9bdd4a8e7088a2b4b05b68",
+      "crossmem_deploy_sha256": "715ac30d90b0a4db3e3925086eb6bab11dacdc19de135d3ef6a0b652f8f74be8",
+      "assembly": "552ba85f5dab659fa126dab7b590b8b15e5216216f893fab8bb7824a72f04383",
+      "identity": {
+        "drive.py": "2c355ae83e8481abfc3fad1d31a6a1f93cb9c8f006bc3311f597b10f300f32ce",
+        "model/policy.py": "8af82e1d7c22bb56d3d3d54d015c465f078448e6bfc45cad9025b22675715fd6",
+        "model/goal.py": "5fefb345cf04f9ac2f6b2328a8abf6c15326dea0aa421a22ee7be1ef087d6168",
+        "model/signals.py": "0b4b51e5422dd64d236ec3d4750e9cf39c3c92e1a34abf5e959468c7c13dbe61",
+        "model/forks.py": "0dcbad8fab7cc60660e98ac3ee8f46713648ef464e0a39e0d785d9db24ea32ba",
+        "model/config.json": "75dc5789785513fb59e4c398c4fef95a20ae6177bef7c8de6041ea72d2759c6a",
+        "model/head.pt": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313"
+      }
+    },
+    "candidate_sources": {
+      "cmdeploy.py": "44ee1cbcd3c6d66019cbfb7d1109a0af882a85c2b9be1fcf1a42e4fb1e8cadfb",
+      "cross.py": "88f159950b636b639e97c5a07be2e2204e5238f5a3cc79b3df61b11704768786",
+      "evidence.py": "7ffb97f07f8d04661dbf1c1d56a49412e41fc813b8171fcb23f010e187450311",
+      "forks.py": "0dcbad8fab7cc60660e98ac3ee8f46713648ef464e0a39e0d785d9db24ea32ba",
+      "goal.py": "5fefb345cf04f9ac2f6b2328a8abf6c15326dea0aa421a22ee7be1ef087d6168",
+      "memory.py": "a827c29c4ab807ddf562ae181da9689900b66ae4c68544bfe86ab17c50fe1a07",
+      "paired.py": "2232d42d2c99190ff46ba6fe705b092559cbe0f0f155641582c8e953324d4d30",
+      "policy.py": "0cf0001688d8ea56f67f9d82a0b4b1d73184c06aec7ce2c05258ea4b8fac93f7",
+      "signals.py": "1e1b1aece640e90dfe72869ec29aaf666fe642d271135849ce2f9189c59a69ae",
+      "value.py": "fe45dd36d011878ff003d05292c43c504d947c1afb0380551bd7cc21ad5394db",
+      "world.py": "481bc34331bad4ade200068fcb172c88849eba2086a6e8e0a1bad29b17cedb63"
+    }
+  },
+  "config_sha256": "101a761e1005ef0137aedd8be5505446856858a0062435c211bb9f1d9c77ebe9",
+  "checkpoint_sha256": "aef9120959932ca04c6e3b208f316391e53d409e50e690523876c72989b5b7dc",
+  "code_files": {
+    "table2_evaluate.py": "dbb48eb1059e9bb37cb240a758e8c75b84cda421971e1ff4ba9773b2b4c3bdae",
+    "planner.py": "148c345d4d70c314cff783dc99ac8210bd3ab54b0a599069c9d9cfed24d7abce",
+    "expert.py": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a",
+    "iter_env.py": "29d2b54f7174643b4fd710ff443e8c959f421d68d271062f1a5cec2a78ac2b08",
+    "data_utils.py": "b57756acefa68113db8eccd404d2294ad16a60af1b43a3ff29b3a2fcf5a6d2f9",
+    "utils/data.py": "64fd1df0676331bdf61ce7422b8475a3d8625e83157ff5ef71a017a78f71b894",
+    "execution_evaluate.py": "b70670a929fc47ada80059406bba0e60500e89033a39ed7df3da67213b306c08",
+    "bundle/cmdeploy.py": "44ee1cbcd3c6d66019cbfb7d1109a0af882a85c2b9be1fcf1a42e4fb1e8cadfb",
+    "bundle/cross.py": "88f159950b636b639e97c5a07be2e2204e5238f5a3cc79b3df61b11704768786",
+    "bundle/evidence.py": "7ffb97f07f8d04661dbf1c1d56a49412e41fc813b8171fcb23f010e187450311",
+    "bundle/forks.py": "0dcbad8fab7cc60660e98ac3ee8f46713648ef464e0a39e0d785d9db24ea32ba",
+    "bundle/goal.py": "5fefb345cf04f9ac2f6b2328a8abf6c15326dea0aa421a22ee7be1ef087d6168",
+    "bundle/memory.py": "a827c29c4ab807ddf562ae181da9689900b66ae4c68544bfe86ab17c50fe1a07",
+    "bundle/paired.py": "2232d42d2c99190ff46ba6fe705b092559cbe0f0f155641582c8e953324d4d30",
+    "bundle/policy.py": "0cf0001688d8ea56f67f9d82a0b4b1d73184c06aec7ce2c05258ea4b8fac93f7",
+    "bundle/signals.py": "1e1b1aece640e90dfe72869ec29aaf666fe642d271135849ce2f9189c59a69ae",
+    "bundle/value.py": "fe45dd36d011878ff003d05292c43c504d947c1afb0380551bd7cc21ad5394db",
+    "bundle/world.py": "481bc34331bad4ade200068fcb172c88849eba2086a6e8e0a1bad29b17cedb63",
+    "runtime/vlnbert/vilmodel.py": "3c32be727aa985a2dd4fc09fa97f9af8971001de020a539920820a698b01d7db",
+    "runtime/vlnbert/drama_mamba2.py": "bfcdd66e90e39716481bfd22d615c2d070b5eeb4d8bd38a0ce6baa18760ff9c5",
+    "runtime/utils/transformer_decoder.py": "ceac90c3aca4bdd268c5f4939b9fe4c816356131033fbe4a3d38124a1eee5f25",
+    "runtime/utils/ops.py": "74bfc00fe53a5eac253c30e399d0d3c1c810c628a541358a8fda8c3c95366bd7",
+    "source/vilmodel.py": "9f51ed8b28a3933a9d39fbf8a5a462fada2cb8abb0d0855bbd97aadff87cc7e9",
+    "source/ops.py": "74bfc00fe53a5eac253c30e399d0d3c1c810c628a541358a8fda8c3c95366bd7"
+  },
+  "code_sha256": "88d0e2caece6224c41d4a526419ebf97ddff34655c19275c6e46b5a2e89c456a"
+}

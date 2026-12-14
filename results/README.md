@@ -1,5 +1,11 @@
 # Memoir 实验结果
 
+## nokey2 · 岔路预演中的跨指令记忆查询
+
+[验证结果与配对比较](20261214-h14-cfmem/README.md) · [训练与开发集消融](20261213-h14-cfmem/README.md) · [模型、训练及评测代码](../experiments/h14-cfmem/README.md)
+
+在 IR2R val_unseen 上，nokey2 成功 **1,949 / 2,349** 条，**SR 82.97%，SPL 78.79%**（batch 8，seed 0）。相比原 H14 岔路模型，救回 4 条、损失 10 条。相比 H14 加跨指令记忆基线，净增 47 条成功。开发集和本次验证的排序不同。
+
 ## H14 岔路预演实验
 
 [2026-12-13 实验报告](20261213-h14-counter/README.md) · [结构与消融](20261213-h14-counter/method.md) · [训练和推理代码](../experiments/h14-counter/README.md)

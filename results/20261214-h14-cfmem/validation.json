@@ -1,0 +1,207 @@
+{
+  "verified": {
+    "access_id": "H14CFMEM-20261214-NOKEY-B8-S0",
+    "baseline": "H14ABL-20261207-MEMORY-B8-S0",
+    "instructions": 2349,
+    "successes": 1949,
+    "metrics": {
+      "sr": 82.97147722435079,
+      "oracle_sr": 86.84546615581098,
+      "spl": 78.78980760003516,
+      "nDTW": 82.22408265300622,
+      "SDTW": 75.51405721644451,
+      "CLS": 80.47041157769019,
+      "action_steps": 1.672626649638144,
+      "steps": 5.244785014899957,
+      "lengths": 10.07378500481224,
+      "nav_error": 2.1446884191563913,
+      "oracle_error": 1.3889380813622714,
+      "t_ndtw": 69.28658161652531
+    },
+    "recovery": 79,
+    "regression": 32,
+    "delta_sr_pp": 2.0008514261387944,
+    "delta_spl_pp": 1.556283338767372,
+    "navigation_preserved_or_better": true,
+    "fewer_panorama_forwards": true,
+    "fewer_aim_commands": true,
+    "target_sr_pp": 83.970625798212,
+    "min_spl_relative": 75.3026861547361,
+    "min_spl_point": 74.73352426126779,
+    "meets_target": false,
+    "meets_percentage_point_interpretation": false,
+    "config_sha256": "101a761e1005ef0137aedd8be5505446856858a0062435c211bb9f1d9c77ebe9",
+    "code_sha256": "88d0e2caece6224c41d4a526419ebf97ddff34655c19275c6e46b5a2e89c456a",
+    "checkpoint_sha256": "aef9120959932ca04c6e3b208f316391e53d409e50e690523876c72989b5b7dc",
+    "raw": {
+      "identity.json": "dcadf711d422f5b8f7ae913a276f101ba19a1a360e42b04832a586997c7fef51",
+      "complete.json": "70cf23a9031fa9d62a3e290f60d925e1368c35057bbc6c850b2cdc4eb40f8699",
+      "episodes.jsonl": "117d8c251dfa5aefcf09a743fbc1cf9ca7c019ea0f21b99b96ad633a6319e97d",
+      "metrics.json": "1a554c3e5bdaa8a14ec298b1307205b83cc7b3d5513a0483da3f6c01982bd1ac",
+      "predictions.json": "83f6faef52770aa50c5a4c0d98e38083d84d60c6433b3daa68335eec262f5bd4",
+      "physical-timeline.jsonl.gz": "bb1010069189ef4d884d9b3279cab7e479743594b88595c0e35fb2abf4470792"
+    },
+    "timeline_audit_sha256": "b08d8a9ce1a97da89427e3095e864ac30895b5b629c4e26137482082c32629f7",
+    "tour_scores_sha256": "715e222604a59b1931ea63b7c998fa10e8112ca7cd31a674174d8fde9b333da8",
+    "vs_counter": {
+      "access_id": "H14COUNTER-20261213-FACTORED-B8-S0",
+      "recovery": 4,
+      "regression": 10,
+      "sr_pp": -0.2554278416347273,
+      "spl_pp": -0.2827773172640633
+    },
+    "vs_future": {
+      "access_id": "H14FUTURE-20261213-PATH-B8-S0",
+      "recovery": 50,
+      "regression": 68,
+      "sr_pp": -0.7662835249042104,
+      "spl_pp": -0.1501964820832029
+    },
+    "parent": "H14COUNTER-20261213-FACTORED-B8-S0",
+    "vs_counter_sr": -0.2554278416347273,
+    "vs_counter_spl": -0.2827773172640633,
+    "comparison_sha256": "540afdaa966dad0f0f82bd6c45b5aac48b9ed7be319e1e3649b327c791f63c67"
+  },
+  "plan": {
+    "seed": 0,
+    "batch": 8,
+    "n": 2349,
+    "primary": "SR",
+    "secondary": "SPL",
+    "comparisons": [
+      "H14ABL-20261207-MEMORY-B8-S0",
+      "H14COUNTER-20261213-FACTORED-B8-S0",
+      "H14FUTURE-20261213-PATH-B8-S0"
+    ],
+    "signed_changes": [
+      "recoveries",
+      "regressions",
+      "SR",
+      "SPL",
+      "path metrics"
+    ],
+    "protocol": "35ad9a69f9e82d436ba2351662e7623c93fb2851692bca3cd4bcbf7c5ae59fc2"
+  },
+  "git": {
+    "mac_base": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+    "wsl_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9",
+    "memoir": "ea7fb9066366eb2aff3eabbc87b227a567cc6b90",
+    "counter": "3ae01e353bc171b49fac0bf5ea43b19a913e12f5"
+  },
+  "code": {
+    "compare.py": "afd5c0917c836e81e95330159eba49ad5c1ea531d991b4f2349eaf6f16a1bb98",
+    "evaluate.py": "b70670a929fc47ada80059406bba0e60500e89033a39ed7df3da67213b306c08",
+    "experiment.py": "7bfb65a9d9d9f20eb62d8b469ab8edd6efa9479117a938418fa62eaf666afe8e",
+    "package.py": "537b6b51d8b2569065f2586eed8367bdbdf8414df52462282030c03cb78fad47",
+    "run.sh": "b5e22884e6c90b0cfa40c167b5eb930b826f2f38e0d2680c359ae926cc170a60"
+  },
+  "model": {
+    "policy.json": "a6e79e8a9af6d51b9fedfd9b13e8cd0dbabed36bad9bdd4a8e7088a2b4b05b68",
+    "world.py": "481bc34331bad4ade200068fcb172c88849eba2086a6e8e0a1bad29b17cedb63",
+    "signals.py": "1e1b1aece640e90dfe72869ec29aaf666fe642d271135849ce2f9189c59a69ae",
+    "cross.py": "88f159950b636b639e97c5a07be2e2204e5238f5a3cc79b3df61b11704768786",
+    "head.pt": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313",
+    "memory.py": "a827c29c4ab807ddf562ae181da9689900b66ae4c68544bfe86ab17c50fe1a07",
+    "config.json": "1e3afd1ed71cbc3d9411e4e8ec5078e257005a165d52d79e2cac117330f29752",
+    "policy.py": "0cf0001688d8ea56f67f9d82a0b4b1d73184c06aec7ce2c05258ea4b8fac93f7",
+    "teacher.pt": "7d1faa147eb7fd5df7bb9d1f34dc195cbbe56454f1c276a36cb962ea194773ca",
+    "cmdeploy.py": "44ee1cbcd3c6d66019cbfb7d1109a0af882a85c2b9be1fcf1a42e4fb1e8cadfb",
+    "deploy.pt": "715ac30d90b0a4db3e3925086eb6bab11dacdc19de135d3ef6a0b652f8f74be8",
+    "forks.py": "0dcbad8fab7cc60660e98ac3ee8f46713648ef464e0a39e0d785d9db24ea32ba",
+    "value.py": "fe45dd36d011878ff003d05292c43c504d947c1afb0380551bd7cc21ad5394db",
+    "goal.py": "5fefb345cf04f9ac2f6b2328a8abf6c15326dea0aa421a22ee7be1ef087d6168",
+    "paired.py": "2232d42d2c99190ff46ba6fe705b092559cbe0f0f155641582c8e953324d4d30",
+    "evidence.py": "7ffb97f07f8d04661dbf1c1d56a49412e41fc813b8171fcb23f010e187450311"
+  },
+  "training": {
+    "closed.json": "4036a234567266b6fd2ef13a3d65bb0a40277ad71e70152aff9f702832fda97f",
+    "training.json": "03a0d50261fcef7be2dedf3783818057bf703ff49ebdb1582fcab5df01e28b6b",
+    "replay.json": "e2d15b9584b8c753ea3431671413e47c6ad109d2cd2665decdc2f587882a72e2"
+  },
+  "weights": {
+    "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+    "bundle_assets": {
+      "config.json": "1e3afd1ed71cbc3d9411e4e8ec5078e257005a165d52d79e2cac117330f29752",
+      "deploy.pt": "715ac30d90b0a4db3e3925086eb6bab11dacdc19de135d3ef6a0b652f8f74be8",
+      "head.pt": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313",
+      "policy.json": "a6e79e8a9af6d51b9fedfd9b13e8cd0dbabed36bad9bdd4a8e7088a2b4b05b68",
+      "teacher.pt": "7d1faa147eb7fd5df7bb9d1f34dc195cbbe56454f1c276a36cb962ea194773ca"
+    },
+    "memoir": {
+      "weights": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+      "features": "ea3142b464428771539548237826b389162818477c3952358b19be11ab33bf56",
+      "cfg": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+      "t5": "95cbda47fef2c8d2c4c75877fdada4e203a24228dbd918e3836bb8e092b9f148"
+    }
+  },
+  "assets": {
+    "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+    "annotations/R2R_val_unseen_enc.json": "840569867584004223e57f196c3d6e72a3081317e5fffd338dccbea21d29f0b3",
+    "connectivity/2azQ1b91cZZ_connectivity.json": "76a3bc8ac818117334a8a31b6adad5ab65947bda27f755bdc478690b171499b8",
+    "connectivity/8194nk5LbLH_connectivity.json": "a296581317baf7ef135424ce3fa181ef722f0568d1acaa4a1be41a0ab9028e29",
+    "connectivity/EU6Fwq7SyZv_connectivity.json": "24783fe20e9cad1785097f7c079928df4fa13f62fe57c9f03539b66461fe723b",
+    "connectivity/QUCTc6BB5sX_connectivity.json": "9a981fe276f158d4df3cf9cb11a88eaba14af152608c50d8b1decdd5b0234c07",
+    "connectivity/TbHJrupSAjP_connectivity.json": "a78bdbec967ee368644a940f79fdaeb4a2922e11a477fd08471990a83eaf23f3",
+    "connectivity/X7HyMhZNoso_connectivity.json": "b1c40a2686badb0eec29e1f2c1406714a385e7563f3f1abe20e610a548e1cb2a",
+    "connectivity/Z6MFQCViBuw_connectivity.json": "2c0646677c1042939ee32bf725e98b101334bcd381ac8354277c3c98231e691c",
+    "connectivity/oLBMNvg9in8_connectivity.json": "7037419d71cf679fcd7115802c32f4b12caea3d4aea5d2dec7e21ab898ceb09b",
+    "connectivity/pLe4wQe7qrG_connectivity.json": "ae68e194ace32a82a14557ca8dc511df8d8e157bf0809a115f0169c4b6c05dfb",
+    "connectivity/x8F5xyUWy9e_connectivity.json": "86f9ebff3b183d6e31e3efa072b6f2d78317b0e175dc77206ded243bfbf82cd2",
+    "connectivity/zsNo4HB9uLZ_connectivity.json": "2b345bff1411860f5ccbbef079f8ff327c271c8ebc10947771d1cea02699d5a2"
+  },
+  "runtime": {
+    "batch_size": 8,
+    "replicas": 1,
+    "elapsed_seconds": 1030.772846006992,
+    "peak_reserved_mib": 1686.0
+  },
+  "counts": {
+    "real_panorama_acquisitions": 2429,
+    "queries": 16315,
+    "off_location_queries": 12042,
+    "pano_forwards": 7001,
+    "camera_aim_rotations": 14464,
+    "physical_edges": 12320,
+    "physical_graph_actions": 3929,
+    "head_calls": 2349,
+    "changed_stop": 659,
+    "changed_to_other_photo": 216,
+    "preview_queries": 26015,
+    "preview_forwards": 7363,
+    "preview_hits": 18652,
+    "fork_calls": 3270,
+    "pano_hits": 9314,
+    "fork_switches": 74,
+    "evictions": 3362
+  },
+  "protocol": {
+    "study": "arrival-evidence-20261003",
+    "ledger": "outputs/study-20261003/val-unseen-access-ledger.jsonl",
+    "usage_limit": {
+      "schema_version": 1,
+      "study_id": "arrival-evidence-20261003",
+      "category": "confirmatory",
+      "budget_id": "H14CFMEM-20261214-NOKEY-B8-S0",
+      "reason": "One additional full evaluation requested for the fixed train_dev-selected nokey2 policy. A prior ablation selected after exploratory development on train_dev, training only on train_fit. Freeze inference, seed 0 B8, no tuning. Compare with H14 memory, H14COUNTER and H14FUTURE. Cumulative confirmatory count advances by one. No retries or other arms.",
+      "seeds": [
+        0
+      ],
+      "splits": [
+        "val_unseen"
+      ],
+      "variants": {
+        "h14-cfmem-101a761e1005ef01": "101a761e1005ef0137aedd8be5505446856858a0062435c211bb9f1d9c77ebe9"
+      },
+      "baseline_access": "H14ABL-20261207-MEMORY-B8-S0",
+      "parent_access": "H14COUNTER-20261213-FACTORED-B8-S0",
+      "frozen_identity_sha256": "51a74ee920404fae6aa40d2f5500f39dae535cc8e28a22f42c9c26e742b2b38d",
+      "development_sha256": "b9dbf73752400d667d7f982791e446f51f7d4722c73cc7b1a3f8604e9479dacb",
+      "max_accesses": 35,
+      "max_variants": 27,
+      "max_accesses_per_variant": 1
+    },
+    "registration_sha256": "5c1265909e8e81da6d3c6f8bbce6a0f07e340600647d480592726a6d6912594a",
+    "registered_utc": "2026-12-13T16:04:12.613916+00:00",
+    "verified_sha256": "70cfba104650cc4379df0a742a38ae49b057de9f3946592cead3995461d8b6a7"
+  }
+}
