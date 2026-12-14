@@ -2,9 +2,11 @@
 
 ## nokey2 · 岔路预演中的跨指令记忆查询
 
-[验证结果与配对比较](20261214-h14-cfmem/README.md) · [训练与开发集消融](20261213-h14-cfmem/README.md) · [模型、训练及评测代码](../experiments/h14-cfmem/README.md)
+[Table II 三种子结果](20261214-nokey2-table2/README.md) · [单种子验证与配对比较](20261214-h14-cfmem/README.md) · [训练与开发集消融](20261213-h14-cfmem/README.md) · [模型、训练及评测代码](../experiments/h14-cfmem/README.md)
 
-在 IR2R val_unseen 上，nokey2 成功 **1,949 / 2,349** 条，**SR 82.97%，SPL 78.79%**（batch 8，seed 0）。相比原 H14 岔路模型，救回 4 条、损失 10 条。相比 H14 加跨指令记忆基线，净增 47 条成功。开发集和本次验证的排序不同。
+Table II 使用同一组冻结权重，在 val_seen 和 val_unseen 上分别运行评测种子 0、1、2。每个种子在 val_seen 上均成功 832/1,011 条，**SR 82.29%，SPL 75.54%**，在 val_unseen 上均成功 1,949/2,349 条，**SR 82.97%，SPL 78.79%**。与同批量的 H14 跨指令记忆版相比，val_seen 的 SR 提高 1.09 个百分点，SPL 降低 0.34 个百分点。val_unseen 的 SR 和 SPL 分别提高 2.00 和 1.56 个百分点。
+
+此前在 IR2R val_unseen 上，nokey2 成功 **1,949 / 2,349** 条，**SR 82.97%，SPL 78.79%**（batch 8，seed 0）。相比原 H14 岔路模型，救回 4 条、损失 10 条。相比 H14 加跨指令记忆基线，净增 47 条成功。开发集和本次验证的排序不同。
 
 ## H14 岔路预演实验
 
@@ -14,11 +16,11 @@
 
 ## 世界模型导航结果对比（Table II）
 
-![IR2R Table II。单 H14 加跨指令记忆的 t-nDTW 在已见划分为 68.11，在未见划分为 69.46。](20261130-table-ii-multiseed/table-ii.png)
+![IR2R Table II。ScaleVLN-H14 加 nokey2 的 SR 在已见划分为 82.29%，在未见划分为 82.97%。](20261130-table-ii-multiseed/table-ii.png)
 
 单 H14 加跨指令记忆在 val_seen 上每个 seed 均成功 821/1,011 条，平均 **SR 81.21%，SPL 75.88%**。在 val_unseen 上每个 seed 均成功 1,902/2,349 条，平均 **SR 80.97%，SPL 77.23%**。[逐 seed 指标](20261130-table-ii-multiseed/per-seed.tsv)
 
-Table II 的 H14 行按机器人实际经过的全部视点计算 t-nDTW，包括每个动作段途经的视点。三个 seed 在 val_seen 上均为 **68.11**，在 val_unseen 上均为 **69.46**。其他模型沿用原评分，跨模型比较 t-nDTW 需要统一取点规则。[复算方法、代码与逐 seed 结果](20261207-h14-memory-table2/README.md)
+Table II 的两条 H14 结果均按机器人实际经过的全部视点计算 t-nDTW，包括每个动作段途经的视点。跨指令记忆版在 val_seen 和 val_unseen 上分别为 **68.11** 和 **69.46**，nokey2 分别为 66.69 和 69.29。其他模型沿用原取点规则，因此 t-nDTW 只在两条 H14 结果间标出最优值。[复算方法、代码与逐 seed 结果](20261207-h14-memory-table2/README.md)
 
 U08 的 val_seen 平均 SR 为 73.69%，SPL 为 68.46%。val_unseen 平均 SR 为 78.29%，SPL 为 73.92%。[U08 评测报告](20261205-u08-evaluation/README.md) · [U08 代码和冻结配置](../experiments/u08/README.md)
 

@@ -2,8 +2,9 @@
   "caption": "IR2R navigation performance with persistent memory and retrieval",
   "decimals": 2,
   "notes": [
-    "The two bold H14 t-nDTW values use every visited viewpoint. Other methods use their original trajectory sampling, so cross-method ranking requires rescoring with a common rule.",
-    "The SOTA row gives the published three-run results for Memoir (GR-DUET) from Table II of Memoir v2. Bold marks the best unrounded mean for TL, NE, nDTW, SR and SPL among our three-seed evaluations.",
+    "For t-nDTW, bold compares only the two ScaleVLN-H14 rows. Both include every visited viewpoint. Other methods retain their original trajectory sampling.",
+    "The SOTA row reports Memoir (GR-DUET) results from Table II of Memoir v2. For TL, NE, nDTW, SR and SPL, bold marks the best unrounded mean among our three-seed evaluations.",
+    "Val Seen NE rounds to 2.13 m for both H14 models. The means are 2.1317 m for nokey2 and 2.1338 m for cross-instruction memory alone.",
     "Our evaluations cover 1,011 Seen or 2,349 Unseen instructions per seed. Values with ± give the mean and sample SD across seeds 0, 1 and 2 for each fixed model. TL and NE are in meters. Other metrics use a 0–100 scale.",
     "P is the retrieval cap. The post-trained 2 × 512 model uses P = 20. Other Memoir variants in this table use P = 10.",
     "The 2 × 512 pair shares pretraining step 1,000, selected by world-model loss on train_dev. The 4 × 768 pair shares the final pretraining checkpoint at step 5,000.",
@@ -11,7 +12,7 @@
     "The four models labeled “World model pretraining only” use the author’s IR2R policy and encoders with five imagination steps. Hybrid uses pretraining step 5,000. Loop uses step 3,000, selected by val_unseen SR across five checkpoints.",
     "Hybrid uses three Mamba-2 layers and one causal attention layer at width 768. Loop applies the shared attention layer twice (R = 2).",
     "U08 combines the Loop policy at step 6,004 and its E8 STOP adapter with the author’s TSSM policy at step 9,501, using five imagination steps.",
-    "H14 uses the frozen ScaleVLN-H14 policy with panorama memory retained across instructions within each tour."
+    "Both models use frozen ScaleVLN-H14 and retain panoramas across instructions within a tour. At each preview step, nokey2 attends to past panoramas unique to the candidate route."
   ],
   "rows": [
     {
@@ -633,7 +634,7 @@
         {
           "value": 2.133793229357024,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 80.69333393989582,
@@ -643,7 +644,7 @@
         {
           "value": 81.20672601384767,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 75.88002705684993,
@@ -660,7 +661,7 @@
         {
           "value": 10.217099022139305,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 2.0902787291922427,
@@ -675,17 +676,85 @@
         {
           "value": 80.970625798212,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 77.23352426126779,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 69.46411513748214,
           "std": 0.0,
           "bold": true
+        }
+      ]
+    },
+    {
+      "method": "ScaleVLN-H14 + nokey2\n(route-conditioned memory)",
+      "group_before": false,
+      "seen": [
+        {
+          "value": 12.650982823118259,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 2.131666276891033,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 79.76598356933286,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 82.29475766567754,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 75.54096773353514,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 66.69161746289876,
+          "std": 0.0,
+          "bold": false
+        }
+      ],
+      "unseen": [
+        {
+          "value": 10.07378500481224,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 2.1446884191563913,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 82.22408265300622,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 82.97147722435079,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 78.78980760003516,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 69.28658161652531,
+          "std": 0.0,
+          "bold": false
         }
       ]
     }
@@ -701,7 +770,8 @@
       "Memoir + Hybrid\n(World model pretraining only)": "results/memoir/20261124-author-policy-pretrain-world-swap/report.json",
       "Memoir + Loop (R = 2)\n(World model pretraining only)": "results/memoir/20261129-loop-best3000-validation/README.md",
       "ScaleVLN-H14\n+ cross-instruction memory": "../20261207-h14-memory-table2/metrics.json",
-      "Memoir U08 (Loop + TSSM)": "u08-metrics.json"
+      "Memoir U08 (Loop + TSSM)": "u08-metrics.json",
+      "ScaleVLN-H14 + nokey2\n(route-conditioned memory)": "../20261214-nokey2-table2/metrics.json"
     }
   },
   "addition_provenance": {
@@ -781,5 +851,22 @@
       "per_seed_tsv_id": "h14_memory",
       "reported_t_ndtw_field": "regrouping_each_viewpoint_as_a_segment"
     }
+  },
+  "nokey2_provenance": {
+    "source_table_revision": "33ccaf26076cf172a7688f8e9627d179817afea0",
+    "source_table": "results/20261130-table-ii-multiseed/table-ii.json",
+    "metrics_sha256": "7ba0f6c3fa940f1c8844d14d4f073471c17b86c9bcae2cb5da19410d0d547b9b",
+    "per_seed_tsv_id": "nokey2",
+    "training_seed": 417,
+    "evaluation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "batch_size": 4,
+    "checkpoint_sha256": "aef9120959932ca04c6e3b208f316391e53d409e50e690523876c72989b5b7dc",
+    "code_sha256": "60d1e6e59106f165cf95eb6b4ae54c59edf2045b5f7e0eeed3fb2fda711581f4",
+    "reported_t_ndtw_field": "t_ndtw",
+    "tour_metric": "all physical viewpoints, weighted by instructions per tour"
   }
 }

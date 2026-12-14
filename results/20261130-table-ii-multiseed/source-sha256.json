@@ -34,5 +34,7 @@
   "../20261205-u08-batch-quality/summary.json": "a3b9255ae53d3f8736f8cbb82c4ef2c5ae602d74ed59d9d16e49a30dd9302805",
   "../20261205-u08-batch-quality/protocol.json": "45bf743d90da4db1def3c745346cd0a973ada03b3886364fb93094ed80fcf72e",
   "../20261207-h14-memory-table2/metrics.json": "5cc25a16c4feb24c72f075f9849276347c6fd1bd194a04f97c47cee651cbb1bd",
-  "../20261207-h14-memory-table2/tour-rescore-three-seeds.json": "0c3e63049d59b3ac6371651d95490ebfd8f7612d0968d4299c88d3739ccb2d4c"
+  "../20261207-h14-memory-table2/tour-rescore-three-seeds.json": "0c3e63049d59b3ac6371651d95490ebfd8f7612d0968d4299c88d3739ccb2d4c",
+  "../20261214-nokey2-table2/metrics.json": "7ba0f6c3fa940f1c8844d14d4f073471c17b86c9bcae2cb5da19410d0d547b9b",
+  "../20261214-nokey2-table2/per-seed.tsv": "6120503dd5fe965ff73b2ec43d65212ea12d9e60c88c0e494e71670c8a88949d"
 }

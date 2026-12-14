@@ -4,11 +4,13 @@
 
 ## World-model comparison (Table II)
 
-![IR2R Table II. H14 with cross-instruction memory scores 68.11 t-nDTW on Val Seen and 69.46 on Val Unseen.](results/20261130-table-ii-multiseed/table-ii.png)
+![IR2R Table II. ScaleVLN-H14 with nokey2 reaches 82.29% SR on Val Seen and 82.97% on Val Unseen.](results/20261130-table-ii-multiseed/table-ii.png)
 
-Across seeds 0, 1, and 2, H14 with cross-instruction memory averages **81.21% SR and 75.88% SPL** on Val Seen and **80.97% SR and 77.23% SPL** on Val Unseen. U08 averages 73.69% SR and 68.46% SPL on Val Seen and 78.29% SR and 73.92% SPL on Val Unseen. [Full table](results/20261130-table-ii-multiseed/table-ii.md) · [Per-seed results](results/20261130-table-ii-multiseed/per-seed.tsv) · [U08 code](experiments/u08/README.md)
+**ScaleVLN-H14 + nokey2** averages **82.29% SR and 75.54% SPL** on Val Seen and **82.97% SR and 78.79% SPL** on Val Unseen. With the same frozen weights, evaluation seeds 0, 1, and 2 produced identical predictions per instruction. Compared with cross-instruction memory alone, nokey2 adds 11 successes on Val Seen and 47 on Val Unseen. [Three-seed results](results/20261214-nokey2-table2/README.md) · [Model and training code](experiments/h14-cfmem/README.md)
 
-Table II reports H14 t-nDTW using every viewpoint the robot visited, including intermediate viewpoints within a movement segment. Each seed scores **68.11 on Val Seen** and **69.46 on Val Unseen**. The other methods retain their original scores, so a t-nDTW ranking requires rescoring their trajectories with the same rule. [Scoring code and per-seed results](results/20261207-h14-memory-table2/README.md)
+H14 with cross-instruction memory averages **81.21% SR and 75.88% SPL** on Val Seen and **80.97% SR and 77.23% SPL** on Val Unseen. U08 averages 73.69% SR and 68.46% SPL on Val Seen and 78.29% SR and 73.92% SPL on Val Unseen. [Full table](results/20261130-table-ii-multiseed/table-ii.md) · [Per-seed results](results/20261130-table-ii-multiseed/per-seed.tsv) · [U08 code](experiments/u08/README.md)
+
+Both H14 rows use every visited viewpoint for t-nDTW, including intermediate viewpoints within each movement segment. The memory baseline scores **68.11** on Val Seen and **69.46** on Val Unseen. The corresponding scores for nokey2 are 66.69 and 69.29. Boldface in these columns compares only the H14 rows because the other methods retain their original trajectory sampling. [Scoring code and per-seed results](results/20261207-h14-memory-table2/README.md)
 
 The [single-H14 navigation code](experiments/h14-memory/README.md) adds a cross-instruction panorama cache to frozen ScaleVLN-H14. The memory-only configuration achieved 80.97% SR and 77.23% SPL on IR2R val_unseen (2,349 instructions, batch 8, seed 0). [Configuration and evaluated source hashes](experiments/h14-memory/release.json)
 

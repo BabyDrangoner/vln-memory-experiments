@@ -1,6 +1,6 @@
 # nokey2 · H14 预演中的逐步记忆查询
 
-[完整验证](../../results/20261214-h14-cfmem/README.md) · [训练与消融](../../results/20261213-h14-cfmem/README.md) · [模型配置](deploy/config.json) · [评测身份](release/identity.json)
+[Table II 三种子验证](../../results/20261214-nokey2-table2/README.md) · [单种子验证](../../results/20261214-h14-cfmem/README.md) · [训练与消融](../../results/20261213-h14-cfmem/README.md) · [模型配置](deploy/config.json) · [评测身份](release/identity.json)
 
 这版模型在 [H14COUNTER](../h14-counter/README.md) 的两条候选路线中，让每一步的 GRU 状态查询本侧独有的历史全景。训练时使用地标头的先验分数。部署时将该分数移除，保留 TSSM 粗检索、共享键值、同视点偏置和空槽。训练权重沿用 `exclusive`、seed 417，推理配置为 [mode=nokey](deploy/policy.json)。
 
@@ -9,7 +9,7 @@
 | train_dev，两个开发组闭环 | 934 / 963 | 96.99% | 94.82% | +1 |
 | val_unseen，batch 8，seed 0 | 1,949 / 2,349 | 82.97% | 78.79% | −6 |
 
-开发阶段检视回放后选定 nokey2。正式验证使用一组冻结权重和一个评测种子。三种子回放只用于开发。
+开发阶段检视回放后选定 nokey2。上表的 val_unseen 结果来自首次单种子验证。后续 Table II 评测沿用同一组冻结权重，以 batch 4 在 val_seen 和 val_unseen 上分别运行评测种子 0、1、2。
 
 ## 快速核验
 
