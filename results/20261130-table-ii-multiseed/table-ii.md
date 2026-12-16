@@ -12,13 +12,13 @@ IR2R navigation performance with persistent memory and retrieval
 | Memoir + Loop (R = 2)<br>(World model pretraining only) | 12.15 ± 0.01 | 2.95 ± 0.02 | 74.05 ± 0.06 | 72.96 ± 0.11 | 66.79 ± 0.19 | 61.91 ± 0.13 | 10.29 ± 0.04 | 2.56 ± 0.02 | 78.76 ± 0.07 | 77.32 ± 0.36 | 72.92 ± 0.25 | 65.96 ± 0.24 |
 | Memoir U08 (Loop + TSSM) | 11.63 ± 0.05 | 2.97 ± 0.02 | 74.85 ± 0.20 | 73.69 ± 0.20 | 68.46 ± 0.18 | 62.77 ± 0.19 | 10.35 ± 0.03 | 2.50 ± 0.02 | 79.59 ± 0.15 | 78.29 ± 0.33 | 73.92 ± 0.26 | 66.20 ± 0.41 |
 | ScaleVLN-H14<br>+ cross-instruction memory | 12.43 ± 0.00 | 2.13 ± 0.00 | **80.69 ± 0.00** | 81.21 ± 0.00 | **75.88 ± 0.00** | **68.11 ± 0.00** | 10.22 ± 0.00 | **2.09 ± 0.00** | **82.94 ± 0.00** | 80.97 ± 0.00 | 77.23 ± 0.00 | **69.46 ± 0.00** |
-| ScaleVLN-H14 + nokey2<br>(route-conditioned memory) | 12.65 ± 0.00 | **2.13 ± 0.00** | 79.77 ± 0.00 | **82.29 ± 0.00** | 75.54 ± 0.00 | 66.69 ± 0.00 | **10.07 ± 0.00** | 2.14 ± 0.00 | 82.22 ± 0.00 | **82.97 ± 0.00** | **78.79 ± 0.00** | 69.29 ± 0.00 |
+| H14-RCMA | 12.65 ± 0.00 | **2.13 ± 0.00** | 79.77 ± 0.00 | **82.29 ± 0.00** | 75.54 ± 0.00 | 66.69 ± 0.00 | **10.07 ± 0.00** | 2.14 ± 0.00 | 82.22 ± 0.00 | **82.97 ± 0.00** | **78.79 ± 0.00** | 69.29 ± 0.00 |
 
 For t-nDTW, bold compares only the two ScaleVLN-H14 rows. Both include every visited viewpoint. Other methods retain their original trajectory sampling.
 
 The SOTA row reports Memoir (GR-DUET) results from Table II of Memoir v2. For TL, NE, nDTW, SR and SPL, bold marks the best unrounded mean among our three-seed evaluations.
 
-Val Seen NE rounds to 2.13 m for both H14 models. The means are 2.1317 m for nokey2 and 2.1338 m for cross-instruction memory alone.
+Val Seen NE rounds to 2.13 m for both H14 models. The means are 2.1317 m for H14-RCMA and 2.1338 m for cross-instruction memory alone.
 
 Our evaluations cover 1,011 Seen or 2,349 Unseen instructions per seed. Values with ± give the mean and sample SD across seeds 0, 1 and 2 for each fixed model. TL and NE are in meters. Other metrics use a 0–100 scale.
 
@@ -34,4 +34,4 @@ Hybrid uses three Mamba-2 layers and one causal attention layer at width 768. Lo
 
 U08 combines the Loop policy at step 6,004 and its E8 STOP adapter with the author’s TSSM policy at step 9,501, using five imagination steps.
 
-Both models use frozen ScaleVLN-H14 and retain panoramas across instructions within a tour. At each preview step, nokey2 attends to past panoramas unique to the candidate route.
+Both H14 models use frozen ScaleVLN-H14 with cross-instruction memory. H14-RCMA applies Route-Conditioned Memory Attention to panoramas unique to each candidate route.

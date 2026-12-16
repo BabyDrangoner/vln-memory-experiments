@@ -1,4 +1,6 @@
-# nokey2 在 IR2R 两个验证划分的三种子结果
+# H14-RCMA 在 IR2R 两个验证划分的三种子结果
+
+H14-RCMA 采用路线条件化记忆注意力（Route-Conditioned Memory Attention）。原始评测记录和 Table II 逐种子文件沿用实验标识 `nokey2`。
 
 RTX 4060 Laptop GPU，每个划分以 batch 4 独立评测 seed 0、1、2。使用同一组冻结权重，训练种子为 417。每次从空的巡游记忆开始。
 

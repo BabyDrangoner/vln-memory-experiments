@@ -1,19 +1,21 @@
-# nokey2 · H14 预演中的逐步记忆查询
+# H14-RCMA · 路线条件化记忆注意力
 
 [Table II 三种子验证](../../results/20261214-nokey2-table2/README.md) · [单种子验证](../../results/20261214-h14-cfmem/README.md) · [训练与消融](../../results/20261213-h14-cfmem/README.md) · [模型配置](deploy/config.json) · [评测身份](release/identity.json)
 
-这版模型在 [H14COUNTER](../h14-counter/README.md) 的两条候选路线中，让每一步的 GRU 状态查询本侧独有的历史全景。训练时使用地标头的先验分数。部署时将该分数移除，保留 TSSM 粗检索、共享键值、同视点偏置和空槽。训练权重沿用 `exclusive`、seed 417，推理配置为 [mode=nokey](deploy/policy.json)。
+H14-RCMA 在 [H14COUNTER](../h14-counter/README.md) 的岔路预演中加入路线条件化记忆注意力（Route-Conditioned Memory Attention）。每条路线用当前预演步的 GRU 隐状态查询本路线独有的历史全景，再与另一条路线对齐并比较。
+
+原实验目录和逐种子数据中的 `nokey2` 对应 H14-RCMA。训练时使用地标头的先验分数。部署时将该分数移除，保留 TSSM 粗检索、共享键值、同视点偏置和空槽。训练权重沿用 `exclusive`、seed 417，推理配置为 [mode=nokey](deploy/policy.json)。
 
 | 数据划分 | 成功数 | SR | SPL | 相对 H14COUNTER 的成功数变化 |
 |---|---:|---:|---:|---:|
 | train_dev，两个开发组闭环 | 934 / 963 | 96.99% | 94.82% | +1 |
 | val_unseen，batch 8，seed 0 | 1,949 / 2,349 | 82.97% | 78.79% | −6 |
 
-开发阶段检视回放后选定 nokey2。上表的 val_unseen 结果来自首次单种子验证。后续 Table II 评测沿用同一组冻结权重，以 batch 4 在 val_seen 和 val_unseen 上分别运行评测种子 0、1、2。
+开发阶段检视回放后选定 H14-RCMA。上表的 val_unseen 结果来自首次单种子验证。后续 Table II 评测沿用同一组冻结权重，以 batch 4 在 val_seen 和 val_unseen 上分别运行评测种子 0、1、2。
 
 ## 快速核验
 
-在 Memoir 仓库根目录运行。第一条命令只依赖 Python 3.11 以上的标准库，核对训练源码、部署身份、配置与小型结果。第二条需要 PyTorch 和 NumPy，检查独有视点掩码、空槽恒等性、关闭先验、交换对称性等性质。两条命令均不需要数据集、GPU 或权重。
+在本仓库根目录运行。第一条命令只依赖 Python 3.11 以上的标准库，核对训练源码、部署身份、配置与小型结果。第二条需要 PyTorch 和 NumPy，检查独有视点掩码、空槽恒等性、关闭先验、交换对称性等性质。两条命令均不需要数据集、GPU 或权重。
 
 ```bash
 E=experiments/h14-cfmem
@@ -84,11 +86,11 @@ python "$E/release/run.py" compare --archives "$ARCHIVE_ROOT"
 | live1 | `bash roll.sh exclusive` | 冻结 seed 417，在线重建记忆与路线 |
 | shuffle1 | `bash roll.sh shuffle` | 相同初始权重，寻址后按视点哈希循环替换值 |
 | fit3 | `bash go.sh refine.py` | 冻结各自 off 基座的方向修正，四组三种子 |
-| nokey2 | `bash nokey.sh` | 探索性闭环，复用 fit1 的部署权重，去掉旧检索优势 |
+| `nokey2` | `bash nokey.sh` | 探索性闭环，复用 fit1 的部署权重，去掉旧检索优势 |
 | fit4 | `bash go.sh retrain.py` | 三种子从训练阶段就去掉旧检索优势 |
 
 原始闭环脚本依赖 H14COUNTER 实验目录中的原始控制器和驱动 SHA。运行已发布的模型可直接使用上方的便携入口。`diagnostic.py` 只接受原始 fit1 的冻结哈希。新训练请记录新的 SHA 和实验身份。
 
-闭环还需 `live.py`、`cmdeploy.py`、`paired.py`、`value.py`、`memory.py`、`cross.py`、`evidence.py`，nokey2 另需 `diagnostic.py`。读回上一版的驱动和策略骨架前核对 SHA，运行前冻结组装后的文件。早期 fit2 输入遍历错误和 nokey1 组装时的路径类型错误均发生在实际训练或导航开始前，修正后另起目录，未用其结果。WSL 磁盘空间检查沿用 1.2 GB 下限。
+闭环还需 `live.py`、`cmdeploy.py`、`paired.py`、`value.py`、`memory.py`、`cross.py`、`evidence.py`，`nokey2` 目录另需 `diagnostic.py`。读回上一版的驱动和策略骨架前核对 SHA，运行前冻结组装后的文件。早期 fit2 输入遍历错误和 nokey1 组装时的路径类型错误均发生在实际训练或导航开始前，修正后另起目录，未用其结果。WSL 磁盘空间检查沿用 1.2 GB 下限。
 
 本机分析在全新输出目录中依次执行 `replay.py discovery`、`replay.py confirm <discovery 输出的 SHA>`、`recheck.py`、`controls.py` 和 `diagnose.py`。第一次回放另记录 discovery 的阈值扫描，闭环始终采用预设固定门槛。每次使用一个指令的原历史，第一处改道后直接结算对应真实续跑。回放不能重建后续指令收到的不同记忆池。完整闭环由 `audit.py` 逐条检查拍摄时钟、历史来源、分支合法性、动作、物理路径、计费里程与成功结果。`cases.py` 汇总闭环成败发生变化的指令。分析脚本锁定本次归档 SHA，复现实验需使用自己新冻结的身份。

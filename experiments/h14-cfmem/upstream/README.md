@@ -1,4 +1,4 @@
-# nokey2 的上游特征与地标头
+# H14-RCMA 的上游特征与地标头
 
 这些脚本从 [H14 成对续跑](../../h14-counter/README.md) 生成 [路线比较器](../prepare.py) 所需的冻结输入。训练用 `clean hard natural mid more` 五组 `train_fit` 轨迹。`discovery` 和 `confirm` 属于 `train_dev`，只用于开发。此流程不访问正式验证集。
 
