@@ -1,0 +1,108 @@
+{
+  "source_sha256": "b79d1a62fdc6d9f0728d0205639ab081c89802b7ff071502c3794c6060d6f6cd",
+  "owners": 33,
+  "counts": {
+    "records": 2349,
+    "panoramas": 2432,
+    "queries": 16482,
+    "edges": 12304,
+    "aim_rotations": 14449,
+    "moves": 3872,
+    "meters": 23645.750586784477,
+    "off_location_queries": 12193
+  },
+  "examples": [
+    {
+      "iid": "654_1",
+      "physical": [
+        [
+          "6a684349231f4d70bdefe2ee645eeda8"
+        ],
+        [
+          "c59b85476c9d4423b98e1cbfd010f4c5",
+          "b244d47e223c4650af7577f24936d6c3"
+        ]
+      ],
+      "virtual": [
+        [
+          "6a684349231f4d70bdefe2ee645eeda8"
+        ],
+        [
+          "c59b85476c9d4423b98e1cbfd010f4c5"
+        ],
+        [
+          "b244d47e223c4650af7577f24936d6c3"
+        ],
+        [
+          "9103ed6320424ea183c7943bfceb678b"
+        ],
+        [
+          "4da3647985964f649ca240574cb0d32c"
+        ],
+        [
+          "9103ed6320424ea183c7943bfceb678b",
+          "b244d47e223c4650af7577f24936d6c3"
+        ]
+      ],
+      "prior_source_examples": [
+        [
+          1,
+          "4089_1",
+          4
+        ],
+        [
+          2,
+          "4089_1",
+          2
+        ]
+      ],
+      "metres": 2.949959227035233
+    },
+    {
+      "iid": "6550_1",
+      "physical": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037",
+          "c9b5c7e60e7c42b48598171d960ec6c4",
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "virtual": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037"
+        ],
+        [
+          "c9b5c7e60e7c42b48598171d960ec6c4"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ],
+        [
+          "a51a0e2811f342a599ae4cdb9b84ff23"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "prior_source_examples": [
+        [
+          1,
+          "2250_1",
+          8
+        ],
+        [
+          2,
+          "2250_1",
+          2
+        ]
+      ],
+      "metres": 2.965116160950103
+    }
+  ]
+}

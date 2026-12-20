@@ -1,0 +1,28 @@
+{
+  "id": "routeformer-sap5-20261221",
+  "local_date": "2026-12-21",
+  "access_id": "RTS5-20261221-VU-B8-S0",
+  "variant_id": "routeformer-sap5-7bb0cb31b5f37959",
+  "authorization_basis": "User requested the Route Transformer replacing all three SAP heads on RTX 4060 with a full batch-8 val_unseen evaluation.",
+  "evidence": "Stage 3 training on train_fit, frozen train_dev selection step-cover at epoch 4. Discovery 395/411, confirm 536/552. Zero calls to the three original heads.",
+  "previous_max_variants": 35,
+  "revised_max_variants": 36,
+  "previous_derived_max_accesses": 105,
+  "revised_derived_max_accesses": 108,
+  "usage_before_revision": {
+    "pilot_accesses": 50,
+    "pilot_variants": 35
+  },
+  "new_authorized_attempts": 1,
+  "scope": "One full val_unseen B8 seed-zero development evaluation. No additional checkpoint, retry or tuning. Prior access history preserved.",
+  "ledger_before_revision_sha256": "324d462b9b40594f90bf63d605cf7a6db4d7cd8935f54ea4bd3f09b04e916843",
+  "study_before_revision_file_sha256": "e0e87f66d63f584d274783f725be28753fbd28235b9b273c1905eeccc4ae8377",
+  "method_file_sha256": "9f20e0e2aa1da0de8a009cb46f8a0b5cec92ab259c22d3358af6c01139733a3f",
+  "frozen_identity_sha256": "263762eac55aa42efe801aac3639f2ffc4bb0ba7ffa1b989f4ef85c5f5774c07",
+  "development_sha256": "26932d28c114b7f5c16d320f7f1905193b134cb18ce62c39fbabe7ad726a8765",
+  "controller_sha256": "ba128cf2e928cb31a1c680326ae35b8ef0158e68f20771ad7d82cdecda5a1f2b",
+  "plan_sha256": "77a84c5f4f0e2448c607588217874aad4f011274a595d4126efe91f9c71da856",
+  "config_sha256": "7bb0cb31b5f379590a812e0a67d06f140e934cb8bd385ea16ab0624b389df2f1",
+  "code_sha256": "c52baa3322b04a51b4250a9c6048b138451b68a5e62ddc7804c92bd055802b2b",
+  "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+}

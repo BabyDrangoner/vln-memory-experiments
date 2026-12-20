@@ -1,5 +1,11 @@
 # Memoir 实验结果
 
+## H14-Route Transformer · 全动作打分与区域停点
+
+[Table II 三种子结果](20261221-routeformer-sap5-table2/README.md) · [训练消融](20261221-routeformer-sap5/ablation.md) · [batch 8 开发验证](20261221-routeformer-sap5/README.md) · [模型与训练代码](../experiments/route-transformer/README.md)
+
+评测种子 0、1、2 使用同一检查点。每个种子在 val_seen 上成功 **829/1,011** 条，SR/SPL 为 **82.00% / 75.66%**，在 val_unseen 上成功 **1,950/2,349** 条，SR/SPL 为 **83.01% / 79.02%**。两个划分的批量均为 4。三个 H14 原动作头全程零调用。
+
 ## RouteFormer · 三层双路线解码器
 
 [训练与开发集消融](20261219-routeformer/training.md) · [单种子验证与配对比较](20261219-routeformer/README.md) · [模型与复核代码](../experiments/routeformer/README.md) · [分色架构图](../experiments/routeformer/figure/routeformer.pdf)

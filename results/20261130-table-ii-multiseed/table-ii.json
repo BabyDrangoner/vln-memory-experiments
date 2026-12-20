@@ -2,9 +2,9 @@
   "caption": "IR2R navigation performance with persistent memory and retrieval",
   "decimals": 2,
   "notes": [
-    "For t-nDTW, bold compares only the two ScaleVLN-H14 rows. Both include every visited viewpoint. Other methods retain their original trajectory sampling.",
+    "For t-nDTW, bold compares the three H14 rows that include every visited viewpoint. Other methods retain their original trajectory sampling.",
     "The SOTA row reports Memoir (GR-DUET) results from Table II of Memoir v2. For TL, NE, nDTW, SR and SPL, bold marks the best unrounded mean among our three-seed evaluations.",
-    "Val Seen NE rounds to 2.13 m for both H14 models. The means are 2.1317 m for H14-RCMA and 2.1338 m for cross-instruction memory alone.",
+    "Val Seen NE rounds to 2.13 m (2.1317 m for H14-RCMA, 2.1338 m for the memory baseline). Val Unseen TL rounds to 10.07 m (10.0663 m for H14-Route Transformer, 10.0738 m for H14-RCMA).",
     "Our evaluations cover 1,011 Seen or 2,349 Unseen instructions per seed. Values with ± give the mean and sample SD across seeds 0, 1 and 2 for each fixed model. TL and NE are in meters. Other metrics use a 0–100 scale.",
     "P is the retrieval cap. The post-trained 2 × 512 model uses P = 20. Other Memoir variants in this table use P = 10.",
     "The 2 × 512 pair shares pretraining step 1,000, selected by world-model loss on train_dev. The 4 × 768 pair shares the final pretraining checkpoint at step 5,000.",
@@ -12,7 +12,7 @@
     "The four models labeled “World model pretraining only” use the author’s IR2R policy and encoders with five imagination steps. Hybrid uses pretraining step 5,000. Loop uses step 3,000, selected by val_unseen SR across five checkpoints.",
     "Hybrid uses three Mamba-2 layers and one causal attention layer at width 768. Loop applies the shared attention layer twice (R = 2).",
     "U08 combines the Loop policy at step 6,004 and its E8 STOP adapter with the author’s TSSM policy at step 9,501, using five imagination steps.",
-    "Both H14 models use frozen ScaleVLN-H14 with cross-instruction memory. H14-RCMA applies Route-Conditioned Memory Attention to panoramas unique to each candidate route."
+    "All three H14 methods use frozen ScaleVLN-H14 encoders and cross-instruction memory. H14-RCMA uses Route-Conditioned Memory Attention. H14-Route Transformer replaces all three action heads and selects a stopping point by predicted target coverage."
   ],
   "rows": [
     {
@@ -729,7 +729,7 @@
         {
           "value": 10.07378500481224,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 2.1446884191563913,
@@ -744,15 +744,83 @@
         {
           "value": 82.97147722435079,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 78.78980760003516,
           "std": 0.0,
-          "bold": true
+          "bold": false
         },
         {
           "value": 69.28658161652531,
+          "std": 0.0,
+          "bold": false
+        }
+      ]
+    },
+    {
+      "method": "H14-Route Transformer",
+      "group_before": false,
+      "seen": [
+        {
+          "value": 12.593576067401099,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 2.148277552054941,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 80.27964301111159,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 81.99802176063304,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 75.65857358337195,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 67.74330028101396,
+          "std": 0.0,
+          "bold": false
+        }
+      ],
+      "unseen": [
+        {
+          "value": 10.06630501561509,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 2.1504652866959884,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 82.37871999402125,
+          "std": 0.0,
+          "bold": false
+        },
+        {
+          "value": 83.01404853128992,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 79.02399652303987,
+          "std": 0.0,
+          "bold": true
+        },
+        {
+          "value": 69.04221272322671,
           "std": 0.0,
           "bold": false
         }
@@ -771,7 +839,8 @@
       "Memoir + Loop (R = 2)\n(World model pretraining only)": "results/memoir/20261129-loop-best3000-validation/README.md",
       "ScaleVLN-H14\n+ cross-instruction memory": "../20261207-h14-memory-table2/metrics.json",
       "Memoir U08 (Loop + TSSM)": "u08-metrics.json",
-      "H14-RCMA": "../20261214-nokey2-table2/metrics.json"
+      "H14-RCMA": "../20261214-nokey2-table2/metrics.json",
+      "H14-Route Transformer": "../20261221-routeformer-sap5-table2/metrics.json"
     }
   },
   "addition_provenance": {
@@ -869,5 +938,22 @@
     "reported_t_ndtw_field": "t_ndtw",
     "tour_metric": "all physical viewpoints, weighted by instructions per tour",
     "display_name": "H14-RCMA"
+  },
+  "route_transformer_provenance": {
+    "display_name": "H14-Route Transformer",
+    "per_seed_tsv_id": "h14_route_transformer",
+    "recipe": "step-cover",
+    "training_seed": 417,
+    "evaluation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "batch_size": 4,
+    "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b",
+    "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+    "metrics_sha256": "865bb2a28724ccd92d675776316dde1fb7091d96f082c3a231afb8b75e752993",
+    "reported_t_ndtw_field": "t_ndtw",
+    "tour_metric": "all physical viewpoints, weighted by instructions per tour"
   }
 }

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "access_id": "RTS5-20261221-VU-B8-S0",
+  "recorded_utc": "2026-12-20T18:48:34.756786+00:00",
+  "event": "completed",
+  "metrics": {
+    "sr": 83.01404853128992,
+    "oracle_sr": 86.54746700723712,
+    "spl": 79.02399652303987,
+    "nDTW": 82.37871999402125,
+    "SDTW": 75.85751660766924,
+    "CLS": 80.56884376409589,
+    "action_steps": 1.6483610046828439,
+    "steps": 5.237973605789698,
+    "lengths": 10.06630501561509,
+    "nav_error": 2.1504652866959884,
+    "oracle_error": 1.4013888590456538,
+    "t_ndtw": 69.04221272322671
+  },
+  "resources": {
+    "elapsed_seconds": 420.6705586809985,
+    "peak_reserved_mib": 834.0,
+    "batch_size": 8,
+    "replicas": 1
+  },
+  "decision": "Full frozen Stage 3 development evaluation on RTX 4060. No selection or fitting on val_unseen.",
+  "report": "verified.json",
+  "report_sha256": "256b2fe0a8894f6872d327aea95ed6b641e160cfd321a0f187c1f6594ea82608",
+  "error": null
+}

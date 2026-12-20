@@ -1,0 +1,79 @@
+{
+  "split": "val_unseen",
+  "n": 2349,
+  "successes": 1950,
+  "metrics": {
+    "sr": 83.01404853128992,
+    "oracle_sr": 86.54746700723712,
+    "spl": 79.02399652303987,
+    "nDTW": 82.37871999402125,
+    "SDTW": 75.85751660766924,
+    "CLS": 80.56884376409589,
+    "action_steps": 1.6483610046828439,
+    "steps": 5.237973605789698,
+    "lengths": 10.06630501561509,
+    "nav_error": 2.1504652866959884,
+    "oracle_error": 1.4013888590456538,
+    "t_ndtw": 69.04221272322671
+  },
+  "houses": 11,
+  "tour_count": 33,
+  "member_ids_sha256": "c9125d50ace83677c689d4e4687437b16c37b871ab1f35efdc34ea675174b306",
+  "tour_scores_sha256": "13b472d20eda033cccad3841d4ec6d2382fa705749a2794af58a3b44eba8ceba",
+  "tour_weight": "instruction_count",
+  "trajectory": "all physical viewpoints",
+  "access_id": "RTS5-20261221-VU-B8-S0",
+  "seed": 0,
+  "batch": 8,
+  "instructions": 2349,
+  "stage": 3,
+  "epoch": 4,
+  "arm": "routeformer_sap5",
+  "selected": "step-cover",
+  "decoder": {
+    "mode": "cover",
+    "temperature": 2.5,
+    "cost": 0.03,
+    "threshold": 0.07
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "physical_counts": {
+    "real_panorama_acquisitions": 2432,
+    "queries": 16482,
+    "off_location_queries": 12193,
+    "camera_aim_rotations": 14449,
+    "physical_graph_actions": 3872,
+    "physical_edges": 12304
+  },
+  "execution_order_sha256": "8bfdc06fdd7a15756d054eb8ad526d5b2150a9714fc56674edb68e49b68a5814",
+  "old_head_calls": {
+    "global_sap_head": 0,
+    "local_sap_head": 0,
+    "sap_fuse_linear": 0
+  },
+  "route_calls": 16482,
+  "cross_instruction_queries": 14050,
+  "raw": {
+    "identity.json": "6bb691bab3c2de77b5146f9a74beb7e60ec4ad774d8baa5d5da9b847f0169856",
+    "predictions.json": "f2879fc913c479bb603efdcb5521f025cea243949d150bf26357fc545e62c359",
+    "metrics.json": "6ca745af6ae2820896c6d4163ded3ed716b704cd61d6f4e939a0ae8a9c9e2ec3",
+    "complete.json": "ab0b2c8cb8f4ed001822fe99f635bb063035545bd64242c136b6bba7c553fac5",
+    "episodes.jsonl": "365231fcd1a90db6b727bca08d91816d9a600e2f4f233cae396fec019fa3f9c9",
+    "physical-timeline.jsonl.gz": "b79d1a62fdc6d9f0728d0205639ab081c89802b7ff071502c3794c6060d6f6cd"
+  },
+  "resources": {
+    "elapsed_seconds": 420.6705586809985,
+    "peak_reserved_mib": 834.0,
+    "batch_size": 8,
+    "replicas": 1
+  },
+  "timeline_audit_sha256": "0635f05ca5dbf8a1081ac11c1577e3315536c899291bdb27bfc2aea59e8deb39",
+  "verification": {
+    "verify_scores.py": "21edbc25cceb4478a4a411d68cafd4476713b1226b90e955fd580b262775cc32",
+    "settle.py": "6c5fa0c48c9d56ee0b822e83a564c373a6e10727724fd125c041e0de6563d827"
+  },
+  "physical_auditor_sha256": "220aa5e353cf17ca6e9249e521ae75f7f276a5355e11019dbd55e33a217ae4a0",
+  "config_sha256": "7bb0cb31b5f379590a812e0a67d06f140e934cb8bd385ea16ab0624b389df2f1",
+  "code_sha256": "c52baa3322b04a51b4250a9c6048b138451b68a5e62ddc7804c92bd055802b2b",
+  "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+}

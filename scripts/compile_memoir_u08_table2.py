@@ -1,4 +1,4 @@
-"""Assemble the fixed U08 Table II rows from audited runs and archived predictions."""
+"""Compile the archived U08 results or extend Table II with the audited Route Transformer."""
 
 import argparse
 import csv
@@ -8,6 +8,7 @@ import io
 import json
 import math
 from pathlib import Path
+import re
 from statistics import mean, stdev
 
 import networkx as nx
@@ -26,6 +27,16 @@ GROUPS = {
     "seen_b4": ("val_seen", 4, [0, 1, 2]),
     "unseen_b2": ("val_unseen", 2, [0, 1, 2]),
     "unseen_b8": ("val_unseen", 8, [0]),
+}
+TABLE_DIR = "20261130-table-ii-multiseed"
+ROUTE_DIR = "20261221-routeformer-sap5-table2"
+ROUTE_NAME = "H14-Route Transformer"
+ROUTE_ID = "h14_route_transformer"
+ROUTE_FIELDS = {**METRIC_FIELDS, "t-nDTW": "t_ndtw"}
+H14_NAMES = {
+    "ScaleVLN-H14\n+ cross-instruction memory": "the memory baseline",
+    "H14-RCMA": "H14-RCMA",
+    ROUTE_NAME: ROUTE_NAME,
 }
 
 
@@ -269,6 +280,122 @@ def publish(data, template, destination):
     (destination / "per-seed.tsv").write_bytes(before + extra.getvalue().encode() + after)
 
 
+def route_runs(report, per_seed):
+    """Cross-check all six B4 results, keeping full precision for ranking and sample SD."""
+    require(report["batch"] == 4 and report["seeds"] == [0, 1, 2], "Unexpected B4 protocol")
+    counts = {"val_seen": 1011, "val_unseen": UNSEEN_COUNT}
+    expected = [(split, seed) for split in counts for seed in report["seeds"]]
+    runs = {(r["split"], r["seed"]): r for r in report["runs"]}
+    records = list(csv.DictReader(per_seed, delimiter="\t"))
+    rows = {(r["split"], int(r["seed"])): r for r in records}
+    require(len(report["runs"]) == len(records) == len(expected)
+            and set(expected) == runs.keys() == rows.keys(), "Missing or duplicate split/seed")
+    for field in ("checkpoint_sha256", "code_sha256"):
+        hashes = {r[field] for r in runs.values()}
+        require(len(hashes) == 1 and re.fullmatch("[0-9a-f]{64}", next(iter(hashes))),
+                f"Inconsistent Route Transformer {field}")
+
+    samples = {}
+    for key in expected:
+        split = key[0]
+        r, line = runs[key], rows[key]
+        require(r["batch"] == int(line["batch"]) == 4
+                and r["instructions"] == int(line["instructions"]) == counts[split]
+                and r["successes"] == int(line["successes"]), f"Run size mismatch for {key}")
+        require(r["trajectory"] == "all physical viewpoints" and r["tour_weight"] == "instruction_count",
+                f"Unexpected tour scoring for {key}")
+        values = {name: r["metrics"][field] for name, field in ROUTE_FIELDS.items()}
+        for name, value in values.items():
+            require(math.isfinite(value) and value >= 0 and (name in ("TL", "NE") or value <= 100)
+                    and math.isclose(value, float(line[name]), rel_tol=0, abs_tol=1e-12),
+                    f"Invalid or inconsistent {name} for {key}")
+        require(math.isclose(values["SR"], 100 * r["successes"] / counts[split], rel_tol=0, abs_tol=1e-10)
+                and values["SPL"] <= values["SR"] + 1e-10, f"Inconsistent success metrics for {key}")
+        samples[key] = values
+    return samples
+
+
+def rank_table(rows, decimals):
+    """Apply the existing column rules to means before display rounding."""
+    evaluated = [row for row in rows if row["method"] != "SOTA"]
+    h14 = [row for row in evaluated if row["method"] in H14_NAMES]
+    require({r["method"] for r in h14} == H14_NAMES.keys(), "Missing H14 baseline")
+    ties = []
+    for split in ("seen", "unseen"):
+        for i, metric in enumerate(METRIC_FIELDS):
+            group = h14 if metric == "t-nDTW" else evaluated
+            optimum = min if metric in ("TL", "NE") else max
+            best = optimum(row[split][i]["value"] for row in group)
+            for row in evaluated:
+                row[split][i]["bold"] = row in group and row[split][i]["value"] == best
+            # Explain rounded ties with previous H14 results in the table notes.
+            close = [(r[split][i]["value"], H14_NAMES[r["method"]]) for r in h14
+                     if round(r[split][i]["value"], decimals) == round(best, decimals)]
+            if len({value for value, _ in close}) > 1:
+                units = " m" if metric in ("TL", "NE") else ""
+                details = ", ".join(f"{value:.4f}{units} for {name}" for value, name in sorted(close))
+                ties.append(f"Val {split.title()} {metric} rounds to {best:.{decimals}f}{units} "
+                            f"({details}).")
+    return " ".join(ties)
+
+
+def publish_route_transformer(reports, destination):
+    source = reports / TABLE_DIR
+    folder = reports / ROUTE_DIR
+    report = read_json(folder / "metrics.json")
+    with (folder / "per-seed.tsv").open(encoding="utf-8", newline="") as f:
+        samples = route_runs(report, f)
+
+    table = read_json(source / "table-ii.json")
+    table["rows"] = [r for r in table["rows"] if r["method"] != ROUTE_NAME]
+    row = {"method": ROUTE_NAME, "group_before": False}
+    for split in ("seen", "unseen"):
+        row[split] = []
+        for metric in METRIC_FIELDS:
+            values = [samples["val_" + split, seed][metric] for seed in report["seeds"]]
+            row[split].append({"value": mean(values), "std": stdev(values)})
+    table["rows"].append(row)
+    ties = rank_table(table["rows"], table["decimals"])
+    notes = table["notes"]
+    notes[0] = ("For t-nDTW, bold compares the three H14 rows that include every visited viewpoint. "
+                "Other methods retain their original trajectory sampling.")
+    require("H14" in notes[-1], "Missing Table II note about H14")
+    if notes[2].startswith("Val ") and "rounds to" in notes[2]:
+        del notes[2]
+    if ties:
+        notes.insert(2, ties)
+    notes[-1] = ("All three H14 methods use frozen ScaleVLN-H14 encoders and cross-instruction memory. "
+                 "H14-RCMA uses Route-Conditioned Memory Attention. H14-Route Transformer replaces all "
+                 "three action heads and selects a stopping point by predicted target coverage.")
+
+    hashes = read_json(source / "source-sha256.json")
+    prefix = f"../{ROUTE_DIR}/"
+    for name in ("metrics.json", "per-seed.tsv"):
+        hashes[prefix + name] = sha256(folder / name)
+    table["sources"]["experiments"][ROUTE_NAME] = prefix + "metrics.json"
+    first = report["runs"][0]
+    table["route_transformer_provenance"] = {
+        "display_name": ROUTE_NAME, "per_seed_tsv_id": ROUTE_ID, "recipe": "step-cover",
+        "training_seed": 417, "evaluation_seeds": report["seeds"], "batch_size": report["batch"],
+        "checkpoint_sha256": first["checkpoint_sha256"], "code_sha256": first["code_sha256"],
+        "metrics_sha256": hashes[prefix + "metrics.json"], "reported_t_ndtw_field": "t_ndtw",
+        "tour_metric": "all physical viewpoints, weighted by instructions per tour",
+    }
+    lines = (source / "per-seed.tsv").read_bytes().splitlines(keepends=True)
+    require(lines[0].decode().split() == ["model", "split", "evaluation_seed", *METRIC_FIELDS],
+            "Unexpected Table II TSV schema")
+    previous = b"".join(line for line in lines if line.split(b"\t", 1)[0] != ROUTE_ID.encode())
+    extra = io.StringIO()
+    writer = csv.writer(extra, delimiter="\t", lineterminator="\n")
+    for (split, seed), values in samples.items():
+        writer.writerow([ROUTE_ID, split, seed, *values.values()])
+    destination.mkdir(parents=True, exist_ok=True)
+    for name, data in (("table-ii.json", table), ("source-sha256.json", hashes)):
+        text = json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2)
+        (destination / name).write_text(text + "\n", encoding="utf-8")
+    (destination / "per-seed.tsv").write_bytes(previous.rstrip(b"\r\n") + b"\n" + extra.getvalue().encode())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -284,12 +411,17 @@ def main():
         "--output", type=Path, required=True, help="Destination for the JSON and TSV"
     )
     parser.add_argument("--template", type=Path, help="Existing per-seed.tsv to extend")
+    parser.add_argument("--route-transformer", action="store_true",
+                        help="Update the full Table II from the six published B4 runs")
     args = parser.parse_args()
 
     project = args.project.resolve()
     reports = project / "results"
     if (reports / "memoir").is_dir():
         reports = reports / "memoir"
+    if args.route_transformer:
+        publish_route_transformer(reports, args.output)
+        return
     outputs = args.outputs or project / "outputs"
     assets = args.assets or outputs / "memoir-colab-20261119/assets/datasets/R2R"
     existing = args.output / "per-seed.tsv"

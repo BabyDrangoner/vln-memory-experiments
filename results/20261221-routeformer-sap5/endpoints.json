@@ -1,0 +1,30 @@
+{
+  "groups": {
+    "same_queries_no_shift": {
+      "n": 1752,
+      "rescued": 2,
+      "lost": 0,
+      "same_native_as_baseline": 1748
+    },
+    "different_queries_no_shift": {
+      "n": 175,
+      "rescued": 14,
+      "lost": 12,
+      "same_native_as_baseline": 106
+    },
+    "same_queries_shift": {
+      "n": 362,
+      "rescued": 49,
+      "lost": 4,
+      "same_native_as_baseline": 360
+    },
+    "different_queries_shift": {
+      "n": 60,
+      "rescued": 7,
+      "lost": 5,
+      "same_native_as_baseline": 24
+    }
+  },
+  "owners": 33,
+  "criterion": "Ordered queried viewpoint and heading pairs. Shift denotes a decoder change against the current policy native STOP. Descriptive only."
+}

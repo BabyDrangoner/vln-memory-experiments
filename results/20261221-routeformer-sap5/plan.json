@@ -1,0 +1,68 @@
+{
+  "identity": {
+    "config": {
+      "batch": 8,
+      "seed": 0,
+      "arm": "routeformer_sap5",
+      "controller": "all-action-stage3-retrained",
+      "stage": 3,
+      "epoch": 4,
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "recipe": "step-cover",
+      "native_config_sha256": "7078956ac33a8ce08f40e5f8e43b4cc0d75ae1a2811754952e03e540f2cc71c1",
+      "weights": {
+        "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "route": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713"
+      },
+      "max_action_len": 15,
+      "robots": 1,
+      "instruction_reset": false,
+      "old_heads": false,
+      "training_manifest_sha256": "8ccd5139e88036a4840b8842f297158824db34a75925a225a084c3b1d6dea1e0"
+    },
+    "config_sha256": "7bb0cb31b5f379590a812e0a67d06f140e934cb8bd385ea16ab0624b389df2f1",
+    "code_sha256": "c52baa3322b04a51b4250a9c6048b138451b68a5e62ddc7804c92bd055802b2b",
+    "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b",
+    "code_files": {
+      "src/formal/b8.py": "b0f1241674bb627707afa719d3e37ee8cfcdb439bf6d6d0eaf52a9a06c9717bd",
+      "lab/terminal.py": "3c66779d22e642c9953cd8add4c4ac36ff5fac3e0109547a7dad2d72ee98543d",
+      "scale/planner.py": "148c345d4d70c314cff783dc99ac8210bd3ab54b0a599069c9d9cfed24d7abce",
+      "scale/expert.py": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a",
+      "scale/online.py": "417beaa12519d368d3beff6e154bf4455c2abefa54a780a2f3d4f98bdbc590b3",
+      "Memoir/nav_src/envs/r2r/iter_env.py": "29d2b54f7174643b4fd710ff443e8c959f421d68d271062f1a5cec2a78ac2b08",
+      "Memoir/nav_src/envs/r2r/data_utils.py": "b57756acefa68113db8eccd404d2294ad16a60af1b43a3ff29b3a2fcf5a6d2f9",
+      "Memoir/nav_src/envs/eval_utils.py": "088269040a0272a48141757239737f7d6a2a353e2e995c016b4e588934b9dacf",
+      "Memoir/utils/data.py": "64fd1df0676331bdf61ce7422b8475a3d8625e83157ff5ef71a017a78f71b894",
+      "src/model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+      "src/collector.py": "f9d34979ce351b972eee2b3c7824d35b342d10e0fba3a60ffecea85e3c30649a",
+      "src/evaluate.py": "748c83167d77beee6242445a8388da95b279231ad6594b22da04e6d07147b41a",
+      "src/env.py": "552fa55374a32f455becb71f0dcb1052910a9c55378eb6477f92468e68943138",
+      "src/roster.json": "9e196f2f993188d4078a51c48580bf4e23d4ef2db88b6cde0ba46510d246ae7d"
+    }
+  },
+  "runs": {
+    "val_unseen": {
+      "access_id": "RTS5-20261221-VU-B8-S0",
+      "count": 2349
+    }
+  },
+  "study_before": "e0e87f66d63f584d274783f725be28753fbd28235b9b273c1905eeccc4ae8377",
+  "ledger_before": "324d462b9b40594f90bf63d605cf7a6db4d7cd8935f54ea4bd3f09b04e916843",
+  "development_sha256": "26932d28c114b7f5c16d320f7f1905193b134cb18ce62c39fbabe7ad726a8765",
+  "base_commit": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+  "selection": "step-cover",
+  "decoder": {
+    "mode": "cover",
+    "temperature": 2.5,
+    "cost": 0.03,
+    "threshold": 0.07
+  },
+  "epoch": 4,
+  "controller_sha256": "ba128cf2e928cb31a1c680326ae35b8ef0158e68f20771ad7d82cdecda5a1f2b",
+  "protocol": "One ordered IR2R val_unseen development evaluation, seed 0, batch 8. Use all physical viewpoints for tour nDTW. Freeze the policy before evaluation."
+}

@@ -1,0 +1,115 @@
+{
+  "baseline": "H14-RCMA",
+  "source_sha256": "7ba0f6c3fa940f1c8844d14d4f073471c17b86c9bcae2cb5da19410d0d547b9b",
+  "comparison": "Route Transformer minus H14-RCMA. Same evaluation split, assets, execution order and seed.",
+  "runs": [
+    {
+      "split": "val_seen",
+      "seed": 0,
+      "baseline": "H14CFMEM-T2-20261214-VS-B4-S0",
+      "current": "RTS5-T2-20261221-VS-B4-S0",
+      "recovered": 12,
+      "lost": 15,
+      "net": -3,
+      "delta": {
+        "TL": -0.05740675571716025,
+        "NE": 0.016611275163908257,
+        "nDTW": 0.5136594417787279,
+        "SR": -0.29673590504449976,
+        "SPL": 0.11760584983680644,
+        "t-nDTW": 1.0516828181151965
+      },
+      "execution_order_sha256": "7f79eb06dd143eae7a6b1cc41c38990d5eec240278a27bda3a3a735eb44ff6b1"
+    },
+    {
+      "split": "val_seen",
+      "seed": 1,
+      "baseline": "H14CFMEM-T2-20261214-VS-B4-S1",
+      "current": "RTS5-T2-20261221-VS-B4-S1",
+      "recovered": 12,
+      "lost": 15,
+      "net": -3,
+      "delta": {
+        "TL": -0.05740675571716025,
+        "NE": 0.016611275163908257,
+        "nDTW": 0.5136594417787279,
+        "SR": -0.29673590504449976,
+        "SPL": 0.11760584983680644,
+        "t-nDTW": 1.0516828181151965
+      },
+      "execution_order_sha256": "878a86d5935b43255df5952b6ceac8bfa81015a0e281a519d86e0643a71f4f0f"
+    },
+    {
+      "split": "val_seen",
+      "seed": 2,
+      "baseline": "H14CFMEM-T2-20261214-VS-B4-S2",
+      "current": "RTS5-T2-20261221-VS-B4-S2",
+      "recovered": 12,
+      "lost": 15,
+      "net": -3,
+      "delta": {
+        "TL": -0.05740675571716025,
+        "NE": 0.016611275163908257,
+        "nDTW": 0.5136594417787279,
+        "SR": -0.29673590504449976,
+        "SPL": 0.11760584983680644,
+        "t-nDTW": 1.0516828181151965
+      },
+      "execution_order_sha256": "add04fa47dc10adb5c442e68b094d50b826e2d3f71ccc5adab497a8f966644a9"
+    },
+    {
+      "split": "val_unseen",
+      "seed": 0,
+      "baseline": "H14CFMEM-T2-20261214-VU-B4-S0",
+      "current": "RTS5-T2-20261221-VU-B4-S0",
+      "recovered": 49,
+      "lost": 48,
+      "net": 1,
+      "delta": {
+        "TL": -0.007479989197150871,
+        "NE": 0.005776867539597053,
+        "nDTW": 0.15463734101503235,
+        "SR": 0.04257130693912359,
+        "SPL": 0.23418892300470873,
+        "t-nDTW": -0.24436889329859923
+      },
+      "execution_order_sha256": "80c679c8cd492505d70069d8ca955670a15774a0657c7aff7896e15aa99e6a0f"
+    },
+    {
+      "split": "val_unseen",
+      "seed": 1,
+      "baseline": "H14CFMEM-T2-20261214-VU-B4-S1",
+      "current": "RTS5-T2-20261221-VU-B4-S1",
+      "recovered": 49,
+      "lost": 48,
+      "net": 1,
+      "delta": {
+        "TL": -0.007479989197150871,
+        "NE": 0.005776867539597053,
+        "nDTW": 0.15463734101503235,
+        "SR": 0.04257130693912359,
+        "SPL": 0.23418892300470873,
+        "t-nDTW": -0.24436889329859923
+      },
+      "execution_order_sha256": "ba027b22b5c9f8d6b81537c4ef47fbb407174f67f5a9c3de49ca77c379ec62e7"
+    },
+    {
+      "split": "val_unseen",
+      "seed": 2,
+      "baseline": "H14CFMEM-T2-20261214-VU-B4-S2",
+      "current": "RTS5-T2-20261221-VU-B4-S2",
+      "recovered": 49,
+      "lost": 48,
+      "net": 1,
+      "delta": {
+        "TL": -0.007479989197150871,
+        "NE": 0.005776867539597053,
+        "nDTW": 0.15463734101503235,
+        "SR": 0.04257130693912359,
+        "SPL": 0.23418892300470873,
+        "t-nDTW": -0.24436889329859923
+      },
+      "execution_order_sha256": "5ee66b3b364c13e47527813961bfb0d4f5cbcba74c74e9385f4095b13089740c"
+    }
+  ]
+}

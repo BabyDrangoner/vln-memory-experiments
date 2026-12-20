@@ -1,0 +1,608 @@
+{
+  "plan": {
+    "base": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+    "weights": {
+      "step": {
+        "mode": "step",
+        "epoch": 4,
+        "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+        "peak_MiB": 3404.0
+      },
+      "temporal": {
+        "mode": "temporal",
+        "epoch": 4,
+        "checkpoint": "4bdbc042538f8a786e4e6c617c9c7350c9e94a57e37888e029d5a9eb55633da4",
+        "peak_MiB": 3404.0
+      },
+      "region": {
+        "mode": "region",
+        "epoch": 4,
+        "checkpoint": "4e0066b23c7f6eecfaa0ca7597cde9a117f173fd6b717e022a9ec71adb01edf3",
+        "peak_MiB": 3404.0
+      }
+    },
+    "decoders": [
+      {
+        "mode": "native"
+      },
+      {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      }
+    ],
+    "limit": 0,
+    "torch": "2.5.1+cu121",
+    "h14": {
+      "external_assets": {
+        "assets/h14-weights/duet_vit-h14_ft_best_val_unseen": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "assets/h14-features/clip_vit-h14_mp3d_original.hdf5": "7b0ae9641aa5926082a76da510d1fe33fb26e93e2eb0338f40867bf31bfc8799",
+        "expert.py": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a",
+        "online.py": "417beaa12519d368d3beff6e154bf4455c2abefa54a780a2f3d4f98bdbc590b3",
+        "bert-config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+        "map_nav_src/models/vilmodel.py": "313ead190800aa11277aa3549c56e9d0b63b09f678620940766bfadbf698d8ca",
+        "map_nav_src/models/ops.py": "54abfd78b3172113a5ff34730b61b3d107b2606cad2316f59209e6fc78416be8",
+        "map_nav_src/models/graph_utils.py": "efa87875995af9c37420634d749c2291cc184fa766f5019cfbe7183d553f1095",
+        "map_nav_src/models/transformer.py": "cb128fb8b505fff29b9d4b1f09f7b9383020db49e3e9ee933506a42fd4848cca"
+      },
+      "model": "ScaleVLN DUET CLIP ViT-h14",
+      "feature_dim": 1024,
+      "model_epoch": 42501,
+      "tensor_count": 423,
+      "upstream_revision": "3bdff0da2216066cade2e7923c4ad0b5c36d6592",
+      "release_revision": "8ef638db28d49184e23ad3edf8aa5281fd8db7e3",
+      "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "criterion": "Among trained weights with SPL >= 97.5% of base-native, highest discovery successes then SPL then first",
+    "sources": {
+      "lab/develop.py": "7a7d4fded47d0b1c110991e63a2010b03e265e554b3c85b7099b7775412848c2",
+      "lab/terminal.py": "3c66779d22e642c9953cd8add4c4ac36ff5fac3e0109547a7dad2d72ee98543d",
+      "lab/replay.py": "566a8f6dc1b6064a70551ab1e8fe47c04cee1ec1c9b4ae4d28c997721a57d6d2",
+      "scale/planner.py": "148c345d4d70c314cff783dc99ac8210bd3ab54b0a599069c9d9cfed24d7abce",
+      "src/evaluate.py": "748c83167d77beee6242445a8388da95b279231ad6594b22da04e6d07147b41a",
+      "src/env.py": "552fa55374a32f455becb71f0dcb1052910a9c55378eb6477f92468e68943138",
+      "lab/capture.py": "288110ad986cec0df41e76778d24d5cd0131674988db899a5f71d1609821c068"
+    }
+  },
+  "selection": {
+    "selected": "step-cover",
+    "decoder": {
+      "mode": "cover",
+      "temperature": 2.5,
+      "cost": 0.03,
+      "threshold": 0.07
+    },
+    "epoch": 4,
+    "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+    "discovery": {
+      "label": "step-cover",
+      "mode": "step",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+      "epoch": 4,
+      "n": 411,
+      "successes": 395,
+      "sr": 96.10705596107056,
+      "spl": 94.09103227241425,
+      "ne": 0.6180256697001115,
+      "queries": 2569,
+      "recalls": 2128,
+      "head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "route_calls": 2569,
+      "parity_steps": 0,
+      "max_logit_error": 0.0,
+      "changed_stop": 44,
+      "elapsed_s": 31.15616011619568
+    },
+    "confirm": {
+      "label": "step-cover",
+      "mode": "step",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+      "epoch": 4,
+      "n": 552,
+      "successes": 536,
+      "sr": 97.10144927536231,
+      "spl": 95.54126782032718,
+      "ne": 0.5699204741471013,
+      "queries": 3408,
+      "recalls": 2792,
+      "head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "route_calls": 3408,
+      "parity_steps": 0,
+      "max_logit_error": 0.0,
+      "changed_stop": 74,
+      "elapsed_s": 38.741716384887695
+    },
+    "base_git": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+    "plan_sha": "e199360b959938d77e3404637274b6edbe1f9d5d006d41d56d762be050dae298",
+    "freeze_sha": "37aa0e4fcb9f4fd510b915706a69bdc15265c599957f21d55767b3ce8ad40e3a"
+  },
+  "discovery": {
+    "metrics": {
+      "base-native": {
+        "label": "base-native",
+        "mode": "base",
+        "decoder": {
+          "mode": "native"
+        },
+        "checkpoint": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+        "epoch": 8,
+        "n": 411,
+        "successes": 389,
+        "sr": 94.64720194647202,
+        "spl": 92.7513111859244,
+        "ne": 0.4944485905776226,
+        "queries": 2568,
+        "recalls": 2127,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2568,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 0,
+        "elapsed_s": 65.03532767295837
+      },
+      "base-cover": {
+        "label": "base-cover",
+        "mode": "base",
+        "decoder": {
+          "mode": "cover",
+          "temperature": 2.5,
+          "cost": 0.03,
+          "threshold": 0.07
+        },
+        "checkpoint": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+        "epoch": 8,
+        "n": 411,
+        "successes": 395,
+        "sr": 96.10705596107056,
+        "spl": 94.1702868708644,
+        "ne": 0.5925461601148616,
+        "queries": 2568,
+        "recalls": 2127,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2568,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 41,
+        "elapsed_s": 30.418322801589966
+      },
+      "step-native": {
+        "label": "step-native",
+        "mode": "step",
+        "decoder": {
+          "mode": "native"
+        },
+        "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+        "epoch": 4,
+        "n": 411,
+        "successes": 388,
+        "sr": 94.40389294403893,
+        "spl": 92.57174144342238,
+        "ne": 0.5182417432657603,
+        "queries": 2569,
+        "recalls": 2128,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2569,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 0,
+        "elapsed_s": 36.63666129112244
+      },
+      "step-cover": {
+        "label": "step-cover",
+        "mode": "step",
+        "decoder": {
+          "mode": "cover",
+          "temperature": 2.5,
+          "cost": 0.03,
+          "threshold": 0.07
+        },
+        "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+        "epoch": 4,
+        "n": 411,
+        "successes": 395,
+        "sr": 96.10705596107056,
+        "spl": 94.09103227241425,
+        "ne": 0.6180256697001115,
+        "queries": 2569,
+        "recalls": 2128,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2569,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 44,
+        "elapsed_s": 31.15616011619568
+      },
+      "temporal-native": {
+        "label": "temporal-native",
+        "mode": "temporal",
+        "decoder": {
+          "mode": "native"
+        },
+        "checkpoint": "4bdbc042538f8a786e4e6c617c9c7350c9e94a57e37888e029d5a9eb55633da4",
+        "epoch": 4,
+        "n": 411,
+        "successes": 389,
+        "sr": 94.64720194647202,
+        "spl": 92.76037677814065,
+        "ne": 0.4981318199276725,
+        "queries": 2563,
+        "recalls": 2122,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2563,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 0,
+        "elapsed_s": 35.38137483596802
+      },
+      "temporal-cover": {
+        "label": "temporal-cover",
+        "mode": "temporal",
+        "decoder": {
+          "mode": "cover",
+          "temperature": 2.5,
+          "cost": 0.03,
+          "threshold": 0.07
+        },
+        "checkpoint": "4bdbc042538f8a786e4e6c617c9c7350c9e94a57e37888e029d5a9eb55633da4",
+        "epoch": 4,
+        "n": 411,
+        "successes": 394,
+        "sr": 95.86374695863746,
+        "spl": 93.9360434606476,
+        "ne": 0.6146393978068481,
+        "queries": 2563,
+        "recalls": 2122,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2563,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 43,
+        "elapsed_s": 31.021551370620728
+      },
+      "region-native": {
+        "label": "region-native",
+        "mode": "region",
+        "decoder": {
+          "mode": "native"
+        },
+        "checkpoint": "4e0066b23c7f6eecfaa0ca7597cde9a117f173fd6b717e022a9ec71adb01edf3",
+        "epoch": 4,
+        "n": 411,
+        "successes": 390,
+        "sr": 94.8905109489051,
+        "spl": 92.88001270516187,
+        "ne": 0.502854622512185,
+        "queries": 2570,
+        "recalls": 2129,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2570,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 0,
+        "elapsed_s": 34.32667279243469
+      },
+      "region-cover": {
+        "label": "region-cover",
+        "mode": "region",
+        "decoder": {
+          "mode": "cover",
+          "temperature": 2.5,
+          "cost": 0.03,
+          "threshold": 0.07
+        },
+        "checkpoint": "4e0066b23c7f6eecfaa0ca7597cde9a117f173fd6b717e022a9ec71adb01edf3",
+        "epoch": 4,
+        "n": 411,
+        "successes": 394,
+        "sr": 95.86374695863746,
+        "spl": 93.81237038523572,
+        "ne": 0.6138345633422241,
+        "queries": 2570,
+        "recalls": 2129,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2570,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 40,
+        "elapsed_s": 33.531980991363525
+      }
+    },
+    "vs_base": {
+      "base-native": {
+        "n": 411,
+        "rescued": 0,
+        "lost": 0,
+        "delta_sr_pp": 0.0,
+        "delta_spl_pp": 0.0
+      },
+      "base-cover": {
+        "n": 411,
+        "rescued": 6,
+        "lost": 0,
+        "delta_sr_pp": 1.4598540145985401,
+        "delta_spl_pp": 1.4189756849400519
+      },
+      "step-native": {
+        "n": 411,
+        "rescued": 0,
+        "lost": 1,
+        "delta_sr_pp": -0.24330900243309003,
+        "delta_spl_pp": -0.17956974250197177
+      },
+      "step-cover": {
+        "n": 411,
+        "rescued": 6,
+        "lost": 0,
+        "delta_sr_pp": 1.4598540145985401,
+        "delta_spl_pp": 1.3397210864899103
+      },
+      "temporal-native": {
+        "n": 411,
+        "rescued": 0,
+        "lost": 0,
+        "delta_sr_pp": 0.0,
+        "delta_spl_pp": 0.00906559221628711
+      },
+      "temporal-cover": {
+        "n": 411,
+        "rescued": 5,
+        "lost": 0,
+        "delta_sr_pp": 1.2165450121654502,
+        "delta_spl_pp": 1.184732274723249
+      },
+      "region-native": {
+        "n": 411,
+        "rescued": 1,
+        "lost": 0,
+        "delta_sr_pp": 0.24330900243309003,
+        "delta_spl_pp": 0.12870151923750262
+      },
+      "region-cover": {
+        "n": 411,
+        "rescued": 5,
+        "lost": 0,
+        "delta_sr_pp": 1.2165450121654502,
+        "delta_spl_pp": 1.0610591993113745
+      }
+    },
+    "training_only": {
+      "n": 411,
+      "rescued": 0,
+      "lost": 1,
+      "delta_sr_pp": -0.24330900243309003,
+      "delta_spl_pp": -0.17956974250197177
+    },
+    "training_under_cover": {
+      "n": 411,
+      "rescued": 0,
+      "lost": 0,
+      "delta_sr_pp": 0.0,
+      "delta_spl_pp": -0.07925459845014175
+    },
+    "decoding_only": {
+      "n": 411,
+      "rescued": 7,
+      "lost": 0,
+      "delta_sr_pp": 1.70316301703163,
+      "delta_spl_pp": 1.5192908289918818
+    }
+  },
+  "confirm": {
+    "metrics": {
+      "base-native": {
+        "label": "base-native",
+        "mode": "base",
+        "decoder": {
+          "mode": "native"
+        },
+        "checkpoint": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+        "epoch": 8,
+        "n": 552,
+        "successes": 533,
+        "sr": 96.55797101449275,
+        "spl": 95.09295589451725,
+        "ne": 0.4215751200905179,
+        "queries": 3416,
+        "recalls": 2797,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 3416,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 0,
+        "elapsed_s": 100.01276683807373
+      },
+      "base-cover": {
+        "label": "base-cover",
+        "mode": "base",
+        "decoder": {
+          "mode": "cover",
+          "temperature": 2.5,
+          "cost": 0.03,
+          "threshold": 0.07
+        },
+        "checkpoint": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+        "epoch": 8,
+        "n": 552,
+        "successes": 537,
+        "sr": 97.28260869565217,
+        "spl": 95.76572229564988,
+        "ne": 0.5304093345665615,
+        "queries": 3416,
+        "recalls": 2797,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 3416,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 65,
+        "elapsed_s": 38.728763580322266
+      },
+      "step-native": {
+        "label": "step-native",
+        "mode": "step",
+        "decoder": {
+          "mode": "native"
+        },
+        "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+        "epoch": 4,
+        "n": 552,
+        "successes": 534,
+        "sr": 96.73913043478261,
+        "spl": 95.15320714192129,
+        "ne": 0.42776379375713053,
+        "queries": 3408,
+        "recalls": 2792,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 3408,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 0,
+        "elapsed_s": 39.106037855148315
+      },
+      "step-cover": {
+        "label": "step-cover",
+        "mode": "step",
+        "decoder": {
+          "mode": "cover",
+          "temperature": 2.5,
+          "cost": 0.03,
+          "threshold": 0.07
+        },
+        "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+        "epoch": 4,
+        "n": 552,
+        "successes": 536,
+        "sr": 97.10144927536231,
+        "spl": 95.54126782032718,
+        "ne": 0.5699204741471013,
+        "queries": 3408,
+        "recalls": 2792,
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 3408,
+        "parity_steps": 0,
+        "max_logit_error": 0.0,
+        "changed_stop": 74,
+        "elapsed_s": 38.741716384887695
+      }
+    },
+    "vs_base": {
+      "base-native": {
+        "n": 552,
+        "rescued": 0,
+        "lost": 0,
+        "delta_sr_pp": 0.0,
+        "delta_spl_pp": 0.0
+      },
+      "base-cover": {
+        "n": 552,
+        "rescued": 5,
+        "lost": 1,
+        "delta_sr_pp": 0.7246376811594203,
+        "delta_spl_pp": 0.672766401132629
+      },
+      "step-native": {
+        "n": 552,
+        "rescued": 2,
+        "lost": 1,
+        "delta_sr_pp": 0.18115942028985507,
+        "delta_spl_pp": 0.060251247404054346
+      },
+      "step-cover": {
+        "n": 552,
+        "rescued": 7,
+        "lost": 4,
+        "delta_sr_pp": 0.5434782608695652,
+        "delta_spl_pp": 0.4483119258099451
+      }
+    },
+    "training_only": {
+      "n": 552,
+      "rescued": 2,
+      "lost": 1,
+      "delta_sr_pp": 0.18115942028985507,
+      "delta_spl_pp": 0.060251247404054346
+    },
+    "training_under_cover": {
+      "n": 552,
+      "rescued": 2,
+      "lost": 3,
+      "delta_sr_pp": -0.18115942028985507,
+      "delta_spl_pp": -0.22445447532268406
+    },
+    "decoding_only": {
+      "n": 552,
+      "rescued": 5,
+      "lost": 3,
+      "delta_sr_pp": 0.36231884057971014,
+      "delta_spl_pp": 0.3880606784058908
+    }
+  }
+}

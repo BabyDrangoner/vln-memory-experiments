@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "event": "registered",
+  "study_id": "arrival-evidence-20261003",
+  "access_id": "RTS5-20261221-VU-B8-S0",
+  "registered_utc": "2026-12-20T18:41:20.737909+00:00",
+  "request": {
+    "category": "pilot",
+    "variant_id": "routeformer-sap5-7bb0cb31b5f37959",
+    "config_sha256": "7bb0cb31b5f379590a812e0a67d06f140e934cb8bd385ea16ab0624b389df2f1",
+    "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b",
+    "code_sha256": "c52baa3322b04a51b4250a9c6048b138451b68a5e62ddc7804c92bd055802b2b",
+    "purpose": "Evaluate the frozen all-action Route Transformer after training changes. Measure SR, SPL, NE, nDTW and physical tour t-nDTW, and audit original action-head calls.",
+    "split": "val_unseen",
+    "seed": 0,
+    "expected_episodes": 2349,
+    "subset": false,
+    "subset_ids": [],
+    "label_use": "evaluation",
+    "parameter_fitting_split": "train_fit"
+  },
+  "budget_group": "pilot",
+  "budget": {
+    "limits": {
+      "budget_id": "pilot",
+      "category": "pilot",
+      "max_variants": 36,
+      "max_accesses": 108,
+      "max_accesses_per_variant": 3,
+      "seeds": [
+        0
+      ],
+      "splits": [
+        "val_unseen"
+      ]
+    },
+    "study_config_sha256": "9b9bb03102ce3ab404ace4a4eece12ff79935bbbc98eabbe2227e11a605ba8c0"
+  }
+}

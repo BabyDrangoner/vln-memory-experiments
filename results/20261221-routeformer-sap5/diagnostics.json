@@ -1,0 +1,26 @@
+{
+  "train_fit": {
+    "episodes": 3712,
+    "failures": 231,
+    "visited_success_region": 87,
+    "final_frontier_in_region": 170,
+    "visited_or_final_frontier": 177,
+    "neither": 54,
+    "step_limit": 6,
+    "stop_outside_with_near_alternative": 166,
+    "top_move_near_on_early_stop": 80,
+    "small_stop_gap_on_early_stop": 25
+  },
+  "discovery": {
+    "episodes": 411,
+    "failures": 22,
+    "visited_success_region": 12,
+    "final_frontier_in_region": 18,
+    "visited_or_final_frontier": 19,
+    "neither": 3,
+    "step_limit": 1,
+    "stop_outside_with_near_alternative": 18,
+    "top_move_near_on_early_stop": 11,
+    "small_stop_gap_on_early_stop": 5
+  }
+}

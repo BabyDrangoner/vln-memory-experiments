@@ -1,0 +1,170 @@
+{
+  "plan": {
+    "model": "H14-Route Transformer",
+    "batch": 4,
+    "robots": 1,
+    "train_seed": 417,
+    "eval_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_size": {
+      "val_seen": 1011,
+      "val_unseen": 2349
+    },
+    "runs": {
+      "RTS5-T2-20261221-VS-B4-S0": {
+        "seed": 0,
+        "split": "val_seen",
+        "config_sha256": "0353172064489b69cda0be49de30279fd0bad87e0f91b2a62711bc2c9f870de2",
+        "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+        "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+      },
+      "RTS5-T2-20261221-VU-B4-S0": {
+        "seed": 0,
+        "split": "val_unseen",
+        "config_sha256": "0353172064489b69cda0be49de30279fd0bad87e0f91b2a62711bc2c9f870de2",
+        "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+        "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+      },
+      "RTS5-T2-20261221-VS-B4-S1": {
+        "seed": 1,
+        "split": "val_seen",
+        "config_sha256": "6109daf0657452bd01d98b90d3e55a7e4c5e22fd361d8f863b8a665da78d7420",
+        "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+        "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+      },
+      "RTS5-T2-20261221-VU-B4-S1": {
+        "seed": 1,
+        "split": "val_unseen",
+        "config_sha256": "6109daf0657452bd01d98b90d3e55a7e4c5e22fd361d8f863b8a665da78d7420",
+        "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+        "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+      },
+      "RTS5-T2-20261221-VS-B4-S2": {
+        "seed": 2,
+        "split": "val_seen",
+        "config_sha256": "a1b1db5e071e131f9c9db9816bfe750ed5f24c521d7ca40c233583fc41c3d5fa",
+        "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+        "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+      },
+      "RTS5-T2-20261221-VU-B4-S2": {
+        "seed": 2,
+        "split": "val_unseen",
+        "config_sha256": "a1b1db5e071e131f9c9db9816bfe750ed5f24c521d7ca40c233583fc41c3d5fa",
+        "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+        "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+      }
+    },
+    "source": "RTS5-20261221-VU-B8-S0",
+    "source_verified_sha256": "256b2fe0a8894f6872d327aea95ed6b641e160cfd321a0f187c1f6594ea82608",
+    "protocol_sha256": "00ce0f347dd5790982a03faf576e10de8c821f1049d933c7ae4351e327251c61",
+    "revisions": {
+      "local": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+      "published": "a0a401137ab9ad6a4b865240f5f1f94d2fa39eeb",
+      "wsl": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9",
+      "memoir": "ea7fb9066366eb2aff3eabbc87b227a567cc6b90"
+    },
+    "artifacts": {
+      "lab/terminal.py": "3c66779d22e642c9953cd8add4c4ac36ff5fac3e0109547a7dad2d72ee98543d",
+      "scale/planner.py": "148c345d4d70c314cff783dc99ac8210bd3ab54b0a599069c9d9cfed24d7abce",
+      "scale/expert.py": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a",
+      "scale/online.py": "417beaa12519d368d3beff6e154bf4455c2abefa54a780a2f3d4f98bdbc590b3",
+      "Memoir/nav_src/envs/r2r/iter_env.py": "29d2b54f7174643b4fd710ff443e8c959f421d68d271062f1a5cec2a78ac2b08",
+      "Memoir/nav_src/envs/r2r/data_utils.py": "b57756acefa68113db8eccd404d2294ad16a60af1b43a3ff29b3a2fcf5a6d2f9",
+      "Memoir/nav_src/envs/eval_utils.py": "088269040a0272a48141757239737f7d6a2a353e2e995c016b4e588934b9dacf",
+      "Memoir/utils/data.py": "64fd1df0676331bdf61ce7422b8475a3d8625e83157ff5ef71a017a78f71b894",
+      "src/model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+      "src/collector.py": "f9d34979ce351b972eee2b3c7824d35b342d10e0fba3a60ffecea85e3c30649a",
+      "src/evaluate.py": "748c83167d77beee6242445a8388da95b279231ad6594b22da04e6d07147b41a",
+      "src/env.py": "552fa55374a32f455becb71f0dcb1052910a9c55378eb6477f92468e68943138",
+      "src/roster.json": "9e196f2f993188d4078a51c48580bf4e23d4ef2db88b6cde0ba46510d246ae7d",
+      "src/formal/evaluate_b4.py": "646af4abfa242e54082fa100db5e48a3ae8ed8ae46d1c9dcff030a7612322b36",
+      "queue.sh": "d26b1cb062213ba212c5da02a2fc3b60b3c7872f064b48757761a2669dae835f",
+      "selection.json": "26932d28c114b7f5c16d320f7f1905193b134cb18ce62c39fbabe7ad726a8765",
+      "selected/stage3.pt": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+      "selected/manifest.json": "8ccd5139e88036a4840b8842f297158824db34a75925a225a084c3b1d6dea1e0",
+      "lab/activate.sh": "260b594e25ee2acd18534248363b3cb4204c0706473a129a63da8d14ea8a8f1d",
+      "access/RTS5-T2-20261221-VS-B4-S0/plan.json": "7388b7e1a2dd62e31b3a703f608a80f0f833930327fc172885755c6c1282909c",
+      "access/RTS5-T2-20261221-VU-B4-S0/plan.json": "f0bba46022e4e1a842474f9c35362a230afffc8c56b861d3b81676a28a464401",
+      "access/RTS5-T2-20261221-VS-B4-S1/plan.json": "da5497a2dafb1a3a8aca8085073ed21539a06ca172616324009f29f32b028f43",
+      "access/RTS5-T2-20261221-VU-B4-S1/plan.json": "46e4e2d1625200ad7ec38cb0c353ac082838257ac7340d9a62edef6bf7c4541b",
+      "access/RTS5-T2-20261221-VS-B4-S2/plan.json": "c733436c69bab2561384873090d394e0271d3fa18cc2ec3b1da0aa91866bdc3f",
+      "access/RTS5-T2-20261221-VU-B4-S2/plan.json": "8ea92f33e5d17a7a18ae9cddfec7c7f42f8b39c05ae9dd108d2d8f14684c4d8d"
+    },
+    "access_script_sha256": "5ac6280a791194d61b300f8e8d0e0b2ab3008e6e7a60ffa321d4334004c5b1a4",
+    "tour_metric": "All physical viewpoints, weighted by instruction count",
+    "report": "Full ordered evaluations. Arithmetic mean and sample SD over seeds 0, 1, 2."
+  },
+  "budget": {
+    "schema_version": 1,
+    "study_id": "arrival-evidence-20261003",
+    "category": "confirmatory",
+    "budget_id": "RTS5-T2-20261221-VU-B4",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "splits": [
+      "val_unseen"
+    ],
+    "variants": {
+      "rt5-table2-0353172064489b69": "0353172064489b69cda0be49de30279fd0bad87e0f91b2a62711bc2c9f870de2",
+      "rt5-table2-6109daf0657452bd": "6109daf0657452bd01d98b90d3e55a7e4c5e22fd361d8f863b8a665da78d7420",
+      "rt5-table2-a1b1db5e071e131f": "a1b1db5e071e131f9c9db9816bfe750ed5f24c521d7ca40c233583fc41c3d5fa"
+    },
+    "reason": "User requested both Table II splits at seeds 0, 1 and 2 for the frozen Route Transformer. Three unseen confirmations, no new fitting, selection or tuning. Earlier use retained.",
+    "plan_sha256": "bed7a8596ee56125b042b555dcc7d834735ddc0f8735b2dee1dda984ada3bde6",
+    "source_access_id": "RTS5-20261221-VU-B8-S0",
+    "frozen_plans": {
+      "RTS5-T2-20261221-VU-B4-S0": "f0bba46022e4e1a842474f9c35362a230afffc8c56b861d3b81676a28a464401",
+      "RTS5-T2-20261221-VU-B4-S1": "46e4e2d1625200ad7ec38cb0c353ac082838257ac7340d9a62edef6bf7c4541b",
+      "RTS5-T2-20261221-VU-B4-S2": "8ea92f33e5d17a7a18ae9cddfec7c7f42f8b39c05ae9dd108d2d8f14684c4d8d"
+    },
+    "max_accesses": 41,
+    "max_variants": 33,
+    "max_accesses_per_variant": 1
+  },
+  "validation": {
+    "RTS5-T2-20261221-VU-B4-S0": {
+      "status": "completed",
+      "registered_utc": "2026-12-20T19:02:53.424725+00:00",
+      "completed_utc": "2026-12-20T19:18:26.369724+00:00",
+      "registration_sha256": "58a64bb676702c774a4fc425fb23519cb53acd458b5e58ab7cc054e9c8b1795d",
+      "outcome_sha256": "0727b2450b9000db1505079b1b57754557e83ea27a627a517e21ede832ff63db",
+      "verified_sha256": "f2a67d5edcbf55106c0d3e156b3aa3b3053d29ffa631a5d2941a55e0019f5499",
+      "predictions_equal_b8_seed0": true
+    },
+    "RTS5-T2-20261221-VU-B4-S1": {
+      "status": "completed",
+      "registered_utc": "2026-12-20T19:02:53.435629+00:00",
+      "completed_utc": "2026-12-20T19:17:27.650934+00:00",
+      "registration_sha256": "670cd9dd98a41f7ea39ad20cb06e97e732b69d644e236d9cac862146e4d68605",
+      "outcome_sha256": "220a8ae7f1f6f3c43b12e2eb13694b52bd12e2b4291227a3a33d9e934e723cf5",
+      "verified_sha256": "ecf72c23d08e0e27f7f9e4fb64b9579f780fbed514feb52c2d7357ecf06d2cf3",
+      "predictions_equal_b8_seed0": true
+    },
+    "RTS5-T2-20261221-VU-B4-S2": {
+      "status": "completed",
+      "registered_utc": "2026-12-20T19:02:53.444450+00:00",
+      "completed_utc": "2026-12-20T19:19:23.744001+00:00",
+      "registration_sha256": "0bbe92d07170fc75a24a58f53e869a75778b38d31fa0d2726a174293394ad475",
+      "outcome_sha256": "1122753ff2fa7dadb61e1e8c920bd44b4c6a137a260994f27272fce7cb7d8eb8",
+      "verified_sha256": "41a7c99aa04c5cb79798e4951b3862ce82429f95fb0f91484ea6ab979af4ca56",
+      "predictions_equal_b8_seed0": true
+    }
+  },
+  "sources": {
+    "evaluate_b4.py": "646af4abfa242e54082fa100db5e48a3ae8ed8ae46d1c9dcff030a7612322b36",
+    "audit_run.py": "d3db5d0be514f435cb5ff9e385e00626c6059a2ce87949156c45f25649b97125",
+    "verify_scores.py": "175ac2f20190b9f5a443f7ff83639e90cb2613aac2cf255d1738517bc9385524",
+    "summarize.py": "b6f086ffc2ad87ecb8f818b9cb31278d3dc41cb2f08c43a3305e40b4ff989fa2",
+    "queue.sh": "d26b1cb062213ba212c5da02a2fc3b60b3c7872f064b48757761a2669dae835f",
+    "report.py": "670061de8d3a3a578d8ba94fa4931d9e089b04421ea2d58cb21098deb6a9419c",
+    "collect.py": "ea048cf1ac48b6df31997975dcf163e6a5f8166030c9b3af9093b6294389dc48"
+  },
+  "plan_sha256": "bed7a8596ee56125b042b555dcc7d834735ddc0f8735b2dee1dda984ada3bde6",
+  "budget_sha256": "3eb71820c69545956429aaa4913e0705985726d419234e99519108b2e97f7b06"
+}

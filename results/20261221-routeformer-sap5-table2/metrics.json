@@ -1,0 +1,771 @@
+{
+  "batch": 4,
+  "train_seed": 417,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "runs": [
+    {
+      "split": "val_seen",
+      "n": 1011,
+      "successes": 829,
+      "metrics": {
+        "sr": 81.99802176063304,
+        "oracle_sr": 87.04253214638972,
+        "spl": 75.65857358337195,
+        "nDTW": 80.27964301111159,
+        "SDTW": 73.94322933237856,
+        "CLS": 78.91373722207213,
+        "action_steps": 4.512363996043521,
+        "steps": 6.222551928783383,
+        "lengths": 12.593576067401099,
+        "nav_error": 2.148277552054941,
+        "oracle_error": 1.1908970054722954,
+        "t_ndtw": 67.74330028101396
+      },
+      "houses": 53,
+      "tour_count": 159,
+      "member_ids_sha256": "b76a57a9d5318eba0d3e23c7ef3d4113791e567f42426393d48cd595654f8d56",
+      "tour_scores_sha256": "dc5ea58a146458a7b11413e11fe709da11bb5f3255424bcc7b7cdcb5976d09d2",
+      "tour_weight": "instruction_count",
+      "trajectory": "all physical viewpoints",
+      "access_id": "RTS5-T2-20261221-VS-B4-S0",
+      "instructions": 1011,
+      "tours": 159,
+      "seed": 0,
+      "batch": 4,
+      "execution_order_sha256": "7f79eb06dd143eae7a6b1cc41c38990d5eec240278a27bda3a3a735eb44ff6b1",
+      "cross_instruction_queries": 1785,
+      "physical_counts": {
+        "real_panorama_acquisitions": 5084,
+        "off_location_queries": 1577,
+        "queries": 6869,
+        "camera_aim_rotations": 7102,
+        "physical_graph_actions": 4562,
+        "physical_edges": 6291
+      },
+      "endpoint_changes": 110,
+      "raw": {
+        "identity.json": "370d6fbb3999c50fd64da081890a2594a7dd1c127968b8abc2809be9c66c7f53",
+        "complete.json": "95b8ddcac46f395824e8d0ef070816972b418f6247e57b18767f0770f428bf4e",
+        "metrics.json": "b9e857b10ae1a611c29ab6d5457a511afd348e4a7569a6301715636ba27fe82c",
+        "episodes.jsonl": "1fed273a9669a7ecf135fa2695c8a16d3a5c4e5a243ab8c470f1c505a053528c",
+        "predictions.json": "5c32a8d525a48fc1356e3d145035e1209a1e2dd13cf372f2c068ca79c79dfad9",
+        "physical-timeline.jsonl.gz": "54b3a0cc2cd3823ff625cd9787a721711d11e2e6e6da6025564d9569a22a1da5"
+      },
+      "assets": {
+        "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+        "annotations/R2R_val_seen_enc.json": "90e8738534918a929eeb75043c0151cb3ff1ca6a860488dd43a0b126f92f482b",
+        "connectivity/17DRP5sb8fy_connectivity.json": "3a418cd67154c5c29f13c4b666eb4b099f57cf2a3217c0629344551d54656022",
+        "connectivity/1LXtFkjw3qL_connectivity.json": "5f6f920a8406be3944d327900c7f33bfd603f20b2a668ae55192f9e97a6f4b66",
+        "connectivity/1pXnuDYAj8r_connectivity.json": "f7c9345a17ff416ff22815d9a1b3c59a946e49f4989edd7ecf1c44cabc6730cf",
+        "connectivity/29hnd4uzFmX_connectivity.json": "dc3c49bf48cb4fd4a40561c24608fc799bbfca1f44a39da83f632a1ab9c48197",
+        "connectivity/2n8kARJN3HM_connectivity.json": "356ecab3fe8ec66a97bf57eb2bdbc44a892e063e108e3dec083c5bc973a12559",
+        "connectivity/5LpN3gDmAk7_connectivity.json": "2b24541c87a08fdb98d1cd7665cf803a4be7bec146d3339d47b093d58f0152e4",
+        "connectivity/5q7pvUzZiYa_connectivity.json": "cf54f94f79b2e9e21b9dc7da56b9cbe17bbfae6bf53ddc5b30dc8dfa9b687c09",
+        "connectivity/759xd9YjKW5_connectivity.json": "536c637941aca68e2084c8fa2118860340c4d074f2e3fc1eadf8a551da32de53",
+        "connectivity/7y3sRwLe3Va_connectivity.json": "d24f3942075fe72fc081fc439e305fd765a235005247981db6aebf0eec9641fe",
+        "connectivity/82sE5b5pLXE_connectivity.json": "3824204bb9439cc110e8e81bf424e741539a00fc0890de78b2ba11036163848f",
+        "connectivity/8WUmhLawc2A_connectivity.json": "4f41c327d879b4eeb436702b68c9483313d9a39cc6c09fe75276d07c04775a30",
+        "connectivity/B6ByNegPMKs_connectivity.json": "49d2316a4d234842dd1ad210d48e6a2aa092f0e52d6677cfc9104187f316c9d9",
+        "connectivity/D7N2EKCX4Sj_connectivity.json": "8acc56b8f977f311eab7a440e7f00f345782678615efc2099c84fbef93aad9fc",
+        "connectivity/E9uDoFAP3SH_connectivity.json": "146f9722fccc69d968920437c204436135d9ec76e462a25e693397ed8a3c2fba",
+        "connectivity/EDJbREhghzL_connectivity.json": "786e3d0935a8c99d7210abf03ff73893ca14f9686e98e73b583e655fddc6afe2",
+        "connectivity/JF19kD82Mey_connectivity.json": "b1bff5c02c38b92f9d65166125015e864055e917bc5ec82ecd329e5fc39ee48d",
+        "connectivity/JeFG25nYj2p_connectivity.json": "03ca7058be35acf06c0547855b33a3fec982f383e8c261b8b0851b56ddb3431f",
+        "connectivity/JmbYfDe2QKZ_connectivity.json": "bbd21c28da7674425ae8d6de662ceef67482aae561d29bf579ac0d7c91be5cf2",
+        "connectivity/PX4nDJXEHrG_connectivity.json": "5c12c9453f7fe456ad84b1000a0b1b471013b0aee9669dcca243d008f3467c6c",
+        "connectivity/Pm6F8kyY3z2_connectivity.json": "2164a84663ffb0640582613787ab3a12b7e17fa275db4d02fe8e7405416086d1",
+        "connectivity/S9hNv5qa7GM_connectivity.json": "04554b82c7083c22563f5ba2502bd57a46b2baabdad1e4d835711550a7e3096a",
+        "connectivity/ULsKaCPVFJR_connectivity.json": "565533c1617620fbcc6b7585beb90c4807fb779cd47f87f2360c7970bd89d361",
+        "connectivity/Uxmj2M2itWa_connectivity.json": "60e3d96ff53abf2e02617c08f487122ad1de7dfcfe411162b130493e4b7b3ed9",
+        "connectivity/V2XKFyX4ASd_connectivity.json": "16d0e0af6521423e2eddb05805ba3bba7b569cb99b099a96493191e145df2ed9",
+        "connectivity/VFuaQ6m2Qom_connectivity.json": "afa8637b047cf53137b22ffffddd67caac9f279f2c3d5f12de81772e463edf6e",
+        "connectivity/VLzqgDo317F_connectivity.json": "e9201eac9463c8889667079f0a61febab3a69f3d06bc545c5a9eb0e3b7db214e",
+        "connectivity/Vvot9Ly1tCj_connectivity.json": "21a9c430e474355a113a421f72fb2d518fae2c3f4f96e770cb3f6589b143f780",
+        "connectivity/VzqfbhrpDEA_connectivity.json": "6b5c2dca3b87098c22321955b8c004982eee15a1257923fc5bf5e004cd89c608",
+        "connectivity/XcA2TqTSSAj_connectivity.json": "da5917f7440e48e6a2d2d24773ab833c14c36e1cf39533906f0f79dd3aeab06a",
+        "connectivity/ZMojNkEp431_connectivity.json": "e9208f6ed9bb4d0d57578083b06a8df1c4c9aa1957a01b5dc58fcfc923f00646",
+        "connectivity/aayBHfsNo7d_connectivity.json": "57a108e8c2e9262fb6f3fe846a2c535d7166fcd1c466df71add2a58a0955b877",
+        "connectivity/ac26ZMwG7aT_connectivity.json": "f4c81bdba32c0f87804c173cf748799cb74be1fbb963cbaa252770db8790207a",
+        "connectivity/b8cTxDM8gDG_connectivity.json": "b9c962eb82d8ceae153f322747c0b807467a7b2e947d63a902e1efdc0a1f5143",
+        "connectivity/cV4RVeZvu5T_connectivity.json": "66de3ebf90f7ad3f3f1c2e490452d10233e1fafbbf2c914db871da4aea1e81a4",
+        "connectivity/dhjEzFoUFzH_connectivity.json": "db4241a7c0fc3b7ca44c260e64aa6e3b86c6a28e021bdc1f81d0ecfb2f6c8171",
+        "connectivity/e9zR4mvMWw7_connectivity.json": "b46dd26e1fd984ff5ac3ceeee2aa1580a69f5dc5cb0a6dbb013c60e4dbae3131",
+        "connectivity/gTV8FGcVJC9_connectivity.json": "d72d87587925a8fba34ce875e720657dae1d8cf27b6b8a4164def1e2a053fa60",
+        "connectivity/i5noydFURQK_connectivity.json": "ef3fff9b49b8f23536fde2963c63d11b5a84cf117411651d8f693d1d521f9bdf",
+        "connectivity/jh4fc5c5qoQ_connectivity.json": "a99b37fa90173a0855c9d3962cd902be6c0d3f9109f29485460ebe1cdb877159",
+        "connectivity/kEZ7cmS4wCh_connectivity.json": "712fa3198658051ec014e1dd5ff82a304d7de01c43d27b1d74f6cefa7445832b",
+        "connectivity/mJXqzFtmKg4_connectivity.json": "f3b9678ca6c657a2957c390ce7b33d661438cc9f231ba8767f628fbc96bc8ac1",
+        "connectivity/p5wJjkQkbXX_connectivity.json": "b72488d93eca5a9566a371885822a95f8bea27be9e01ba6c52295d9a6302e328",
+        "connectivity/pRbA3pwrgk9_connectivity.json": "76a52705a25cbd615f5f986848491082722f1fde0f087d67b760b40b05106c97",
+        "connectivity/qoiz87JEwZ2_connectivity.json": "47197fbf5029c69fd95ab9413caa1e9ada41fd1ddf41a18ebdaed8faa4299288",
+        "connectivity/r1Q1Z4BcV1o_connectivity.json": "670a4e6a16aabfa29a28958fbc915df5c56fcd5e7a009df5137f20c47553fbd2",
+        "connectivity/r47D5H71a5s_connectivity.json": "f2d7d83dc4bcfd357a399f72debfe27c8a8cd47d08209e683e74f8a6245302fd",
+        "connectivity/rPc6DW4iMge_connectivity.json": "a02f63f7e161c527f20f52af7fd3cd8bf07b94822d6624d8e365afa4369d5b27",
+        "connectivity/s8pcmisQ38h_connectivity.json": "c661eac63f82f1697fc22900b8781270d60cb603762c15ad0a8ac6c3a7bf6bc3",
+        "connectivity/sKLMLpTHeUy_connectivity.json": "efc71f060a552d4ad2b7bd046c9574aeb2503d5eae925ac46e2427c206e7c3ec",
+        "connectivity/sT4fr6TAbpF_connectivity.json": "b53e5eae6cde845841e74a981511f78dfa1803c8094dc1f5d20ed3911ffd1db2",
+        "connectivity/uNb9QFRL6hY_connectivity.json": "839ceca94f222fdc72908cb7a0f16c6be68e8310829331ede7e9435f10d71ee3",
+        "connectivity/ur6pFq6Qu1A_connectivity.json": "63c66c2efbcfac5bdee18b3f3e7d8996775d49732dffd482a7f04733e2c4a7eb",
+        "connectivity/vyrNrziPKCB_connectivity.json": "f6ffbe3d19e2ca67db664f565318e01970fb746d889a02e96e6de28faee174b5"
+      },
+      "old_head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "weights": {
+        "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "route": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713"
+      },
+      "recipe": "step-cover",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "route_calls": 6869,
+      "resources": {
+        "elapsed_seconds": 265.65366746000655,
+        "peak_reserved_mib": 832.0,
+        "batch_size": 4,
+        "replicas": 1
+      },
+      "verification": {
+        "audit_run.py": "d3db5d0be514f435cb5ff9e385e00626c6059a2ce87949156c45f25649b97125",
+        "verify_scores.py": "175ac2f20190b9f5a443f7ff83639e90cb2613aac2cf255d1738517bc9385524"
+      },
+      "config_sha256": "0353172064489b69cda0be49de30279fd0bad87e0f91b2a62711bc2c9f870de2",
+      "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+      "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+    },
+    {
+      "split": "val_seen",
+      "n": 1011,
+      "successes": 829,
+      "metrics": {
+        "sr": 81.99802176063304,
+        "oracle_sr": 87.04253214638972,
+        "spl": 75.65857358337195,
+        "nDTW": 80.27964301111159,
+        "SDTW": 73.94322933237856,
+        "CLS": 78.91373722207213,
+        "action_steps": 4.512363996043521,
+        "steps": 6.222551928783383,
+        "lengths": 12.593576067401099,
+        "nav_error": 2.148277552054941,
+        "oracle_error": 1.1908970054722954,
+        "t_ndtw": 67.74330028101396
+      },
+      "houses": 53,
+      "tour_count": 159,
+      "member_ids_sha256": "b76a57a9d5318eba0d3e23c7ef3d4113791e567f42426393d48cd595654f8d56",
+      "tour_scores_sha256": "dc5ea58a146458a7b11413e11fe709da11bb5f3255424bcc7b7cdcb5976d09d2",
+      "tour_weight": "instruction_count",
+      "trajectory": "all physical viewpoints",
+      "access_id": "RTS5-T2-20261221-VS-B4-S1",
+      "instructions": 1011,
+      "tours": 159,
+      "seed": 1,
+      "batch": 4,
+      "execution_order_sha256": "878a86d5935b43255df5952b6ceac8bfa81015a0e281a519d86e0643a71f4f0f",
+      "cross_instruction_queries": 1785,
+      "physical_counts": {
+        "real_panorama_acquisitions": 5084,
+        "off_location_queries": 1577,
+        "queries": 6869,
+        "camera_aim_rotations": 7102,
+        "physical_graph_actions": 4562,
+        "physical_edges": 6291
+      },
+      "endpoint_changes": 110,
+      "raw": {
+        "identity.json": "691c3bbad72a54013ec4322cabe4cd9290c6fd2b38a9e4768beab63126e5f969",
+        "complete.json": "5076a37b6db0cacde7551dba07c6498d8025ba263d5cdb4d67cac46688d44e38",
+        "metrics.json": "b9e857b10ae1a611c29ab6d5457a511afd348e4a7569a6301715636ba27fe82c",
+        "episodes.jsonl": "1fed273a9669a7ecf135fa2695c8a16d3a5c4e5a243ab8c470f1c505a053528c",
+        "predictions.json": "5c32a8d525a48fc1356e3d145035e1209a1e2dd13cf372f2c068ca79c79dfad9",
+        "physical-timeline.jsonl.gz": "1769f865f51f8c78c46b8be4eff46889510b419abc2187091fa0118843640f2c"
+      },
+      "assets": {
+        "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+        "annotations/R2R_val_seen_enc.json": "90e8738534918a929eeb75043c0151cb3ff1ca6a860488dd43a0b126f92f482b",
+        "connectivity/17DRP5sb8fy_connectivity.json": "3a418cd67154c5c29f13c4b666eb4b099f57cf2a3217c0629344551d54656022",
+        "connectivity/1LXtFkjw3qL_connectivity.json": "5f6f920a8406be3944d327900c7f33bfd603f20b2a668ae55192f9e97a6f4b66",
+        "connectivity/1pXnuDYAj8r_connectivity.json": "f7c9345a17ff416ff22815d9a1b3c59a946e49f4989edd7ecf1c44cabc6730cf",
+        "connectivity/29hnd4uzFmX_connectivity.json": "dc3c49bf48cb4fd4a40561c24608fc799bbfca1f44a39da83f632a1ab9c48197",
+        "connectivity/2n8kARJN3HM_connectivity.json": "356ecab3fe8ec66a97bf57eb2bdbc44a892e063e108e3dec083c5bc973a12559",
+        "connectivity/5LpN3gDmAk7_connectivity.json": "2b24541c87a08fdb98d1cd7665cf803a4be7bec146d3339d47b093d58f0152e4",
+        "connectivity/5q7pvUzZiYa_connectivity.json": "cf54f94f79b2e9e21b9dc7da56b9cbe17bbfae6bf53ddc5b30dc8dfa9b687c09",
+        "connectivity/759xd9YjKW5_connectivity.json": "536c637941aca68e2084c8fa2118860340c4d074f2e3fc1eadf8a551da32de53",
+        "connectivity/7y3sRwLe3Va_connectivity.json": "d24f3942075fe72fc081fc439e305fd765a235005247981db6aebf0eec9641fe",
+        "connectivity/82sE5b5pLXE_connectivity.json": "3824204bb9439cc110e8e81bf424e741539a00fc0890de78b2ba11036163848f",
+        "connectivity/8WUmhLawc2A_connectivity.json": "4f41c327d879b4eeb436702b68c9483313d9a39cc6c09fe75276d07c04775a30",
+        "connectivity/B6ByNegPMKs_connectivity.json": "49d2316a4d234842dd1ad210d48e6a2aa092f0e52d6677cfc9104187f316c9d9",
+        "connectivity/D7N2EKCX4Sj_connectivity.json": "8acc56b8f977f311eab7a440e7f00f345782678615efc2099c84fbef93aad9fc",
+        "connectivity/E9uDoFAP3SH_connectivity.json": "146f9722fccc69d968920437c204436135d9ec76e462a25e693397ed8a3c2fba",
+        "connectivity/EDJbREhghzL_connectivity.json": "786e3d0935a8c99d7210abf03ff73893ca14f9686e98e73b583e655fddc6afe2",
+        "connectivity/JF19kD82Mey_connectivity.json": "b1bff5c02c38b92f9d65166125015e864055e917bc5ec82ecd329e5fc39ee48d",
+        "connectivity/JeFG25nYj2p_connectivity.json": "03ca7058be35acf06c0547855b33a3fec982f383e8c261b8b0851b56ddb3431f",
+        "connectivity/JmbYfDe2QKZ_connectivity.json": "bbd21c28da7674425ae8d6de662ceef67482aae561d29bf579ac0d7c91be5cf2",
+        "connectivity/PX4nDJXEHrG_connectivity.json": "5c12c9453f7fe456ad84b1000a0b1b471013b0aee9669dcca243d008f3467c6c",
+        "connectivity/Pm6F8kyY3z2_connectivity.json": "2164a84663ffb0640582613787ab3a12b7e17fa275db4d02fe8e7405416086d1",
+        "connectivity/S9hNv5qa7GM_connectivity.json": "04554b82c7083c22563f5ba2502bd57a46b2baabdad1e4d835711550a7e3096a",
+        "connectivity/ULsKaCPVFJR_connectivity.json": "565533c1617620fbcc6b7585beb90c4807fb779cd47f87f2360c7970bd89d361",
+        "connectivity/Uxmj2M2itWa_connectivity.json": "60e3d96ff53abf2e02617c08f487122ad1de7dfcfe411162b130493e4b7b3ed9",
+        "connectivity/V2XKFyX4ASd_connectivity.json": "16d0e0af6521423e2eddb05805ba3bba7b569cb99b099a96493191e145df2ed9",
+        "connectivity/VFuaQ6m2Qom_connectivity.json": "afa8637b047cf53137b22ffffddd67caac9f279f2c3d5f12de81772e463edf6e",
+        "connectivity/VLzqgDo317F_connectivity.json": "e9201eac9463c8889667079f0a61febab3a69f3d06bc545c5a9eb0e3b7db214e",
+        "connectivity/Vvot9Ly1tCj_connectivity.json": "21a9c430e474355a113a421f72fb2d518fae2c3f4f96e770cb3f6589b143f780",
+        "connectivity/VzqfbhrpDEA_connectivity.json": "6b5c2dca3b87098c22321955b8c004982eee15a1257923fc5bf5e004cd89c608",
+        "connectivity/XcA2TqTSSAj_connectivity.json": "da5917f7440e48e6a2d2d24773ab833c14c36e1cf39533906f0f79dd3aeab06a",
+        "connectivity/ZMojNkEp431_connectivity.json": "e9208f6ed9bb4d0d57578083b06a8df1c4c9aa1957a01b5dc58fcfc923f00646",
+        "connectivity/aayBHfsNo7d_connectivity.json": "57a108e8c2e9262fb6f3fe846a2c535d7166fcd1c466df71add2a58a0955b877",
+        "connectivity/ac26ZMwG7aT_connectivity.json": "f4c81bdba32c0f87804c173cf748799cb74be1fbb963cbaa252770db8790207a",
+        "connectivity/b8cTxDM8gDG_connectivity.json": "b9c962eb82d8ceae153f322747c0b807467a7b2e947d63a902e1efdc0a1f5143",
+        "connectivity/cV4RVeZvu5T_connectivity.json": "66de3ebf90f7ad3f3f1c2e490452d10233e1fafbbf2c914db871da4aea1e81a4",
+        "connectivity/dhjEzFoUFzH_connectivity.json": "db4241a7c0fc3b7ca44c260e64aa6e3b86c6a28e021bdc1f81d0ecfb2f6c8171",
+        "connectivity/e9zR4mvMWw7_connectivity.json": "b46dd26e1fd984ff5ac3ceeee2aa1580a69f5dc5cb0a6dbb013c60e4dbae3131",
+        "connectivity/gTV8FGcVJC9_connectivity.json": "d72d87587925a8fba34ce875e720657dae1d8cf27b6b8a4164def1e2a053fa60",
+        "connectivity/i5noydFURQK_connectivity.json": "ef3fff9b49b8f23536fde2963c63d11b5a84cf117411651d8f693d1d521f9bdf",
+        "connectivity/jh4fc5c5qoQ_connectivity.json": "a99b37fa90173a0855c9d3962cd902be6c0d3f9109f29485460ebe1cdb877159",
+        "connectivity/kEZ7cmS4wCh_connectivity.json": "712fa3198658051ec014e1dd5ff82a304d7de01c43d27b1d74f6cefa7445832b",
+        "connectivity/mJXqzFtmKg4_connectivity.json": "f3b9678ca6c657a2957c390ce7b33d661438cc9f231ba8767f628fbc96bc8ac1",
+        "connectivity/p5wJjkQkbXX_connectivity.json": "b72488d93eca5a9566a371885822a95f8bea27be9e01ba6c52295d9a6302e328",
+        "connectivity/pRbA3pwrgk9_connectivity.json": "76a52705a25cbd615f5f986848491082722f1fde0f087d67b760b40b05106c97",
+        "connectivity/qoiz87JEwZ2_connectivity.json": "47197fbf5029c69fd95ab9413caa1e9ada41fd1ddf41a18ebdaed8faa4299288",
+        "connectivity/r1Q1Z4BcV1o_connectivity.json": "670a4e6a16aabfa29a28958fbc915df5c56fcd5e7a009df5137f20c47553fbd2",
+        "connectivity/r47D5H71a5s_connectivity.json": "f2d7d83dc4bcfd357a399f72debfe27c8a8cd47d08209e683e74f8a6245302fd",
+        "connectivity/rPc6DW4iMge_connectivity.json": "a02f63f7e161c527f20f52af7fd3cd8bf07b94822d6624d8e365afa4369d5b27",
+        "connectivity/s8pcmisQ38h_connectivity.json": "c661eac63f82f1697fc22900b8781270d60cb603762c15ad0a8ac6c3a7bf6bc3",
+        "connectivity/sKLMLpTHeUy_connectivity.json": "efc71f060a552d4ad2b7bd046c9574aeb2503d5eae925ac46e2427c206e7c3ec",
+        "connectivity/sT4fr6TAbpF_connectivity.json": "b53e5eae6cde845841e74a981511f78dfa1803c8094dc1f5d20ed3911ffd1db2",
+        "connectivity/uNb9QFRL6hY_connectivity.json": "839ceca94f222fdc72908cb7a0f16c6be68e8310829331ede7e9435f10d71ee3",
+        "connectivity/ur6pFq6Qu1A_connectivity.json": "63c66c2efbcfac5bdee18b3f3e7d8996775d49732dffd482a7f04733e2c4a7eb",
+        "connectivity/vyrNrziPKCB_connectivity.json": "f6ffbe3d19e2ca67db664f565318e01970fb746d889a02e96e6de28faee174b5"
+      },
+      "old_head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "weights": {
+        "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "route": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713"
+      },
+      "recipe": "step-cover",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "route_calls": 6869,
+      "resources": {
+        "elapsed_seconds": 247.2569021019881,
+        "peak_reserved_mib": 830.0,
+        "batch_size": 4,
+        "replicas": 1
+      },
+      "verification": {
+        "audit_run.py": "d3db5d0be514f435cb5ff9e385e00626c6059a2ce87949156c45f25649b97125",
+        "verify_scores.py": "175ac2f20190b9f5a443f7ff83639e90cb2613aac2cf255d1738517bc9385524"
+      },
+      "config_sha256": "6109daf0657452bd01d98b90d3e55a7e4c5e22fd361d8f863b8a665da78d7420",
+      "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+      "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+    },
+    {
+      "split": "val_seen",
+      "n": 1011,
+      "successes": 829,
+      "metrics": {
+        "sr": 81.99802176063304,
+        "oracle_sr": 87.04253214638972,
+        "spl": 75.65857358337195,
+        "nDTW": 80.27964301111159,
+        "SDTW": 73.94322933237856,
+        "CLS": 78.91373722207213,
+        "action_steps": 4.512363996043521,
+        "steps": 6.222551928783383,
+        "lengths": 12.593576067401099,
+        "nav_error": 2.148277552054941,
+        "oracle_error": 1.1908970054722954,
+        "t_ndtw": 67.74330028101396
+      },
+      "houses": 53,
+      "tour_count": 159,
+      "member_ids_sha256": "b76a57a9d5318eba0d3e23c7ef3d4113791e567f42426393d48cd595654f8d56",
+      "tour_scores_sha256": "dc5ea58a146458a7b11413e11fe709da11bb5f3255424bcc7b7cdcb5976d09d2",
+      "tour_weight": "instruction_count",
+      "trajectory": "all physical viewpoints",
+      "access_id": "RTS5-T2-20261221-VS-B4-S2",
+      "instructions": 1011,
+      "tours": 159,
+      "seed": 2,
+      "batch": 4,
+      "execution_order_sha256": "add04fa47dc10adb5c442e68b094d50b826e2d3f71ccc5adab497a8f966644a9",
+      "cross_instruction_queries": 1785,
+      "physical_counts": {
+        "real_panorama_acquisitions": 5084,
+        "off_location_queries": 1577,
+        "queries": 6869,
+        "camera_aim_rotations": 7102,
+        "physical_graph_actions": 4562,
+        "physical_edges": 6291
+      },
+      "endpoint_changes": 110,
+      "raw": {
+        "identity.json": "6e76619be6202580335e6157ccba1d44abae8675a260ac11dfe234dd418735a5",
+        "complete.json": "ee464970f170205efcf03de688e7bd8f1ef3eaef4e1fedb0442e9175f055673c",
+        "metrics.json": "b9e857b10ae1a611c29ab6d5457a511afd348e4a7569a6301715636ba27fe82c",
+        "episodes.jsonl": "1fed273a9669a7ecf135fa2695c8a16d3a5c4e5a243ab8c470f1c505a053528c",
+        "predictions.json": "5c32a8d525a48fc1356e3d145035e1209a1e2dd13cf372f2c068ca79c79dfad9",
+        "physical-timeline.jsonl.gz": "8395a7bae25d57c5c52b9c24089ae787f6434c663d7b72b8161422dc1df08b1b"
+      },
+      "assets": {
+        "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+        "annotations/R2R_val_seen_enc.json": "90e8738534918a929eeb75043c0151cb3ff1ca6a860488dd43a0b126f92f482b",
+        "connectivity/17DRP5sb8fy_connectivity.json": "3a418cd67154c5c29f13c4b666eb4b099f57cf2a3217c0629344551d54656022",
+        "connectivity/1LXtFkjw3qL_connectivity.json": "5f6f920a8406be3944d327900c7f33bfd603f20b2a668ae55192f9e97a6f4b66",
+        "connectivity/1pXnuDYAj8r_connectivity.json": "f7c9345a17ff416ff22815d9a1b3c59a946e49f4989edd7ecf1c44cabc6730cf",
+        "connectivity/29hnd4uzFmX_connectivity.json": "dc3c49bf48cb4fd4a40561c24608fc799bbfca1f44a39da83f632a1ab9c48197",
+        "connectivity/2n8kARJN3HM_connectivity.json": "356ecab3fe8ec66a97bf57eb2bdbc44a892e063e108e3dec083c5bc973a12559",
+        "connectivity/5LpN3gDmAk7_connectivity.json": "2b24541c87a08fdb98d1cd7665cf803a4be7bec146d3339d47b093d58f0152e4",
+        "connectivity/5q7pvUzZiYa_connectivity.json": "cf54f94f79b2e9e21b9dc7da56b9cbe17bbfae6bf53ddc5b30dc8dfa9b687c09",
+        "connectivity/759xd9YjKW5_connectivity.json": "536c637941aca68e2084c8fa2118860340c4d074f2e3fc1eadf8a551da32de53",
+        "connectivity/7y3sRwLe3Va_connectivity.json": "d24f3942075fe72fc081fc439e305fd765a235005247981db6aebf0eec9641fe",
+        "connectivity/82sE5b5pLXE_connectivity.json": "3824204bb9439cc110e8e81bf424e741539a00fc0890de78b2ba11036163848f",
+        "connectivity/8WUmhLawc2A_connectivity.json": "4f41c327d879b4eeb436702b68c9483313d9a39cc6c09fe75276d07c04775a30",
+        "connectivity/B6ByNegPMKs_connectivity.json": "49d2316a4d234842dd1ad210d48e6a2aa092f0e52d6677cfc9104187f316c9d9",
+        "connectivity/D7N2EKCX4Sj_connectivity.json": "8acc56b8f977f311eab7a440e7f00f345782678615efc2099c84fbef93aad9fc",
+        "connectivity/E9uDoFAP3SH_connectivity.json": "146f9722fccc69d968920437c204436135d9ec76e462a25e693397ed8a3c2fba",
+        "connectivity/EDJbREhghzL_connectivity.json": "786e3d0935a8c99d7210abf03ff73893ca14f9686e98e73b583e655fddc6afe2",
+        "connectivity/JF19kD82Mey_connectivity.json": "b1bff5c02c38b92f9d65166125015e864055e917bc5ec82ecd329e5fc39ee48d",
+        "connectivity/JeFG25nYj2p_connectivity.json": "03ca7058be35acf06c0547855b33a3fec982f383e8c261b8b0851b56ddb3431f",
+        "connectivity/JmbYfDe2QKZ_connectivity.json": "bbd21c28da7674425ae8d6de662ceef67482aae561d29bf579ac0d7c91be5cf2",
+        "connectivity/PX4nDJXEHrG_connectivity.json": "5c12c9453f7fe456ad84b1000a0b1b471013b0aee9669dcca243d008f3467c6c",
+        "connectivity/Pm6F8kyY3z2_connectivity.json": "2164a84663ffb0640582613787ab3a12b7e17fa275db4d02fe8e7405416086d1",
+        "connectivity/S9hNv5qa7GM_connectivity.json": "04554b82c7083c22563f5ba2502bd57a46b2baabdad1e4d835711550a7e3096a",
+        "connectivity/ULsKaCPVFJR_connectivity.json": "565533c1617620fbcc6b7585beb90c4807fb779cd47f87f2360c7970bd89d361",
+        "connectivity/Uxmj2M2itWa_connectivity.json": "60e3d96ff53abf2e02617c08f487122ad1de7dfcfe411162b130493e4b7b3ed9",
+        "connectivity/V2XKFyX4ASd_connectivity.json": "16d0e0af6521423e2eddb05805ba3bba7b569cb99b099a96493191e145df2ed9",
+        "connectivity/VFuaQ6m2Qom_connectivity.json": "afa8637b047cf53137b22ffffddd67caac9f279f2c3d5f12de81772e463edf6e",
+        "connectivity/VLzqgDo317F_connectivity.json": "e9201eac9463c8889667079f0a61febab3a69f3d06bc545c5a9eb0e3b7db214e",
+        "connectivity/Vvot9Ly1tCj_connectivity.json": "21a9c430e474355a113a421f72fb2d518fae2c3f4f96e770cb3f6589b143f780",
+        "connectivity/VzqfbhrpDEA_connectivity.json": "6b5c2dca3b87098c22321955b8c004982eee15a1257923fc5bf5e004cd89c608",
+        "connectivity/XcA2TqTSSAj_connectivity.json": "da5917f7440e48e6a2d2d24773ab833c14c36e1cf39533906f0f79dd3aeab06a",
+        "connectivity/ZMojNkEp431_connectivity.json": "e9208f6ed9bb4d0d57578083b06a8df1c4c9aa1957a01b5dc58fcfc923f00646",
+        "connectivity/aayBHfsNo7d_connectivity.json": "57a108e8c2e9262fb6f3fe846a2c535d7166fcd1c466df71add2a58a0955b877",
+        "connectivity/ac26ZMwG7aT_connectivity.json": "f4c81bdba32c0f87804c173cf748799cb74be1fbb963cbaa252770db8790207a",
+        "connectivity/b8cTxDM8gDG_connectivity.json": "b9c962eb82d8ceae153f322747c0b807467a7b2e947d63a902e1efdc0a1f5143",
+        "connectivity/cV4RVeZvu5T_connectivity.json": "66de3ebf90f7ad3f3f1c2e490452d10233e1fafbbf2c914db871da4aea1e81a4",
+        "connectivity/dhjEzFoUFzH_connectivity.json": "db4241a7c0fc3b7ca44c260e64aa6e3b86c6a28e021bdc1f81d0ecfb2f6c8171",
+        "connectivity/e9zR4mvMWw7_connectivity.json": "b46dd26e1fd984ff5ac3ceeee2aa1580a69f5dc5cb0a6dbb013c60e4dbae3131",
+        "connectivity/gTV8FGcVJC9_connectivity.json": "d72d87587925a8fba34ce875e720657dae1d8cf27b6b8a4164def1e2a053fa60",
+        "connectivity/i5noydFURQK_connectivity.json": "ef3fff9b49b8f23536fde2963c63d11b5a84cf117411651d8f693d1d521f9bdf",
+        "connectivity/jh4fc5c5qoQ_connectivity.json": "a99b37fa90173a0855c9d3962cd902be6c0d3f9109f29485460ebe1cdb877159",
+        "connectivity/kEZ7cmS4wCh_connectivity.json": "712fa3198658051ec014e1dd5ff82a304d7de01c43d27b1d74f6cefa7445832b",
+        "connectivity/mJXqzFtmKg4_connectivity.json": "f3b9678ca6c657a2957c390ce7b33d661438cc9f231ba8767f628fbc96bc8ac1",
+        "connectivity/p5wJjkQkbXX_connectivity.json": "b72488d93eca5a9566a371885822a95f8bea27be9e01ba6c52295d9a6302e328",
+        "connectivity/pRbA3pwrgk9_connectivity.json": "76a52705a25cbd615f5f986848491082722f1fde0f087d67b760b40b05106c97",
+        "connectivity/qoiz87JEwZ2_connectivity.json": "47197fbf5029c69fd95ab9413caa1e9ada41fd1ddf41a18ebdaed8faa4299288",
+        "connectivity/r1Q1Z4BcV1o_connectivity.json": "670a4e6a16aabfa29a28958fbc915df5c56fcd5e7a009df5137f20c47553fbd2",
+        "connectivity/r47D5H71a5s_connectivity.json": "f2d7d83dc4bcfd357a399f72debfe27c8a8cd47d08209e683e74f8a6245302fd",
+        "connectivity/rPc6DW4iMge_connectivity.json": "a02f63f7e161c527f20f52af7fd3cd8bf07b94822d6624d8e365afa4369d5b27",
+        "connectivity/s8pcmisQ38h_connectivity.json": "c661eac63f82f1697fc22900b8781270d60cb603762c15ad0a8ac6c3a7bf6bc3",
+        "connectivity/sKLMLpTHeUy_connectivity.json": "efc71f060a552d4ad2b7bd046c9574aeb2503d5eae925ac46e2427c206e7c3ec",
+        "connectivity/sT4fr6TAbpF_connectivity.json": "b53e5eae6cde845841e74a981511f78dfa1803c8094dc1f5d20ed3911ffd1db2",
+        "connectivity/uNb9QFRL6hY_connectivity.json": "839ceca94f222fdc72908cb7a0f16c6be68e8310829331ede7e9435f10d71ee3",
+        "connectivity/ur6pFq6Qu1A_connectivity.json": "63c66c2efbcfac5bdee18b3f3e7d8996775d49732dffd482a7f04733e2c4a7eb",
+        "connectivity/vyrNrziPKCB_connectivity.json": "f6ffbe3d19e2ca67db664f565318e01970fb746d889a02e96e6de28faee174b5"
+      },
+      "old_head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "weights": {
+        "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "route": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713"
+      },
+      "recipe": "step-cover",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "route_calls": 6869,
+      "resources": {
+        "elapsed_seconds": 262.10373304900713,
+        "peak_reserved_mib": 830.0,
+        "batch_size": 4,
+        "replicas": 1
+      },
+      "verification": {
+        "audit_run.py": "d3db5d0be514f435cb5ff9e385e00626c6059a2ce87949156c45f25649b97125",
+        "verify_scores.py": "175ac2f20190b9f5a443f7ff83639e90cb2613aac2cf255d1738517bc9385524"
+      },
+      "config_sha256": "a1b1db5e071e131f9c9db9816bfe750ed5f24c521d7ca40c233583fc41c3d5fa",
+      "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+      "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+    },
+    {
+      "split": "val_unseen",
+      "n": 2349,
+      "successes": 1950,
+      "metrics": {
+        "sr": 83.01404853128992,
+        "oracle_sr": 86.54746700723712,
+        "spl": 79.02399652303987,
+        "nDTW": 82.37871999402125,
+        "SDTW": 75.85751660766924,
+        "CLS": 80.56884376409589,
+        "action_steps": 1.6483610046828439,
+        "steps": 5.237973605789698,
+        "lengths": 10.06630501561509,
+        "nav_error": 2.1504652866959884,
+        "oracle_error": 1.4013888590456538,
+        "t_ndtw": 69.04221272322671
+      },
+      "houses": 11,
+      "tour_count": 33,
+      "member_ids_sha256": "c9125d50ace83677c689d4e4687437b16c37b871ab1f35efdc34ea675174b306",
+      "tour_scores_sha256": "13b472d20eda033cccad3841d4ec6d2382fa705749a2794af58a3b44eba8ceba",
+      "tour_weight": "instruction_count",
+      "trajectory": "all physical viewpoints",
+      "access_id": "RTS5-T2-20261221-VU-B4-S0",
+      "instructions": 2349,
+      "tours": 33,
+      "seed": 0,
+      "batch": 4,
+      "execution_order_sha256": "80c679c8cd492505d70069d8ca955670a15774a0657c7aff7896e15aa99e6a0f",
+      "cross_instruction_queries": 14050,
+      "physical_counts": {
+        "real_panorama_acquisitions": 2432,
+        "off_location_queries": 12193,
+        "queries": 16482,
+        "camera_aim_rotations": 14449,
+        "physical_graph_actions": 3872,
+        "physical_edges": 12304
+      },
+      "endpoint_changes": 422,
+      "raw": {
+        "identity.json": "4f29ebb71555ae0791c7717ce28e8fbeaf2a620c264fbd5108048c5cbea75217",
+        "complete.json": "004a23ad972b1b992d703b54faf26028d0a64d31a950bb92ef321b1b4b01a441",
+        "metrics.json": "6ca745af6ae2820896c6d4163ded3ed716b704cd61d6f4e939a0ae8a9c9e2ec3",
+        "episodes.jsonl": "365231fcd1a90db6b727bca08d91816d9a600e2f4f233cae396fec019fa3f9c9",
+        "predictions.json": "f2879fc913c479bb603efdcb5521f025cea243949d150bf26357fc545e62c359",
+        "physical-timeline.jsonl.gz": "f677026850dfa89e0b806d5bad1063038603994dc6f6d473dcb86f5d69621b2c"
+      },
+      "assets": {
+        "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+        "annotations/R2R_val_unseen_enc.json": "840569867584004223e57f196c3d6e72a3081317e5fffd338dccbea21d29f0b3",
+        "connectivity/2azQ1b91cZZ_connectivity.json": "76a3bc8ac818117334a8a31b6adad5ab65947bda27f755bdc478690b171499b8",
+        "connectivity/8194nk5LbLH_connectivity.json": "a296581317baf7ef135424ce3fa181ef722f0568d1acaa4a1be41a0ab9028e29",
+        "connectivity/EU6Fwq7SyZv_connectivity.json": "24783fe20e9cad1785097f7c079928df4fa13f62fe57c9f03539b66461fe723b",
+        "connectivity/QUCTc6BB5sX_connectivity.json": "9a981fe276f158d4df3cf9cb11a88eaba14af152608c50d8b1decdd5b0234c07",
+        "connectivity/TbHJrupSAjP_connectivity.json": "a78bdbec967ee368644a940f79fdaeb4a2922e11a477fd08471990a83eaf23f3",
+        "connectivity/X7HyMhZNoso_connectivity.json": "b1c40a2686badb0eec29e1f2c1406714a385e7563f3f1abe20e610a548e1cb2a",
+        "connectivity/Z6MFQCViBuw_connectivity.json": "2c0646677c1042939ee32bf725e98b101334bcd381ac8354277c3c98231e691c",
+        "connectivity/oLBMNvg9in8_connectivity.json": "7037419d71cf679fcd7115802c32f4b12caea3d4aea5d2dec7e21ab898ceb09b",
+        "connectivity/pLe4wQe7qrG_connectivity.json": "ae68e194ace32a82a14557ca8dc511df8d8e157bf0809a115f0169c4b6c05dfb",
+        "connectivity/x8F5xyUWy9e_connectivity.json": "86f9ebff3b183d6e31e3efa072b6f2d78317b0e175dc77206ded243bfbf82cd2",
+        "connectivity/zsNo4HB9uLZ_connectivity.json": "2b345bff1411860f5ccbbef079f8ff327c271c8ebc10947771d1cea02699d5a2"
+      },
+      "old_head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "weights": {
+        "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "route": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713"
+      },
+      "recipe": "step-cover",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "route_calls": 16482,
+      "resources": {
+        "elapsed_seconds": 635.8222747559921,
+        "peak_reserved_mib": 832.0,
+        "batch_size": 4,
+        "replicas": 1
+      },
+      "verification": {
+        "audit_run.py": "d3db5d0be514f435cb5ff9e385e00626c6059a2ce87949156c45f25649b97125",
+        "verify_scores.py": "175ac2f20190b9f5a443f7ff83639e90cb2613aac2cf255d1738517bc9385524"
+      },
+      "config_sha256": "0353172064489b69cda0be49de30279fd0bad87e0f91b2a62711bc2c9f870de2",
+      "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+      "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+    },
+    {
+      "split": "val_unseen",
+      "n": 2349,
+      "successes": 1950,
+      "metrics": {
+        "sr": 83.01404853128992,
+        "oracle_sr": 86.54746700723712,
+        "spl": 79.02399652303987,
+        "nDTW": 82.37871999402125,
+        "SDTW": 75.85751660766924,
+        "CLS": 80.56884376409589,
+        "action_steps": 1.6483610046828439,
+        "steps": 5.237973605789698,
+        "lengths": 10.06630501561509,
+        "nav_error": 2.1504652866959884,
+        "oracle_error": 1.4013888590456538,
+        "t_ndtw": 69.04221272322671
+      },
+      "houses": 11,
+      "tour_count": 33,
+      "member_ids_sha256": "c9125d50ace83677c689d4e4687437b16c37b871ab1f35efdc34ea675174b306",
+      "tour_scores_sha256": "13b472d20eda033cccad3841d4ec6d2382fa705749a2794af58a3b44eba8ceba",
+      "tour_weight": "instruction_count",
+      "trajectory": "all physical viewpoints",
+      "access_id": "RTS5-T2-20261221-VU-B4-S1",
+      "instructions": 2349,
+      "tours": 33,
+      "seed": 1,
+      "batch": 4,
+      "execution_order_sha256": "ba027b22b5c9f8d6b81537c4ef47fbb407174f67f5a9c3de49ca77c379ec62e7",
+      "cross_instruction_queries": 14050,
+      "physical_counts": {
+        "real_panorama_acquisitions": 2432,
+        "off_location_queries": 12193,
+        "queries": 16482,
+        "camera_aim_rotations": 14449,
+        "physical_graph_actions": 3872,
+        "physical_edges": 12304
+      },
+      "endpoint_changes": 422,
+      "raw": {
+        "identity.json": "c8a0fbfc8c57fc1deb11f31e2cdeb6af76784bc57c180c7d516a2f916b530dbb",
+        "complete.json": "0e215ec0361253f9c98026d76b55ebdf0dc749269abfd2e2bdaffa1928ddffa1",
+        "metrics.json": "6ca745af6ae2820896c6d4163ded3ed716b704cd61d6f4e939a0ae8a9c9e2ec3",
+        "episodes.jsonl": "365231fcd1a90db6b727bca08d91816d9a600e2f4f233cae396fec019fa3f9c9",
+        "predictions.json": "f2879fc913c479bb603efdcb5521f025cea243949d150bf26357fc545e62c359",
+        "physical-timeline.jsonl.gz": "f776c59a105775b81f739c1ccb796d07957538c04d9b7fdb0cdca2c87438edc9"
+      },
+      "assets": {
+        "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+        "annotations/R2R_val_unseen_enc.json": "840569867584004223e57f196c3d6e72a3081317e5fffd338dccbea21d29f0b3",
+        "connectivity/2azQ1b91cZZ_connectivity.json": "76a3bc8ac818117334a8a31b6adad5ab65947bda27f755bdc478690b171499b8",
+        "connectivity/8194nk5LbLH_connectivity.json": "a296581317baf7ef135424ce3fa181ef722f0568d1acaa4a1be41a0ab9028e29",
+        "connectivity/EU6Fwq7SyZv_connectivity.json": "24783fe20e9cad1785097f7c079928df4fa13f62fe57c9f03539b66461fe723b",
+        "connectivity/QUCTc6BB5sX_connectivity.json": "9a981fe276f158d4df3cf9cb11a88eaba14af152608c50d8b1decdd5b0234c07",
+        "connectivity/TbHJrupSAjP_connectivity.json": "a78bdbec967ee368644a940f79fdaeb4a2922e11a477fd08471990a83eaf23f3",
+        "connectivity/X7HyMhZNoso_connectivity.json": "b1c40a2686badb0eec29e1f2c1406714a385e7563f3f1abe20e610a548e1cb2a",
+        "connectivity/Z6MFQCViBuw_connectivity.json": "2c0646677c1042939ee32bf725e98b101334bcd381ac8354277c3c98231e691c",
+        "connectivity/oLBMNvg9in8_connectivity.json": "7037419d71cf679fcd7115802c32f4b12caea3d4aea5d2dec7e21ab898ceb09b",
+        "connectivity/pLe4wQe7qrG_connectivity.json": "ae68e194ace32a82a14557ca8dc511df8d8e157bf0809a115f0169c4b6c05dfb",
+        "connectivity/x8F5xyUWy9e_connectivity.json": "86f9ebff3b183d6e31e3efa072b6f2d78317b0e175dc77206ded243bfbf82cd2",
+        "connectivity/zsNo4HB9uLZ_connectivity.json": "2b345bff1411860f5ccbbef079f8ff327c271c8ebc10947771d1cea02699d5a2"
+      },
+      "old_head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "weights": {
+        "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "route": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713"
+      },
+      "recipe": "step-cover",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "route_calls": 16482,
+      "resources": {
+        "elapsed_seconds": 586.3456033489929,
+        "peak_reserved_mib": 830.0,
+        "batch_size": 4,
+        "replicas": 1
+      },
+      "verification": {
+        "audit_run.py": "d3db5d0be514f435cb5ff9e385e00626c6059a2ce87949156c45f25649b97125",
+        "verify_scores.py": "175ac2f20190b9f5a443f7ff83639e90cb2613aac2cf255d1738517bc9385524"
+      },
+      "config_sha256": "6109daf0657452bd01d98b90d3e55a7e4c5e22fd361d8f863b8a665da78d7420",
+      "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+      "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+    },
+    {
+      "split": "val_unseen",
+      "n": 2349,
+      "successes": 1950,
+      "metrics": {
+        "sr": 83.01404853128992,
+        "oracle_sr": 86.54746700723712,
+        "spl": 79.02399652303987,
+        "nDTW": 82.37871999402125,
+        "SDTW": 75.85751660766924,
+        "CLS": 80.56884376409589,
+        "action_steps": 1.6483610046828439,
+        "steps": 5.237973605789698,
+        "lengths": 10.06630501561509,
+        "nav_error": 2.1504652866959884,
+        "oracle_error": 1.4013888590456538,
+        "t_ndtw": 69.04221272322671
+      },
+      "houses": 11,
+      "tour_count": 33,
+      "member_ids_sha256": "c9125d50ace83677c689d4e4687437b16c37b871ab1f35efdc34ea675174b306",
+      "tour_scores_sha256": "13b472d20eda033cccad3841d4ec6d2382fa705749a2794af58a3b44eba8ceba",
+      "tour_weight": "instruction_count",
+      "trajectory": "all physical viewpoints",
+      "access_id": "RTS5-T2-20261221-VU-B4-S2",
+      "instructions": 2349,
+      "tours": 33,
+      "seed": 2,
+      "batch": 4,
+      "execution_order_sha256": "5ee66b3b364c13e47527813961bfb0d4f5cbcba74c74e9385f4095b13089740c",
+      "cross_instruction_queries": 14050,
+      "physical_counts": {
+        "real_panorama_acquisitions": 2432,
+        "off_location_queries": 12193,
+        "queries": 16482,
+        "camera_aim_rotations": 14449,
+        "physical_graph_actions": 3872,
+        "physical_edges": 12304
+      },
+      "endpoint_changes": 422,
+      "raw": {
+        "identity.json": "2fd3534544da3193c3a6b131c064a9a96d91483703ee642a0339fe5a27b3942b",
+        "complete.json": "a2633aca7f5baf93032ac1893536e288e14a0d8bba73b586110918512136038e",
+        "metrics.json": "6ca745af6ae2820896c6d4163ded3ed716b704cd61d6f4e939a0ae8a9c9e2ec3",
+        "episodes.jsonl": "365231fcd1a90db6b727bca08d91816d9a600e2f4f233cae396fec019fa3f9c9",
+        "predictions.json": "f2879fc913c479bb603efdcb5521f025cea243949d150bf26357fc545e62c359",
+        "physical-timeline.jsonl.gz": "ece8db375b1b26a7624db982c53ae2950ea0873a90e0cea3b4d4198ac64e4a10"
+      },
+      "assets": {
+        "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+        "annotations/R2R_val_unseen_enc.json": "840569867584004223e57f196c3d6e72a3081317e5fffd338dccbea21d29f0b3",
+        "connectivity/2azQ1b91cZZ_connectivity.json": "76a3bc8ac818117334a8a31b6adad5ab65947bda27f755bdc478690b171499b8",
+        "connectivity/8194nk5LbLH_connectivity.json": "a296581317baf7ef135424ce3fa181ef722f0568d1acaa4a1be41a0ab9028e29",
+        "connectivity/EU6Fwq7SyZv_connectivity.json": "24783fe20e9cad1785097f7c079928df4fa13f62fe57c9f03539b66461fe723b",
+        "connectivity/QUCTc6BB5sX_connectivity.json": "9a981fe276f158d4df3cf9cb11a88eaba14af152608c50d8b1decdd5b0234c07",
+        "connectivity/TbHJrupSAjP_connectivity.json": "a78bdbec967ee368644a940f79fdaeb4a2922e11a477fd08471990a83eaf23f3",
+        "connectivity/X7HyMhZNoso_connectivity.json": "b1c40a2686badb0eec29e1f2c1406714a385e7563f3f1abe20e610a548e1cb2a",
+        "connectivity/Z6MFQCViBuw_connectivity.json": "2c0646677c1042939ee32bf725e98b101334bcd381ac8354277c3c98231e691c",
+        "connectivity/oLBMNvg9in8_connectivity.json": "7037419d71cf679fcd7115802c32f4b12caea3d4aea5d2dec7e21ab898ceb09b",
+        "connectivity/pLe4wQe7qrG_connectivity.json": "ae68e194ace32a82a14557ca8dc511df8d8e157bf0809a115f0169c4b6c05dfb",
+        "connectivity/x8F5xyUWy9e_connectivity.json": "86f9ebff3b183d6e31e3efa072b6f2d78317b0e175dc77206ded243bfbf82cd2",
+        "connectivity/zsNo4HB9uLZ_connectivity.json": "2b345bff1411860f5ccbbef079f8ff327c271c8ebc10947771d1cea02699d5a2"
+      },
+      "old_head_calls": {
+        "global_sap_head": 0,
+        "local_sap_head": 0,
+        "sap_fuse_linear": 0
+      },
+      "weights": {
+        "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "route": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713"
+      },
+      "recipe": "step-cover",
+      "decoder": {
+        "mode": "cover",
+        "temperature": 2.5,
+        "cost": 0.03,
+        "threshold": 0.07
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "route_calls": 16482,
+      "resources": {
+        "elapsed_seconds": 666.9935559539881,
+        "peak_reserved_mib": 832.0,
+        "batch_size": 4,
+        "replicas": 1
+      },
+      "verification": {
+        "audit_run.py": "d3db5d0be514f435cb5ff9e385e00626c6059a2ce87949156c45f25649b97125",
+        "verify_scores.py": "175ac2f20190b9f5a443f7ff83639e90cb2613aac2cf255d1738517bc9385524"
+      },
+      "config_sha256": "a1b1db5e071e131f9c9db9816bfe750ed5f24c521d7ca40c233583fc41c3d5fa",
+      "code_sha256": "c3451f6410353211342defb6bac68908e5599ff152403fd23f462297e608928c",
+      "checkpoint_sha256": "1ec027c2d9296af63114e6c4ab643d96279132dc18e854969fd5e0f41efcf47b"
+    }
+  ],
+  "mean_and_sample_sd": {
+    "val_seen": {
+      "TL": {
+        "mean": 12.593576067401099,
+        "sample_sd": 0.0
+      },
+      "NE": {
+        "mean": 2.148277552054941,
+        "sample_sd": 0.0
+      },
+      "nDTW": {
+        "mean": 80.27964301111159,
+        "sample_sd": 0.0
+      },
+      "SR": {
+        "mean": 81.99802176063304,
+        "sample_sd": 0.0
+      },
+      "SPL": {
+        "mean": 75.65857358337195,
+        "sample_sd": 0.0
+      },
+      "t-nDTW": {
+        "mean": 67.74330028101396,
+        "sample_sd": 0.0
+      }
+    },
+    "val_unseen": {
+      "TL": {
+        "mean": 10.06630501561509,
+        "sample_sd": 0.0
+      },
+      "NE": {
+        "mean": 2.1504652866959884,
+        "sample_sd": 0.0
+      },
+      "nDTW": {
+        "mean": 82.37871999402125,
+        "sample_sd": 0.0
+      },
+      "SR": {
+        "mean": 83.01404853128992,
+        "sample_sd": 0.0
+      },
+      "SPL": {
+        "mean": 79.02399652303987,
+        "sample_sd": 0.0
+      },
+      "t-nDTW": {
+        "mean": 69.04221272322671,
+        "sample_sd": 0.0
+      }
+    }
+  },
+  "replication": {
+    "val_seen": {
+      "unique_orders": 3,
+      "unique_predictions": 1
+    },
+    "val_unseen": {
+      "unique_orders": 3,
+      "unique_predictions": 1
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "tours": [
+    {
+      "scan": "pLe4wQe7qrG",
+      "index": 0,
+      "n": 6,
+      "t_nDTW": 51.18102936630298
+    },
+    {
+      "scan": "pLe4wQe7qrG",
+      "index": 1,
+      "n": 6,
+      "t_nDTW": 35.92790637670733
+    },
+    {
+      "scan": "pLe4wQe7qrG",
+      "index": 2,
+      "n": 6,
+      "t_nDTW": 34.72643058579666
+    },
+    {
+      "scan": "8194nk5LbLH",
+      "index": 0,
+      "n": 15,
+      "t_nDTW": 37.0621115182872
+    },
+    {
+      "scan": "8194nk5LbLH",
+      "index": 1,
+      "n": 15,
+      "t_nDTW": 59.94733636662234
+    },
+    {
+      "scan": "8194nk5LbLH",
+      "index": 2,
+      "n": 15,
+      "t_nDTW": 55.791905844945454
+    },
+    {
+      "scan": "x8F5xyUWy9e",
+      "index": 0,
+      "n": 47,
+      "t_nDTW": 81.46829452205598
+    },
+    {
+      "scan": "x8F5xyUWy9e",
+      "index": 1,
+      "n": 47,
+      "t_nDTW": 79.91972955904579
+    },
+    {
+      "scan": "x8F5xyUWy9e",
+      "index": 2,
+      "n": 47,
+      "t_nDTW": 72.57389937342981
+    },
+    {
+      "scan": "Z6MFQCViBuw",
+      "index": 0,
+      "n": 60,
+      "t_nDTW": 36.58382374033792
+    },
+    {
+      "scan": "Z6MFQCViBuw",
+      "index": 1,
+      "n": 60,
+      "t_nDTW": 23.43331614596938
+    },
+    {
+      "scan": "Z6MFQCViBuw",
+      "index": 2,
+      "n": 60,
+      "t_nDTW": 40.79003672526855
+    },
+    {
+      "scan": "EU6Fwq7SyZv",
+      "index": 0,
+      "n": 64,
+      "t_nDTW": 69.96989565653661
+    },
+    {
+      "scan": "EU6Fwq7SyZv",
+      "index": 1,
+      "n": 64,
+      "t_nDTW": 62.540674946388684
+    },
+    {
+      "scan": "EU6Fwq7SyZv",
+      "index": 2,
+      "n": 64,
+      "t_nDTW": 65.37782569209054
+    },
+    {
+      "scan": "QUCTc6BB5sX",
+      "index": 0,
+      "n": 93,
+      "t_nDTW": 53.7366453302526
+    },
+    {
+      "scan": "QUCTc6BB5sX",
+      "index": 1,
+      "n": 93,
+      "t_nDTW": 61.41708561081893
+    },
+    {
+      "scan": "QUCTc6BB5sX",
+      "index": 2,
+      "n": 93,
+      "t_nDTW": 68.45939519838964
+    },
+    {
+      "scan": "X7HyMhZNoso",
+      "index": 0,
+      "n": 98,
+      "t_nDTW": 81.3917974391966
+    },
+    {
+      "scan": "X7HyMhZNoso",
+      "index": 1,
+      "n": 98,
+      "t_nDTW": 79.42703833160213
+    },
+    {
+      "scan": "X7HyMhZNoso",
+      "index": 2,
+      "n": 98,
+      "t_nDTW": 78.28542847969929
+    },
+    {
+      "scan": "2azQ1b91cZZ",
+      "index": 0,
+      "n": 100,
+      "t_nDTW": 57.14848751965087
+    },
+    {
+      "scan": "2azQ1b91cZZ",
+      "index": 1,
+      "n": 100,
+      "t_nDTW": 52.23236933339979
+    },
+    {
+      "scan": "2azQ1b91cZZ",
+      "index": 2,
+      "n": 100,
+      "t_nDTW": 66.21486776360277
+    },
+    {
+      "scan": "TbHJrupSAjP",
+      "index": 0,
+      "n": 100,
+      "t_nDTW": 77.66656556470069
+    },
+    {
+      "scan": "TbHJrupSAjP",
+      "index": 1,
+      "n": 100,
+      "t_nDTW": 77.4008686169758
+    },
+    {
+      "scan": "TbHJrupSAjP",
+      "index": 2,
+      "n": 100,
+      "t_nDTW": 77.81836193880099
+    },
+    {
+      "scan": "oLBMNvg9in8",
+      "index": 0,
+      "n": 100,
+      "t_nDTW": 85.45611459447947
+    },
+    {
+      "scan": "oLBMNvg9in8",
+      "index": 1,
+      "n": 100,
+      "t_nDTW": 83.95026600781989
+    },
+    {
+      "scan": "oLBMNvg9in8",
+      "index": 2,
+      "n": 100,
+      "t_nDTW": 81.66303502955577
+    },
+    {
+      "scan": "zsNo4HB9uLZ",
+      "index": 0,
+      "n": 100,
+      "t_nDTW": 77.97615357632348
+    },
+    {
+      "scan": "zsNo4HB9uLZ",
+      "index": 1,
+      "n": 100,
+      "t_nDTW": 78.81126989712882
+    },
+    {
+      "scan": "zsNo4HB9uLZ",
+      "index": 2,
+      "n": 100,
+      "t_nDTW": 73.05552209237808
+    }
+  ],
+  "t_ndtw": 69.04221272322671,
+  "instruction_count": 2349,
+  "tour_count": 33
+}

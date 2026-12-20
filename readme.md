@@ -4,7 +4,11 @@
 
 ## World-model comparison (Table II)
 
-![IR2R Table II. H14-RCMA reaches 82.29% SR on Val Seen and 82.97% on Val Unseen.](results/20261130-table-ii-multiseed/table-ii.png)
+![IR2R Table II. H14-Route Transformer reaches 82.00% SR on Val Seen and 83.01% on Val Unseen.](results/20261130-table-ii-multiseed/table-ii.png)
+
+**H14-Route Transformer** retains the frozen ScaleVLN-H14 encoders and uses a shared action score for STOP and every legal destination. It selects a reachable stopping point by the predicted probability of finishing within three meters of the goal.
+
+Across evaluation seeds 0, 1 and 2, it averages **82.00% SR and 75.66% SPL** on Val Seen and **83.01% SR and 79.02% SPL** on Val Unseen. Each seed produced the same predictions by instruction despite different tour schedules. [Six runs](results/20261221-routeformer-sap5-table2/README.md) · [Training and inference](experiments/route-transformer/README.md) · [Development ablations](results/20261221-routeformer-sap5/ablation.md)
 
 **H14-RCMA** uses Route-Conditioned Memory Attention with a frozen ScaleVLN-H14 policy. At each preview step, a candidate route queries past panoramas unique to that route.
 
@@ -12,7 +16,7 @@ H14-RCMA averages **82.29% SR and 75.54% SPL** on Val Seen and **82.97% SR and 7
 
 H14 with cross-instruction memory averages **81.21% SR and 75.88% SPL** on Val Seen and **80.97% SR and 77.23% SPL** on Val Unseen. U08 averages 73.69% SR and 68.46% SPL on Val Seen and 78.29% SR and 73.92% SPL on Val Unseen. [Full table](results/20261130-table-ii-multiseed/table-ii.md) · [Per-seed results](results/20261130-table-ii-multiseed/per-seed.tsv) · [U08 code](experiments/u08/README.md)
 
-Both H14 rows use every visited viewpoint for t-nDTW, including intermediate viewpoints within each movement segment. The memory baseline scores **68.11** on Val Seen and **69.46** on Val Unseen. The corresponding scores for H14-RCMA are 66.69 and 69.29. Boldface in these columns compares only the H14 rows because the other methods retain their original trajectory sampling. [Scoring code and per-seed results](results/20261207-h14-memory-table2/README.md)
+The three H14 methods count every visited viewpoint for t-nDTW, including intermediate viewpoints within each movement segment. The memory baseline scores **68.11** on Val Seen and **69.46** on Val Unseen. The corresponding scores are 66.69 and 69.29 for H14-RCMA, and 67.74 and 69.04 for H14-Route Transformer. Boldface in these columns compares the three H14 methods because the other rows retain their original trajectory sampling. [Scoring code](experiments/route-transformer/table2/verify_scores.py)
 
 The [single-H14 navigation code](experiments/h14-memory/README.md) adds a cross-instruction panorama cache to frozen ScaleVLN-H14. The memory-only configuration achieved 80.97% SR and 77.23% SPL on IR2R val_unseen (2,349 instructions, batch 8, seed 0). [Configuration and evaluated source hashes](experiments/h14-memory/release.json)
 

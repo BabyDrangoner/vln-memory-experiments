@@ -1,0 +1,72 @@
+{
+  "selected": "step-cover",
+  "decoder": {
+    "mode": "cover",
+    "temperature": 2.5,
+    "cost": 0.03,
+    "threshold": 0.07
+  },
+  "epoch": 4,
+  "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+  "discovery": {
+    "label": "step-cover",
+    "mode": "step",
+    "decoder": {
+      "mode": "cover",
+      "temperature": 2.5,
+      "cost": 0.03,
+      "threshold": 0.07
+    },
+    "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+    "epoch": 4,
+    "n": 411,
+    "successes": 395,
+    "sr": 96.10705596107056,
+    "spl": 94.09103227241425,
+    "ne": 0.6180256697001115,
+    "queries": 2569,
+    "recalls": 2128,
+    "head_calls": {
+      "global_sap_head": 0,
+      "local_sap_head": 0,
+      "sap_fuse_linear": 0
+    },
+    "route_calls": 2569,
+    "parity_steps": 0,
+    "max_logit_error": 0.0,
+    "changed_stop": 44,
+    "elapsed_s": 31.15616011619568
+  },
+  "confirm": {
+    "label": "step-cover",
+    "mode": "step",
+    "decoder": {
+      "mode": "cover",
+      "temperature": 2.5,
+      "cost": 0.03,
+      "threshold": 0.07
+    },
+    "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+    "epoch": 4,
+    "n": 552,
+    "successes": 536,
+    "sr": 97.10144927536231,
+    "spl": 95.54126782032718,
+    "ne": 0.5699204741471013,
+    "queries": 3408,
+    "recalls": 2792,
+    "head_calls": {
+      "global_sap_head": 0,
+      "local_sap_head": 0,
+      "sap_fuse_linear": 0
+    },
+    "route_calls": 3408,
+    "parity_steps": 0,
+    "max_logit_error": 0.0,
+    "changed_stop": 74,
+    "elapsed_s": 38.741716384887695
+  },
+  "base_git": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+  "plan_sha": "e199360b959938d77e3404637274b6edbe1f9d5d006d41d56d762be050dae298",
+  "freeze_sha": "37aa0e4fcb9f4fd510b915706a69bdc15265c599957f21d55767b3ce8ad40e3a"
+}

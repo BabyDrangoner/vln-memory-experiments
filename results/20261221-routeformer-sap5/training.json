@@ -1,0 +1,587 @@
+{
+  "source": {
+    "stage3": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+    "h14": {
+      "external_assets": {
+        "assets/h14-weights/duet_vit-h14_ft_best_val_unseen": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+        "assets/h14-features/clip_vit-h14_mp3d_original.hdf5": "7b0ae9641aa5926082a76da510d1fe33fb26e93e2eb0338f40867bf31bfc8799",
+        "expert.py": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a",
+        "online.py": "417beaa12519d368d3beff6e154bf4455c2abefa54a780a2f3d4f98bdbc590b3",
+        "bert-config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+        "map_nav_src/models/vilmodel.py": "313ead190800aa11277aa3549c56e9d0b63b09f678620940766bfadbf698d8ca",
+        "map_nav_src/models/ops.py": "54abfd78b3172113a5ff34730b61b3d107b2606cad2316f59209e6fc78416be8",
+        "map_nav_src/models/graph_utils.py": "efa87875995af9c37420634d749c2291cc184fa766f5019cfbe7183d553f1095",
+        "map_nav_src/models/transformer.py": "cb128fb8b505fff29b9d4b1f09f7b9383020db49e3e9ee933506a42fd4848cca"
+      },
+      "model": "ScaleVLN DUET CLIP ViT-h14",
+      "feature_dim": 1024,
+      "model_epoch": 42501,
+      "tensor_count": 423,
+      "upstream_revision": "3bdff0da2216066cade2e7923c4ad0b5c36d6592",
+      "release_revision": "8ef638db28d49184e23ad3edf8aa5281fd8db7e3",
+      "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "torch": "2.5.1+cu121",
+    "git_base": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+    "files": {
+      "lab/collect.py": "59c68bbc02b3fdcc3eb467a597b29cb9a94937cdf266d1e3fb5b62e8bcdf0fb5",
+      "lab/capture.py": "288110ad986cec0df41e76778d24d5cd0131674988db899a5f71d1609821c068",
+      "src/model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+      "src/collector.py": "f9d34979ce351b972eee2b3c7824d35b342d10e0fba3a60ffecea85e3c30649a",
+      "src/env.py": "552fa55374a32f455becb71f0dcb1052910a9c55378eb6477f92468e68943138",
+      "src/evaluate.py": "748c83167d77beee6242445a8388da95b279231ad6594b22da04e6d07147b41a",
+      "src/train.py": "8e750c5a368f669cfee3da04e7b126c9969c551d4c087083ab8886184ca9f9a5",
+      "src/roster.json": "9e196f2f993188d4078a51c48580bf4e23d4ef2db88b6cde0ba46510d246ae7d",
+      "scale/planner.py": "148c345d4d70c314cff783dc99ac8210bd3ab54b0a599069c9d9cfed24d7abce",
+      "scale/config-h14-alone.json": "7078956ac33a8ce08f40e5f8e43b4cc0d75ae1a2811754952e03e540f2cc71c1"
+    }
+  },
+  "traces": {
+    "train_fit": {
+      "panel": "train_fit",
+      "counts": {
+        "n": 3712,
+        "successes": 3481,
+        "sr": 93.77693965517241,
+        "spl": 92.17689170439431,
+        "ne": 0.7044730958110835,
+        "queries": 23082,
+        "recalls": 18369
+      },
+      "calls": {
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 23082,
+        "parity_steps": 0,
+        "max_logit_error": 0.0
+      },
+      "seconds": 603.1668357849121,
+      "parts": {
+        "part-000.pt": "5c9070b6f01048c6a2d19afe82d1ef40389bcac247c6d3b8052a1b7383caf06c",
+        "part-001.pt": "1ff0f4abbf8a8ed081b83dfe44d4a010842dca140d799b27ff60bff6a77cb680",
+        "part-002.pt": "be4a527f07e8cf6e72636d4d9d8911a520dc49222e5894009237b3055db47952",
+        "part-003.pt": "7298f8aae1332526058cd03d1652cef0101af0731de3be02730af24e4c8a6121",
+        "part-004.pt": "23b499bdcaee1446c88cc74cb90d9e5f4ddb25f97df82bcccaedc0c5a2f6ed47",
+        "part-005.pt": "702ec07bee82328c3b757143dcbb19f9fd959dd9ce80577457e018e762ad0d4a",
+        "part-006.pt": "bbb7550c621dc0db86faaff11c6a8f8cb7f6cfc696db332558cd395829f87ea3",
+        "part-007.pt": "37de1a4749e51fe7876774e06f50196607a6c849f976d9ff0ab51bc35ac09c23",
+        "part-008.pt": "821a592e3443ed32c43f4483bb0c3893b3fb2cb032bfd03fefbe50c485241f2c",
+        "part-009.pt": "34f3b72f84081bf4caa9e3e9234c92fa34af9a342aba837ce2d8b29f29451b09",
+        "part-010.pt": "9cade9a515080580e3ae54ee0f2633e8fc807c907a47a5bbe7c4b73e5ad40ca1",
+        "part-011.pt": "3768c5dc683fab5e9c9fb4fa9cf9e6420023aa1d915134fc2ecdf6084166b751",
+        "part-012.pt": "721e10837151ca2c47f85f0f75d85f013b2e44d9cae22a307ee789dedcb7da95",
+        "part-013.pt": "b4719d97e7495f10bab9a58b118135caa24f70251f510f97ddddb417a76644f4",
+        "part-014.pt": "5212383b7a7c6f7eecf27ef8cabac8c95a950c090b94f7a9bf41b083ab49d309",
+        "part-015.pt": "56038b47f44bf3c92e7d4fec590284b7b2d78d5b9de5febd766fec0364274b26",
+        "part-016.pt": "3eade96468afeb43c80218b3561a4e53cb069dc810ee693bfb2278d17466a5dd",
+        "part-017.pt": "b9c121ba59fcd78ad7089470a4ff4bb7fc05cd6b3b7a8db2bbd61e4e42ccca1a",
+        "part-018.pt": "35bf7f23a941ee1a514bda5984b0a235cfb1f3f60fa47984e8afe7048e15d41f",
+        "part-019.pt": "243fc0fbbf2fa36f90a1fa6563149bee924ef096cb248dfe2ebbb693bc5bac2d",
+        "part-020.pt": "efac46a34d15d7ced3729497731a302e83986eecae3d44141a46ce922b29099f",
+        "part-021.pt": "941ca9fdfd76cb946560756d29879de38ff11b670b39761bdcbf8f3463ba4889",
+        "part-022.pt": "69f5e5d1c48cd5b0aab60b9622f05406c857c7688fcc8c0d35e36e28cd18a7e2",
+        "part-023.pt": "ed783190b62973708e0df7ab088fb510f793b6f306fbd4dae7f0030699d650fb",
+        "part-024.pt": "4541013a3f4b8ba9f00a3b6d122ad2b5bb4dfaa026b5e29bb6216f85698645d2",
+        "part-025.pt": "0bf86ad8b5417d271b97748bab81ed16d314e325b2d8ebaf00e005c1f76f4a37",
+        "part-026.pt": "af360e7f40e1cb1acb47bd31ed082a2e9c78f6b1d491314e3468a96de22a68ad",
+        "part-027.pt": "2fad3671eaa07f9cbdfe8ee7f7f224fa1f9f1135cb720fb291e60b3273ce5294",
+        "part-028.pt": "3a95e2e4c05c6eb463cc736a5c83effe62b95af2dfe0ce090e6b0b04e899f030"
+      },
+      "manifest_sha256": "954885c0e1fdf8a6400b02d5b09b170b86747777a7005a1a6e47f3992b1b35dd"
+    },
+    "discovery": {
+      "panel": "discovery",
+      "counts": {
+        "n": 411,
+        "successes": 389,
+        "sr": 94.64720194647202,
+        "spl": 92.7513111859244,
+        "ne": 0.4944485905776226,
+        "queries": 2568,
+        "recalls": 2127
+      },
+      "calls": {
+        "head_calls": {
+          "global_sap_head": 0,
+          "local_sap_head": 0,
+          "sap_fuse_linear": 0
+        },
+        "route_calls": 2568,
+        "parity_steps": 0,
+        "max_logit_error": 0.0
+      },
+      "seconds": 60.37606334686279,
+      "parts": {
+        "part-000.pt": "9de9fa49b2a858568af9b14ad64fadff8543e6e13f4add863ee34c49c714921d",
+        "part-001.pt": "8fb4553aa8c98cf710647f42b625d8d0ec72717b8c2916c902502539c6787c66",
+        "part-002.pt": "b23b1e1006b381df5dcd3b765b0323545b01b771559611ed67628d0e321fb43b",
+        "part-003.pt": "ba7b3ab15eb0145781e3c012ff1c6776b158f32f6b5ae8f26ab458e775144216"
+      },
+      "manifest_sha256": "5224669235851b52ab4dc71972d2d7728721408c758f48fe260ab333b6646f44"
+    }
+  },
+  "runs": {
+    "step": {
+      "done": {
+        "mode": "step",
+        "epoch": 4,
+        "checkpoint": "a61d75eaa8766da9f908269c1342373dc61e5893726b776286ca6408496bc713",
+        "peak_MiB": 3404.0
+      },
+      "bytes": 22471092,
+      "history": [
+        {
+          "epoch": 1,
+          "seconds": 6.611308574676514,
+          "dev": {
+            "loss": 0.20421266555786133,
+            "components": [
+              0.005277945660054684,
+              0.19893471896648407,
+              0.1335662454366684,
+              0.4113655984401703
+            ],
+            "changed": 11,
+            "to_near": 0,
+            "from_near": 1,
+            "decisions": 2568
+          },
+          "train": [
+            0.0037588593550026417,
+            0.17154701054096222,
+            0.09098807722330093,
+            0.41226884722709656
+          ]
+        },
+        {
+          "epoch": 2,
+          "seconds": 12.261560201644897,
+          "dev": {
+            "loss": 0.20494715869426727,
+            "components": [
+              0.0029072172474116087,
+              0.2020399421453476,
+              0.13501262664794922,
+              0.41476693749427795
+            ],
+            "changed": 15,
+            "to_near": 0,
+            "from_near": 1,
+            "decisions": 2568
+          },
+          "train": [
+            0.0046294271014630795,
+            0.16853205859661102,
+            0.09080967307090759,
+            0.412271648645401
+          ]
+        },
+        {
+          "epoch": 3,
+          "seconds": 17.654179096221924,
+          "dev": {
+            "loss": 0.20339666306972504,
+            "components": [
+              0.004825393669307232,
+              0.19857126474380493,
+              0.13437619805335999,
+              0.413241982460022
+            ],
+            "changed": 15,
+            "to_near": 0,
+            "from_near": 2,
+            "decisions": 2568
+          },
+          "train": [
+            0.004625624977052212,
+            0.1674189418554306,
+            0.09047086536884308,
+            0.4123554527759552
+          ]
+        },
+        {
+          "epoch": 4,
+          "seconds": 23.278499841690063,
+          "dev": {
+            "loss": 0.20312292873859406,
+            "components": [
+              0.004972590133547783,
+              0.19815033674240112,
+              0.13407884538173676,
+              0.41282132267951965
+            ],
+            "changed": 15,
+            "to_near": 0,
+            "from_near": 2,
+            "decisions": 2568
+          },
+          "train": [
+            0.004841198213398457,
+            0.16667050123214722,
+            0.0904102548956871,
+            0.4123063385486603
+          ]
+        }
+      ],
+      "updated": [
+        "action_block",
+        "action_embed",
+        "geometry",
+        "global_block",
+        "global_token",
+        "local_block",
+        "local_token",
+        "policy",
+        "text"
+      ],
+      "config": {
+        "base": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+        "mode": "step",
+        "seed": 417,
+        "lr": 1.5e-05,
+        "epochs": 4,
+        "episodes_per_batch": 16,
+        "components": [
+          "KL+MSE",
+          "step",
+          "temporal",
+          "region"
+        ],
+        "weights": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "stage": 3,
+        "weight_decay": 0.01,
+        "precision": "FP32 TF32 matmul training",
+        "trainable": 1864129,
+        "torch": "2.5.1+cu121",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "trace_sha": {
+          "train_fit": "954885c0e1fdf8a6400b02d5b09b170b86747777a7005a1a6e47f3992b1b35dd",
+          "discovery": "5224669235851b52ab4dc71972d2d7728721408c758f48fe260ab333b6646f44"
+        },
+        "source": {
+          "fit.py": "fe5e637a4d6d5eb14695112f0a9cc14ab35b278b1bbe4f3a30e5f0d8b3eac438",
+          "model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+          "train.py": "8e750c5a368f669cfee3da04e7b126c9969c551d4c087083ab8886184ca9f9a5",
+          "capture.py": "288110ad986cec0df41e76778d24d5cd0131674988db899a5f71d1609821c068"
+        },
+        "criterion": "lowest weighted discovery objective after an epoch, tie earliest",
+        "remote_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9"
+      },
+      "manifest_sha256": "8ccd5139e88036a4840b8842f297158824db34a75925a225a084c3b1d6dea1e0"
+    },
+    "temporal": {
+      "done": {
+        "mode": "temporal",
+        "epoch": 4,
+        "checkpoint": "4bdbc042538f8a786e4e6c617c9c7350c9e94a57e37888e029d5a9eb55633da4",
+        "peak_MiB": 3404.0
+      },
+      "bytes": 22471092,
+      "history": [
+        {
+          "epoch": 1,
+          "seconds": 5.968964099884033,
+          "dev": {
+            "loss": 0.25645187497138977,
+            "components": [
+              0.005407088436186314,
+              0.19928425550460815,
+              0.12940135598182678,
+              0.40920981764793396
+            ],
+            "changed": 11,
+            "to_near": 0,
+            "from_near": 2,
+            "decisions": 2568
+          },
+          "train": [
+            0.003959669731557369,
+            0.17164966464042664,
+            0.0891532450914383,
+            0.41047266125679016
+          ]
+        },
+        {
+          "epoch": 2,
+          "seconds": 11.45218014717102,
+          "dev": {
+            "loss": 0.25702163577079773,
+            "components": [
+              0.003058594884350896,
+              0.2021246999502182,
+              0.12959586083889008,
+              0.41250139474868774
+            ],
+            "changed": 14,
+            "to_near": 0,
+            "from_near": 2,
+            "decisions": 2568
+          },
+          "train": [
+            0.005011674016714096,
+            0.16882894933223724,
+            0.08741148561239243,
+            0.4098457992076874
+          ]
+        },
+        {
+          "epoch": 3,
+          "seconds": 16.98260736465454,
+          "dev": {
+            "loss": 0.25505709648132324,
+            "components": [
+              0.0051654670387506485,
+              0.19867314398288727,
+              0.1280461847782135,
+              0.4102696180343628
+            ],
+            "changed": 14,
+            "to_near": 0,
+            "from_near": 4,
+            "decisions": 2568
+          },
+          "train": [
+            0.004879076965153217,
+            0.16784000396728516,
+            0.08665992319583893,
+            0.4101838171482086
+          ]
+        },
+        {
+          "epoch": 4,
+          "seconds": 22.625061511993408,
+          "dev": {
+            "loss": 0.2547416687011719,
+            "components": [
+              0.005273686721920967,
+              0.19844715297222137,
+              0.1275520920753479,
+              0.4099973440170288
+            ],
+            "changed": 14,
+            "to_near": 0,
+            "from_near": 3,
+            "decisions": 2568
+          },
+          "train": [
+            0.0051596504636108875,
+            0.16720269620418549,
+            0.08595509827136993,
+            0.4096449613571167
+          ]
+        }
+      ],
+      "updated": [
+        "action_block",
+        "action_embed",
+        "geometry",
+        "global_block",
+        "global_token",
+        "local_block",
+        "local_token",
+        "policy",
+        "text"
+      ],
+      "config": {
+        "base": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+        "mode": "temporal",
+        "seed": 417,
+        "lr": 1.5e-05,
+        "epochs": 4,
+        "episodes_per_batch": 16,
+        "components": [
+          "KL+MSE",
+          "step",
+          "temporal",
+          "region"
+        ],
+        "weights": [
+          1.0,
+          1.0,
+          0.4000000059604645,
+          0.0
+        ],
+        "stage": 3,
+        "weight_decay": 0.01,
+        "precision": "FP32 TF32 matmul training",
+        "trainable": 1864129,
+        "torch": "2.5.1+cu121",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "trace_sha": {
+          "train_fit": "954885c0e1fdf8a6400b02d5b09b170b86747777a7005a1a6e47f3992b1b35dd",
+          "discovery": "5224669235851b52ab4dc71972d2d7728721408c758f48fe260ab333b6646f44"
+        },
+        "source": {
+          "fit.py": "fe5e637a4d6d5eb14695112f0a9cc14ab35b278b1bbe4f3a30e5f0d8b3eac438",
+          "model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+          "train.py": "8e750c5a368f669cfee3da04e7b126c9969c551d4c087083ab8886184ca9f9a5",
+          "capture.py": "288110ad986cec0df41e76778d24d5cd0131674988db899a5f71d1609821c068"
+        },
+        "criterion": "lowest weighted discovery objective after an epoch, tie earliest",
+        "remote_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9"
+      },
+      "manifest_sha256": "e555a0c216b8b9ab37c9655e61f3c6c884ab8dfce6b712dfd5d2851c5a2279d5"
+    },
+    "region": {
+      "done": {
+        "mode": "region",
+        "epoch": 4,
+        "checkpoint": "4e0066b23c7f6eecfaa0ca7597cde9a117f173fd6b717e022a9ec71adb01edf3",
+        "peak_MiB": 3404.0
+      },
+      "bytes": 22471092,
+      "history": [
+        {
+          "epoch": 1,
+          "seconds": 5.850528001785278,
+          "dev": {
+            "loss": 0.4765612483024597,
+            "components": [
+              0.00947569776326418,
+              0.1992143839597702,
+              0.1231539398431778,
+              0.39747193455696106
+            ],
+            "changed": 12,
+            "to_near": 0,
+            "from_near": 2,
+            "decisions": 2568
+          },
+          "train": [
+            0.007237632758915424,
+            0.1709539145231247,
+            0.08677338808774948,
+            0.4013011157512665
+          ]
+        },
+        {
+          "epoch": 2,
+          "seconds": 10.977570295333862,
+          "dev": {
+            "loss": 0.4763668179512024,
+            "components": [
+              0.006224488373845816,
+              0.201449915766716,
+              0.12278790771961212,
+              0.3992313742637634
+            ],
+            "changed": 19,
+            "to_near": 0,
+            "from_near": 3,
+            "decisions": 2568
+          },
+          "train": [
+            0.008943029679358006,
+            0.16844576597213745,
+            0.08426806330680847,
+            0.3979228138923645
+          ]
+        },
+        {
+          "epoch": 3,
+          "seconds": 16.515990734100342,
+          "dev": {
+            "loss": 0.47425615787506104,
+            "components": [
+              0.009059352800250053,
+              0.19849149882793427,
+              0.12106610834598541,
+              0.3968706727027893
+            ],
+            "changed": 17,
+            "to_near": 1,
+            "from_near": 3,
+            "decisions": 2568
+          },
+          "train": [
+            0.008718561381101608,
+            0.16754136979579926,
+            0.08351152390241623,
+            0.3973415195941925
+          ]
+        },
+        {
+          "epoch": 4,
+          "seconds": 21.772066116333008,
+          "dev": {
+            "loss": 0.47387805581092834,
+            "components": [
+              0.009263483807444572,
+              0.19833679497241974,
+              0.12051581591367722,
+              0.3964935541152954
+            ],
+            "changed": 18,
+            "to_near": 1,
+            "from_near": 3,
+            "decisions": 2568
+          },
+          "train": [
+            0.009229217655956745,
+            0.16692182421684265,
+            0.08283855020999908,
+            0.3965839743614197
+          ]
+        }
+      ],
+      "updated": [
+        "action_block",
+        "action_embed",
+        "geometry",
+        "global_block",
+        "global_token",
+        "local_block",
+        "local_token",
+        "policy",
+        "text"
+      ],
+      "config": {
+        "base": "d08641b9d1fa61f33a669c221a1c59fe8ad67e81d0d81c7b7f43c31d61054f61",
+        "mode": "region",
+        "seed": 417,
+        "lr": 1.5e-05,
+        "epochs": 4,
+        "episodes_per_batch": 16,
+        "components": [
+          "KL+MSE",
+          "step",
+          "temporal",
+          "region"
+        ],
+        "weights": [
+          1.0,
+          1.0,
+          0.4000000059604645,
+          0.550000011920929
+        ],
+        "stage": 3,
+        "weight_decay": 0.01,
+        "precision": "FP32 TF32 matmul training",
+        "trainable": 1864129,
+        "torch": "2.5.1+cu121",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "trace_sha": {
+          "train_fit": "954885c0e1fdf8a6400b02d5b09b170b86747777a7005a1a6e47f3992b1b35dd",
+          "discovery": "5224669235851b52ab4dc71972d2d7728721408c758f48fe260ab333b6646f44"
+        },
+        "source": {
+          "fit.py": "fe5e637a4d6d5eb14695112f0a9cc14ab35b278b1bbe4f3a30e5f0d8b3eac438",
+          "model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+          "train.py": "8e750c5a368f669cfee3da04e7b126c9969c551d4c087083ab8886184ca9f9a5",
+          "capture.py": "288110ad986cec0df41e76778d24d5cd0131674988db899a5f71d1609821c068"
+        },
+        "criterion": "lowest weighted discovery objective after an epoch, tie earliest",
+        "remote_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9"
+      },
+      "manifest_sha256": "fab04ee952e44137665183a7e9e83c334b6bca33f9b3b429190578422ac99526"
+    }
+  }
+}

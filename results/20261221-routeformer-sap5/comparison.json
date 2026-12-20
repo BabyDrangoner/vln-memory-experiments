@@ -1,0 +1,140 @@
+{
+  "reference": "RTSAP-20261220-VU-B8-S0",
+  "old": {
+    "sr": 80.84291187739464,
+    "oracle_sr": 86.07918263090677,
+    "spl": 76.95895495597489,
+    "nDTW": 82.73113152157795,
+    "SDTW": 74.76648719667624,
+    "CLS": 81.57421087356381,
+    "action_steps": 1.634312473392933,
+    "steps": 5.290336313324819,
+    "lengths": 10.194013085199687,
+    "nav_error": 2.1009837576011177,
+    "oracle_error": 1.2952657893195236,
+    "t_ndtw": 69.52015103508352
+  },
+  "new": {
+    "sr": 83.01404853128992,
+    "oracle_sr": 86.54746700723712,
+    "spl": 79.02399652303987,
+    "nDTW": 82.37871999402125,
+    "SDTW": 75.85751660766924,
+    "CLS": 80.56884376409589,
+    "action_steps": 1.6483610046828439,
+    "steps": 5.237973605789698,
+    "lengths": 10.06630501561509,
+    "nav_error": 2.1504652866959884,
+    "oracle_error": 1.4013888590456538,
+    "t_ndtw": 69.04221272322671
+  },
+  "targets": {
+    "min_success": 1950,
+    "sr": 83.0,
+    "spl": 75.03498108207552,
+    "pass_sr": true,
+    "pass_spl": true
+  },
+  "paired": {
+    "n": 2349,
+    "rescued": 72,
+    "lost": 21,
+    "delta_sr_pp": 2.1711366538952745,
+    "delta_spl_pp": 2.06504156706499
+  },
+  "scenes": {
+    "2azQ1b91cZZ": {
+      "n": 300,
+      "rescued": 8,
+      "lost": 4,
+      "delta_sr_pp": 1.3333333333333333,
+      "delta_spl_pp": 1.3128313931435238
+    },
+    "8194nk5LbLH": {
+      "n": 45,
+      "rescued": 2,
+      "lost": 0,
+      "delta_sr_pp": 4.444444444444445,
+      "delta_spl_pp": 4.463813455581453
+    },
+    "EU6Fwq7SyZv": {
+      "n": 192,
+      "rescued": 8,
+      "lost": 2,
+      "delta_sr_pp": 3.125,
+      "delta_spl_pp": 3.103624269672799
+    },
+    "QUCTc6BB5sX": {
+      "n": 279,
+      "rescued": 6,
+      "lost": 4,
+      "delta_sr_pp": 0.7168458781362007,
+      "delta_spl_pp": 0.7119313118524578
+    },
+    "TbHJrupSAjP": {
+      "n": 300,
+      "rescued": 7,
+      "lost": 2,
+      "delta_sr_pp": 1.6666666666666667,
+      "delta_spl_pp": 1.5379713508391504
+    },
+    "X7HyMhZNoso": {
+      "n": 294,
+      "rescued": 12,
+      "lost": 2,
+      "delta_sr_pp": 3.401360544217687,
+      "delta_spl_pp": 3.4356053637123773
+    },
+    "Z6MFQCViBuw": {
+      "n": 180,
+      "rescued": 5,
+      "lost": 0,
+      "delta_sr_pp": 2.7777777777777777,
+      "delta_spl_pp": 1.6870987279649101
+    },
+    "oLBMNvg9in8": {
+      "n": 300,
+      "rescued": 9,
+      "lost": 0,
+      "delta_sr_pp": 3.0,
+      "delta_spl_pp": 2.7380865897263598
+    },
+    "pLe4wQe7qrG": {
+      "n": 18,
+      "rescued": 0,
+      "lost": 0,
+      "delta_sr_pp": 0.0,
+      "delta_spl_pp": -0.9107664718487616
+    },
+    "x8F5xyUWy9e": {
+      "n": 141,
+      "rescued": 7,
+      "lost": 2,
+      "delta_sr_pp": 3.5460992907801416,
+      "delta_spl_pp": 2.9073142853400076
+    },
+    "zsNo4HB9uLZ": {
+      "n": 300,
+      "rescued": 8,
+      "lost": 5,
+      "delta_sr_pp": 1.0,
+      "delta_spl_pp": 1.571454246443288
+    }
+  },
+  "terminal": {
+    "endpoint_changes": 422,
+    "total": 2349
+  },
+  "house_bootstrap": {
+    "draws": 20000,
+    "seed": 417,
+    "sr_delta_pp": [
+      1.527386267772268,
+      2.894362551143767
+    ],
+    "spl_delta_pp": [
+      1.4942220776932307,
+      2.7011455542593956
+    ]
+  }
+}
