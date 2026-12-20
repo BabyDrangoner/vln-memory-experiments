@@ -1,0 +1,17 @@
+% Include this file from the directory containing routeformer.pdf.
+% Requires \usepackage{graphicx}. Use figure instead of figure* for a single-column manuscript.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{routeformer.pdf}
+  \caption{\textbf{RouteFormer for iterative vision-and-language navigation.}
+  Blue boxes denote frozen encoders, green boxes denote trainable modules,
+  and gray boxes denote memory or operations without learned parameters.
+  (a) The proposed model encodes the instruction and observed panoramas on a persistent
+  graph. The query viewpoint $q_t$ can differ from the robot's physical location $x_t$.
+  A shared head ranks routes by predicted success $p_i$ and expected SPL $\hat{s}_i$.
+  (b) Each block queries the instruction and accessible memory nodes, then compares
+  routes using a topological bias. The auxiliary head predicts whether the two routes yield different success outcomes during training.
+  (c) The illustrated routes start at nodes 1 and 5. Both can attend to node 3
+  as the read radius grows from one to two hops. The scene and graph are schematic.}
+  \label{fig:routeformer}
+\end{figure*}

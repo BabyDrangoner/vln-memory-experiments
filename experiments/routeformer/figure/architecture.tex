@@ -1,0 +1,242 @@
+% RouteFormer. Positive y points down. Geometry and type sizes in TeX points.%
+\definecolor{ink}{HTML}{152B40}%
+\definecolor{muted}{HTML}{43566B}%
+\definecolor{wire}{HTML}{52667C}%
+\definecolor{hair}{HTML}{B2C1CB}%
+\definecolor{ice}{HTML}{F0F4F7}%
+\definecolor{ocean}{HTML}{145F9C}%
+\definecolor{ochre}{HTML}{AD4D0D}%
+\definecolor{aqua}{HTML}{006E68}%
+\definecolor{plum}{HTML}{64489B}%
+\definecolor{moss}{HTML}{005B55}%
+\definecolor{berry}{HTML}{944060}%
+% Box color is reserved for the parameter status of this three-layer model.
+% Route A/B and shared-node symbols keep their original, independent palette.
+\definecolor{fixedLine}{HTML}{416BB7}%
+\definecolor{fixedFill}{HTML}{E0EBFF}%
+\definecolor{fixedText}{HTML}{1D447F}%
+\definecolor{learnLine}{HTML}{008363}%
+\definecolor{learnFill}{HTML}{D7F4E8}%
+\definecolor{learnText}{HTML}{005D45}%
+\definecolor{stateLine}{HTML}{8694A4}%
+\definecolor{stateFill}{HTML}{F1F3F6}%
+\definecolor{stateText}{HTML}{394B5F}%
+\newcommand{\basefont}{\sffamily\fontsize{8.35}{9.55}\selectfont}%
+\newcommand{\noteft}{\sffamily\fontsize{7.45}{8.55}\selectfont}%
+\newcommand{\titleft}{\sffamily\bfseries\fontsize{9.65}{11}\selectfont}%
+\newcommand{\midft}{\sffamily\bfseries\fontsize{8.05}{9.35}\selectfont}%
+\tikzset{%
+ nav/.style={x=1pt,y=-1pt,line cap=round,line join=round,%
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\basefont,text=ink,align=center}},%
+ small/.style={font=\noteft,text=muted}, subfig/.style={font=\titleft,anchor=west},%
+ boxbase/.style={line width=.73pt,rounded corners=2.6pt},%
+ frozen/.style={boxbase,draw=fixedLine,fill=fixedFill},%
+ learned/.style={boxbase,draw=learnLine,fill=learnFill},%
+ stateless/.style={boxbase,draw=stateLine,fill=stateFill},%
+ keylabel/.style={anchor=west,font=\sffamily\fontsize{7.1}{8}\selectfont,text=muted,text height=5pt,text depth=1.25pt},%
+ main/.style={draw=ink,-{Stealth[length=3.6pt,width=3.6pt]},line width=.82pt,rounded corners=2.5pt},%
+ inp/.style={draw=wire,-{Stealth[length=3.35pt,width=3.45pt]},line width=.7pt,rounded corners=2.5pt},%
+ train/.style={draw=berry,-{Stealth[length=3.2pt,width=3.5pt]},line width=.75pt,dash pattern=on 2.5pt off 1.8pt,rounded corners=2pt},%
+ branch/.style={line width=1.15pt},thinrule/.style={draw=hair,line width=.5pt}}%
+\newcommand{\relay}[2]{\fill[ink](#1,#2) circle(1.15pt);}%
+\newcommand{\glyphrow}[3]{%
+ \foreach \n/\val in {0/25,1/56,2/15,3/38,4/71}{%
+ \filldraw[draw=#3!82,fill=#3!\val,line width=.38pt,rounded corners=.7pt]%
+ ({#1+\n*5.35},#2) rectangle ++(4.25,7);}}%
+\newcommand{\merge}[2]{%
+ \filldraw[draw=ink,fill=white,line width=.65pt] (#1,#2)circle(4.35pt);%
+ \draw[draw=ink,line width=.65pt](#1-2.35,#2)--(#1+2.35,#2) (#1,#2-2.35)--(#1,#2+2.35);}%
+\newcommand{\badge}[4]{%
+ \filldraw[draw=#3,fill=#3!9,line width=.6pt,rounded corners=1.8pt](#1-11,#2-7) rectangle (#1+11,#2+7);%
+ \node[text=#3] at (#1,#2){#4};}%
+\begin{tikzpicture}[nav]
+\path[use as bounding box](0,0) rectangle(520,272);
+% (a) Overview and legend.
+\node[subfig] at (2,7.2) {(a) RouteFormer overview};
+\draw[frozen,rounded corners=1.3pt](127,3.7)rectangle(136,10.7);
+\node[keylabel,text=fixedText]at(139.2,7.2){\textbf{Frozen}};
+\draw[learned,rounded corners=1.3pt](171,3.7)rectangle(180,10.7);
+\node[keylabel,text=learnText]at(183.2,7.2){\textbf{Trainable}};
+\draw[stateless,rounded corners=1.3pt](222,3.7)rectangle(231,10.7);
+\node[keylabel,text=stateText]at(234.2,7.2){\textbf{No parameters}};
+\draw[thinrule](291,2.9)--(291,11.5) (434,2.9)--(434,11.5);
+\draw[main](299,7.2)--(313,7.2);
+\node[keylabel]at(316.5,7.2){Forward pass};
+\draw[train](366,7.2)--(380,7.2);
+\node[keylabel]at(383.5,7.2){Training only};
+\fill[ocean](444,7.2)circle(3.1pt);
+\node[keylabel]at(450,7.2){Route A};
+\fill[ochre](485,3.7)--(488.5,7.2)--(485,10.7)--(481.5,7.2)--cycle;
+\node[keylabel]at(491,7.2){Route B};
+\draw[thinrule](2,16)--(518,16);
+% Text and panorama.
+\node[font=\rmfamily\itshape\fontsize{8.25}{9.85}\selectfont] at(52,34){\textquotedblleft Pass the pool and enter\\the room on the left.\textquotedblright};
+\draw[frozen](116,21.5) rectangle(181,46.5);
+\node[text=fixedText] at(148.5,34){Language\\encoder};
+\draw[main](103.5,34)--(115,34);
+\begin{scope}[shift={(2.5,55)}]\input{panorama}\end{scope}
+\draw[draw=muted!68,line width=.5pt](2.5,55)rectangle(101.5,81);
+\node[small] at(52,88){Panorama at $q_t$};
+\draw[main](103.5,68)--(115,68);
+\draw[frozen](116,55.5) rectangle(181,80.5);
+\node[text=fixedText] at(148.5,68){Panorama\\encoder};
+% Physical pose, logical query and the two routes in panel (c).
+\begin{scope}[shift={(2,96)}]
+ \path[fill=ice,draw=hair,line width=.5pt] (0,3)--(19,3)--(19,0)--(76,0)--(76,6)--(99,6)--(99,29)--(74,29)--(74,33)--(17,33)--(17,28)--(0,28)--cycle;
+ \draw[hair,line width=.7pt](19,3)--(19,10) (19,23)--(19,28) (51,0)--(51,6) (51,13)--(51,20) (51,28)--(51,33) (76,6)--(76,11) (76,23)--(76,29);
+ \draw[wire,branch](8,17)--(24,17);
+ \fill[ink](8,17)circle(2.7pt);
+ \draw[ocean,branch] (24,17)--(40,8)--(63,8)--(88,17);
+ \draw[ochre,branch,dash pattern=on 3pt off 1.4pt] (24,17)--(40,25)--(63,25)--(88,17);
+ \filldraw[draw=ink,line width=.8pt,fill=white](24,17)circle(3.3pt);
+ \fill[ink](24,17) circle(1.3pt);
+ \foreach \x in {40,63}{
+  \fill[ocean](\x,8)circle(3.25pt);
+  \fill[ochre](\x-3.7,25)--(\x,21.3)--(\x+3.7,25)--(\x,28.7)--cycle;}
+ \filldraw[draw=plum,fill=plum!18,line width=.85pt](84.7,13.7)rectangle(91.3,20.3);
+ \node[small] at(8,9){$x_t$};
+ \node[small] at(24,25.6){$q_t$};
+\end{scope}
+\draw[main](103.5,113)--(115,113);
+\draw[stateless](116,100.5)rectangle(181,125.5);
+\node[text=stateText]at(148.5,113){Tour memory\\$\mathcal G_t$};
+\draw[inp](148.5,81)--(148.5,99.5);
+\node[small,anchor=west] at(153,90){Write if new};
+% Joint representation.
+\draw[frozen](198,54)rectangle(263,82);
+\node[text=fixedText] at(230.5,68){Multimodal\\graph encoder};
+\draw[main](182,68)--(197,68);
+\draw[main](182,113)--(230.5,113)--(230.5,83);
+\draw[main](182,34)--(357,34)--(357,47.5);
+\relay{230.5}{34}
+\draw[inp](230.5,34)--(230.5,53);
+\node[small,fill=white,inner xsep=3pt,text=fixedText] at(295,34){Instruction tokens $L$};
+\draw[main](264,68)--(319,68);
+\node[small,text=fixedText]at(291.5,60){Nodes $H_t$};
+\relay{281}{68}
+\draw[main](281,68)--(281,99.5);
+\draw[learned](246,100.5)rectangle(316,125.5);
+\node[text=learnText]at(281,113){Route token\\generator};
+\draw[main](317,113)--(327,113);
+\draw[hair,rounded corners=2pt,line width=.5pt](328,102.5) rectangle(386,123.5);
+\badge{343}{113}{ocean}{$r_A^0$}
+\badge{371}{113}{ochre}{$r_B^0$}
+\node[text=ink]at(398,113){$R^0$};
+\draw[main](357,102.5)--(357,90);
+\foreach \k in {4,2,0}{
+ \filldraw[learned]
+ (320+\k,49+\k) rectangle (394+\k,85+\k);}
+\node[font=\midft,text=learnText] at(357,62.5){Route\\Transformer};
+\node[small,text=learnText] at(357,77){$\times\,3$ blocks};
+% Action readout.
+\draw[learned](426,21.5)rectangle(517.5,48);
+\node[font=\midft,text=learnText]at(471.75,29.5){Shared route head};
+\node[small,text=learnText]at(471.75,40.5){Success $p_i$\, $\cdot$\, SPL $\hat s_i$};
+\draw[main](399,68)--(411,68)--(411,34.75)--(425,34.75);
+\node[text=ink]at(411,77){$R^3$};
+\draw[main](471.75,48.6)--(471.75,59.5);
+\draw[stateless](426,60.5)rectangle(517.5,86);
+\node[font=\midft,text=stateText] at(471.75,68){Route selection};
+\node[text=stateText] at(471.75,79){$\operatorname*{arg\,max}_{i}\,(p_i+\lambda\hat s_i)$};
+\draw[main](471.75,86.6)--(471.75,99);
+\draw[stateless](426,100)rectangle(517.5,126);
+\node[font=\midft,text=stateText] at(471.75,108.3){Execution};
+\node[small] at(471.75,119){Recall or move};
+% (b) Detailed block. Each sublayer has a residual connection.
+\node[subfig]at(2,144){(b) Route Transformer block};
+\node[small,anchor=east]at(323,144){Layer $\ell=1,2,3$};
+\node[subfig]at(338,144){(c) Route-specific memory masks};
+\draw[thinrule](2,153)--(323,153) (338,153)--(518,153);
+\draw[thinrule](330.5,158)--(330.5,269);
+\node[small,text=fixedText] at(52,164){Instruction $L$};
+\glyphrow{39}{173}{fixedLine}
+\node[small,text=fixedText] at(117,164){Nodes $H_t$};
+\glyphrow{104}{173}{fixedLine}
+\node[small,text=stateText]at(160,164){Mask $M^\ell$};
+\foreach \i in {0,1,2,3,4}{
+ \foreach \j in {0,1}{
+  \pgfmathtruncatemacro{\yes}{(\j==0 && \i<2)||(\j==1 && \i>2)}
+  \ifnum\yes=1 \ifnum\j=0\def\co{ocean}\else\def\co{ochre}\fi\else\def\co{hair!50}\fi
+  \fill[\co]({149+4.55*\i},{172+4.75*\j})rectangle ++(3.7,3.9);
+ }}
+\node[small,text=learnText]at(241,164){Route relation bias $B_{ij}$};
+\node[small,anchor=west]at(236,177){Overlap, angle, distance};
+\draw[learnLine,line width=.75pt](215,176.5)--(227,176.5);
+\fill[ocean](214,176.5)circle(3pt);
+\fill[ochre](224.8,176.5)--(228,173.3)--(231.2,176.5)--(228,179.7)--cycle;
+\foreach \x in {52,117}{
+ \draw[inp](\x,183)--(\x,200);
+ \node[small,anchor=west]at(\x+3,191){$K,V$};}
+\draw[inp](160,183)--(160,200);
+\draw[inp](221,183)--(221,200);
+\foreach \x/\w in {26/55,108/65,200/51,275/25}{
+ \draw[learned](\x,201)rectangle(\x+\w,231);}
+\node[text=learnText]at(53.5,216){Language\\cross-attn.};
+\node[text=learnText]at(140.5,216){Masked memory\\cross-attn.};
+\node[text=learnText]at(225.5,216){Route\\self-attn.};
+\node[text=learnText]at(287.5,216){FFN};
+\node at(12.4,202.7){$R^{\ell-1}$};
+\draw[main](2,216)--(25,216);
+\foreach \s/\t/\u/\v in {13/81/93/108,101/173/185/200,193/251/263/275,269/300/310/325}{
+ \draw[main](\t+.5,216)--(\u-4.7,216);
+ \draw[inp](\s,216)--(\s,243)--(\u,243)--(\u,220.8);
+ \relay{\s}{216}
+ \merge{\u}{216}
+ \draw[main](\u+4.6,216)--(\v-.7,216);}
+\node[small]at(100,206){$Q$};
+\node at(316,202.7){$R^{\ell}$};
+% The auxiliary head is trained on paired outcomes of actual continuations.
+\relay{319}{216}
+\draw[train](319,216)--(319,261)--(268,261);
+\node[small,text=berry]at(293.5,253.5){$\ell=3$ only};
+\draw[learned,dash pattern=on 2.7pt off 1.7pt,rounded corners=2pt] (155,252.5)rectangle(267,269.5);
+\node[small,text=learnText]at(211,261){Pairwise outcome head $d_{ij}$};
+\node[small,anchor=west]at(2,261){$\oplus$\enspace Residual sum\qquad Pre-norm sublayers};
+% (c) The two routes meet at node 3.
+\begin{scope}[shift={(338,157)}]
+ \draw[ocean,branch](10,31)--(32,12)--(62,12)--(85,31);
+ \draw[ochre,branch,dash pattern=on 3pt off 1.35pt](10,31)--(32,50)--(62,50)--(85,31);
+ \filldraw[draw=ink,line width=.9pt,fill=white](10,31)circle(4pt);
+ \fill[ink](10,31)circle(1.45pt);
+ \node[small]at(10,42){$q_t$};
+ \foreach \x/\n in {32/1,62/2}{
+  \filldraw[draw=ocean,fill=ocean!10,line width=.8pt](\x,12) circle(6.3pt);
+  \node[text=ocean!90!ink,font=\midft]at(\x,12){\n};}
+ \foreach \x/\n in {32/5,62/4}{
+  \filldraw[draw=ochre,fill=ochre!10,line width=.8pt](\x-8,50)--(\x,42)--(\x+8,50)--(\x,58)--cycle;
+  \node[text=ochre!92!ink,font=\midft]at(\x,50){\n};}
+ \filldraw[draw=plum,fill=plum!14,line width=.85pt,rounded corners=.7pt](78.6,24.6)rectangle(91.4,37.4);
+ \node[text=plum,font=\midft]at(85,31){3};
+ \node[font=\midft,text=ocean]at(14,14){A};
+ \node[font=\midft,text=ochre]at(14,51){B};
+ \node[font=\midft,text=plum]at(137,12){Shared node 3};
+ \node[small]at(137,24){$d(1,3)=d(5,3)=2$};
+ \filldraw[draw=plum!80,fill=plum!15,line width=.5pt,rounded corners=.7pt](106,35)rectangle(115,44);
+ \fill[plum](110.5,39.5) circle(1.45pt);
+ \node[small,anchor=west] at(120,39.5){Accessible};
+ \filldraw[draw=hair,fill=ice,line width=.42pt,rounded corners=.7pt](106,48)rectangle(115,57);
+ \draw[draw=wire!72,line width=.54pt](108.5,54.5)--(112.5,50.5);
+ \node[small,anchor=west] at(120,52.5){Masked};
+\end{scope}
+\foreach \off/\depthidx/\textlabel in {340/1/1 hop,436/2/2 hops}{
+ \begin{scope}[shift={(\off,220)}]
+  \node[small]at(41,4){$M^{\depthidx}$\enspace(\textlabel)};
+  \foreach \j/\cl/\letter in {0/ocean/A,1/ochre/B}{
+   \node[font=\midft,text=\cl]at(5,{28+13*\j}){\letter};
+   \foreach \i in {1,...,5}{
+    \pgfmathtruncatemacro{\ison}{(\j==0 && \i<=\depthidx+1)||(\j==1 && \i>=5-\depthidx)}
+    \pgfmathsetmacro{\xx}{4+13*\i}
+    \pgfmathsetmacro{\yy}{28+13*\j}
+    \ifnum\ison=1
+      \ifnum\i=3\def\mc{plum}\else\def\mc{\cl}\fi
+      \filldraw[draw=\mc!80,fill=\mc!15,line width=.5pt,rounded corners=.7pt](\xx-5.6,\yy-5.6)rectangle(\xx+5.6,\yy+5.6);
+      \fill[\mc](\xx,\yy)circle(1.8pt);
+    \else
+      \filldraw[draw=hair,fill=ice,line width=.42pt,rounded corners=.7pt](\xx-5.6,\yy-5.6)rectangle(\xx+5.6,\yy+5.6);
+      \draw[draw=wire!72,line width=.54pt](\xx-2.3,\yy+2.3)--(\xx+2.3,\yy-2.3);
+    \fi
+    \ifnum\j=0 \node[small]at(\xx,16){\i};\fi
+   }}
+ \end{scope}}
+\draw[main](420,254.5)--(432,254.5);
+\end{tikzpicture}%

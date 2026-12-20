@@ -1,0 +1,133 @@
+{
+  "split": "val_unseen",
+  "n": 2349,
+  "batch": 8,
+  "seed": 0,
+  "identity": {
+    "config_sha256": "fe9270b20bfe7d3beaf95f9dce0ff62d84d1b35bb76084c8eef4ff1b3227efe7",
+    "checkpoint_sha256": "2922a0cb6f53d0b33750c6b18ced3079db0830c6a2aeb43eb1524c90e5040565",
+    "code_sha256": "03261a444c4570118670f20d6ec60cee57a19272e65d2f45c911f7b87359a095"
+  },
+  "units": "SR, SPL, nDTW and t-nDTW in percent. NE in metres. Deltas in percentage points.",
+  "runtime": "Historical WSL elapsed time and GPU reservation, not matched throughput benchmarks.",
+  "records": {
+    "memory": {
+      "access_id": "H14ABL-20261207-MEMORY-B8-S0",
+      "successes": 1902,
+      "metrics": {
+        "sr": 80.970625798212,
+        "spl": 77.23352426126779,
+        "nav_error": 2.0902787291922427,
+        "nDTW": 82.93968752347834
+      },
+      "elapsed_seconds": 335.3112162339967,
+      "peak_reserved_mib": 826.0,
+      "report_sha256": "8f4675017719001a11cc9f25ae76056486eec460a6ce83a3e0bc8e6dd2bf8e84",
+      "routeformer_minus_reference": {
+        "access_id": "H14ABL-20261207-MEMORY-B8-S0",
+        "recovery": 81,
+        "regression": 44,
+        "sr_pp": 1.5751383567475585,
+        "spl_pp": 1.0127575565228852
+      }
+    },
+    "goal": {
+      "access_id": "H14GOAL-20261213-PAIR-B8-S0",
+      "successes": 1941,
+      "metrics": {
+        "sr": 82.6309067688378,
+        "spl": 78.35964283091968,
+        "nav_error": 2.1842320270203532,
+        "nDTW": 81.83877437798499,
+        "t_ndtw": 68.44582011575453
+      },
+      "elapsed_seconds": 356.74194400099987,
+      "peak_reserved_mib": 926.0,
+      "report_sha256": "4e2c418f7ae83562d38b6493edba49f5cc859b411edb6032be317d380d4df649",
+      "routeformer_minus_reference": {
+        "access_id": "H14GOAL-20261213-PAIR-B8-S0",
+        "recovery": 25,
+        "regression": 27,
+        "sr_pp": -0.08514261387824718,
+        "spl_pp": -0.11336101312900837
+      }
+    },
+    "counter": {
+      "access_id": "H14COUNTER-20261213-FACTORED-B8-S0",
+      "successes": 1955,
+      "metrics": {
+        "sr": 83.22690506598552,
+        "spl": 79.07258491729922,
+        "nav_error": 2.1295660373911085,
+        "nDTW": 82.36249493771147,
+        "t_ndtw": 69.51215092630386
+      },
+      "elapsed_seconds": 884.639470148999,
+      "peak_reserved_mib": 926.0,
+      "report_sha256": "64655b87d4cd3f9b49ca74aefaecd12f9f1f69241d43cabf2716882b0c08aa4c",
+      "routeformer_minus_reference": {
+        "access_id": "H14COUNTER-20261213-FACTORED-B8-S0",
+        "recovery": 21,
+        "regression": 37,
+        "sr_pp": -0.6811409110259632,
+        "spl_pp": -0.8263030995085501
+      }
+    },
+    "future": {
+      "access_id": "H14FUTURE-20261213-PATH-B8-S0",
+      "successes": 1967,
+      "metrics": {
+        "sr": 83.737760749255,
+        "spl": 78.94000408211836,
+        "nav_error": 2.236736683220045,
+        "nDTW": 81.26812337258322,
+        "t_ndtw": 68.45379439365362
+      },
+      "elapsed_seconds": 1038.0172125309982,
+      "peak_reserved_mib": 1526.0,
+      "report_sha256": "1c2680b2954d566255ecce1ff48a04a24062688461257d14cb82ef0bd04d5358",
+      "routeformer_minus_reference": {
+        "access_id": "H14FUTURE-20261213-PATH-B8-S0",
+        "recovery": 60,
+        "regression": 88,
+        "sr_pp": -1.1919965942954462,
+        "spl_pp": -0.6937222643276897
+      }
+    },
+    "rcma": {
+      "access_id": "H14CFMEM-20261214-NOKEY-B8-S0",
+      "successes": 1949,
+      "metrics": {
+        "sr": 82.97147722435079,
+        "spl": 78.78980760003516,
+        "nav_error": 2.1446884191563913,
+        "nDTW": 82.22408265300622,
+        "t_ndtw": 69.28658161652531
+      },
+      "elapsed_seconds": 1030.772846006992,
+      "peak_reserved_mib": 1686.0,
+      "report_sha256": "70cfba104650cc4379df0a742a38ae49b057de9f3946592cead3995461d8b6a7",
+      "routeformer_minus_reference": {
+        "access_id": "H14CFMEM-20261214-NOKEY-B8-S0",
+        "recovery": 26,
+        "regression": 36,
+        "sr_pp": -0.4257130693912359,
+        "spl_pp": -0.5435257822444868
+      }
+    },
+    "routeformer": {
+      "access_id": "ROUTEFORMER-20261219-B8-S0",
+      "successes": 1939,
+      "metrics": {
+        "sr": 82.54576415495956,
+        "spl": 78.24628181779067,
+        "nav_error": 2.18888566608566,
+        "nDTW": 81.86903084703083,
+        "t_ndtw": 68.58760584215625
+      },
+      "elapsed_seconds": 400.74038905499947,
+      "peak_reserved_mib": 988.0,
+      "report_sha256": "da64cfde4c5242006477bdf51f9f3b807eef84fa35b38cf77131b1858d5f6218"
+    }
+  }
+}

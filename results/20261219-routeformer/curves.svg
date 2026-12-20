@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="328" viewBox="0 0 1000 328">
+<title>RouteFormer training and development replay over 18 epochs</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#102e42">
+<text x="24" y="31" font-size="21" font-weight="700" text-anchor="start" fill="#102e42">RouteFormer</text>
+<text x="976" y="30" font-size="15" font-weight="600" text-anchor="end" fill="#b73a1b">Selected checkpoint  ·  epoch 13</text>
+<text x="72" y="70" font-size="16" font-weight="600" text-anchor="start" fill="#102e42">Training loss</text>
+<path d="M72 247.0h404" stroke="#dfe6eb"/>
+<text x="61" y="252.0" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">0.5</text>
+<path d="M72 197.00000000000003h404" stroke="#dfe6eb"/>
+<text x="61" y="202.00000000000003" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">0.7</text>
+<path d="M72 147.0h404" stroke="#dfe6eb"/>
+<text x="61" y="152.0" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">0.9</text>
+<path d="M72 97.0h404" stroke="#dfe6eb"/>
+<text x="61" y="102.0" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">1.1</text>
+<text x="72.0" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">1</text>
+<text x="143.29411764705884" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">4</text>
+<text x="214.58823529411765" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">7</text>
+<text x="285.88235294117646" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">10</text>
+<text x="357.1764705882353" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#b73a1b">13</text>
+<text x="428.47058823529414" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">16</text>
+<text x="476.0" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">18</text>
+<text x="274" y="301" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">Epoch</text>
+<path d="M357.1764705882353 87V248" stroke="#b73a1b" stroke-dasharray="4 4"/>
+<polyline points="72.00,97.44 95.76,110.01 119.53,113.21 143.29,118.70 167.06,123.91 190.82,134.55 214.59,142.67 238.35,155.33 262.12,163.44 285.88,173.73 309.65,186.01 333.41,193.58 357.18,203.76 380.94,215.16 404.71,219.57 428.47,226.48 452.24,237.13 476.00,241.40" fill="none" stroke="#455f9f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="72.0" cy="97.43743252754214" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="95.76470588235294" cy="110.00748586654666" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="119.52941176470588" cy="113.20852351188663" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="143.29411764705884" cy="118.69542908668521" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="167.05882352941177" cy="123.90675258636476" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="190.8235294117647" cy="134.55245506763458" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="214.58823529411765" cy="142.6664502620697" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="238.35294117647058" cy="155.32658112049103" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="262.11764705882354" cy="163.43887758255005" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="285.88235294117646" cy="173.73277854919434" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="309.6470588235294" cy="186.00762498378754" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="333.4117647058824" cy="193.57808542251587" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="357.1764705882353" cy="203.76453411579132" r="5.5" fill="#b73a1b" stroke="white" stroke-width="1"/>
+<circle cx="380.94117647058823" cy="215.16124022006989" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="404.70588235294116" cy="219.56550192832947" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="428.47058823529414" cy="226.47658598423004" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="452.2352941176471" cy="237.13210833072662" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<circle cx="476.0" cy="241.40394341945648" r="3" fill="#455f9f" stroke="white" stroke-width="1"/>
+<text x="566" y="70" font-size="16" font-weight="600" text-anchor="start" fill="#102e42">Discovery replay SPL (%)</text>
+<path d="M566 247.0h404" stroke="#dfe6eb"/>
+<text x="555" y="252.0" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">92.5</text>
+<path d="M566 209.50000000000045h404" stroke="#dfe6eb"/>
+<text x="555" y="214.50000000000045" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">92.8</text>
+<path d="M566 172.00000000000088h404" stroke="#dfe6eb"/>
+<text x="555" y="177.00000000000088" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">93.1</text>
+<path d="M566 134.49999999999955h404" stroke="#dfe6eb"/>
+<text x="555" y="139.49999999999955" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">93.4</text>
+<path d="M566 97.0h404" stroke="#dfe6eb"/>
+<text x="555" y="102.0" font-size="14" font-weight="400" text-anchor="end" fill="#52657a">93.7</text>
+<text x="566.0" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">1</text>
+<text x="637.2941176470588" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">4</text>
+<text x="708.5882352941177" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">7</text>
+<text x="779.8823529411765" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">10</text>
+<text x="851.1764705882354" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#b73a1b">13</text>
+<text x="922.4705882352941" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">16</text>
+<text x="970.0" y="270" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">18</text>
+<text x="768" y="301" font-size="14" font-weight="400" text-anchor="middle" fill="#52657a">Epoch</text>
+<path d="M851.1764705882354 87V248" stroke="#b73a1b" stroke-dasharray="4 4"/>
+<polyline points="566.00,138.17 589.76,138.88 613.53,153.61 637.29,135.96 661.06,154.91 684.82,120.88 708.59,166.61 732.35,235.90 756.12,217.49 779.88,183.53 803.65,154.81 827.41,214.43 851.18,117.72 874.94,186.93 898.71,131.03 922.47,119.58 946.24,222.49 970.00,124.04" fill="none" stroke="#007968" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="566.0" cy="138.17088728344055" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="589.7647058823529" cy="138.8818317342512" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="613.5294117647059" cy="153.60580325659822" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="637.2941176470588" cy="135.9638875548889" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="661.0588235294117" cy="154.90585946121303" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="684.8235294117648" cy="120.88256976947461" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="708.5882352941177" cy="166.60927888979444" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="732.3529411764706" cy="235.89804340120514" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="756.1176470588235" cy="217.49195230034798" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="779.8823529411765" cy="183.53253988759226" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="803.6470588235294" cy="154.80687536718239" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="827.4117647058824" cy="214.42986796187765" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="851.1764705882354" cy="117.72371846358573" r="5.5" fill="#b73a1b" stroke="white" stroke-width="1"/>
+<circle cx="874.9411764705883" cy="186.9277240751617" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="898.7058823529412" cy="131.03399267984668" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="922.4705882352941" cy="119.58401180672281" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="946.2352941176471" cy="222.49212975036608" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+<circle cx="970.0" cy="124.04291931723006" r="3" fill="#007968" stroke="white" stroke-width="1"/>
+</g></svg>

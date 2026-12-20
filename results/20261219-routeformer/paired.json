@@ -1,0 +1,373 @@
+{
+  "split": "train_dev",
+  "baseline": "H14 V2 native, archived before counterfactual trials",
+  "units": "Episode-weighted SR and SPL in percent, NE in metres. Deltas are candidate minus native.",
+  "interpretation": "Switch labels refer to this instruction only. Earlier changes can affect later memory even on switched instructions. Subgroups cannot isolate causal effects. Discovery was used for selection. Combined is descriptive only.",
+  "inputs": {
+    "discovery": {
+      "native": {
+        "identity_sha256": "9769e201e2baf570f104829035960703a197e85e9cf80f848efc799d4c1af348",
+        "timeline_sha256": "3c6b061b4dba465cef34e3a7f227c00f7abd7d5cbb3618151776ec6b48082321"
+      },
+      "candidate": {
+        "identity_sha256": "fef862466d7ed4384068879e20d2eea5192c5ad78a998eb09ae9987138df58cb",
+        "timeline_sha256": "493fb40643fdc8d71d8d31f79f09150f16edbb52cca35947899ea55b3813ad79"
+      }
+    },
+    "confirm": {
+      "native": {
+        "identity_sha256": "37c4c650d1b7ff73926f570c4cd0307d9afd6c349acb5763e0393f3877e6e652",
+        "timeline_sha256": "21ee2760bbf3b870f1dddef7f588d79e42e8f334db23f990c8c8c6b1490d16a6"
+      },
+      "candidate": {
+        "identity_sha256": "e0742dc7fcc5869d7f7cc014834973c02dd0a431e3f30cc877f6d7ac90dc89a9",
+        "timeline_sha256": "66f69ab33afdd737ef19dfcb01053014ba4fcd57739cef7bacb98a601de405b5"
+      }
+    }
+  },
+  "discovery": {
+    "n": 411,
+    "native": {
+      "successes": 394,
+      "sr": 95.86374695863746,
+      "spl": 93.20240531973796,
+      "ne": 0.6344072466285333
+    },
+    "candidate": {
+      "successes": 395,
+      "sr": 96.10705596107056,
+      "spl": 93.53421026293609,
+      "ne": 0.6084655818740785
+    },
+    "rescued": 1,
+    "hurt": 0,
+    "net": 1,
+    "sr_delta_pp": 0.24330900243309372,
+    "spl_delta_pp": 0.33180494319812226,
+    "ne_delta_m": -0.025941664754454807,
+    "path_changed": 8,
+    "end_changed": 8,
+    "switched": {
+      "n": 37,
+      "native": {
+        "successes": 35,
+        "sr": 94.5945945945946,
+        "spl": 93.48980252391299,
+        "ne": 0.9291376370745452
+      },
+      "candidate": {
+        "successes": 36,
+        "sr": 97.29729729729729,
+        "spl": 97.1755277037623,
+        "ne": 0.6409748204777624
+      },
+      "rescued": 1,
+      "hurt": 0,
+      "net": 1,
+      "sr_delta_pp": 2.7027027027026946,
+      "spl_delta_pp": 3.685725179849314,
+      "ne_delta_m": -0.2881628165967828,
+      "path_changed": 8,
+      "end_changed": 8
+    },
+    "no_switch": {
+      "n": 374,
+      "native": {
+        "successes": 359,
+        "sr": 95.98930481283422,
+        "spl": 93.17397297600942,
+        "ne": 0.6052494272528585
+      },
+      "candidate": {
+        "successes": 359,
+        "sr": 95.98930481283422,
+        "spl": 93.17397297600942,
+        "ne": 0.6052494272528585
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": 0.0,
+      "ne_delta_m": 0.0,
+      "path_changed": 0,
+      "end_changed": 0
+    },
+    "no_switch_before_any_switch": {
+      "n": 78,
+      "native": {
+        "successes": 76,
+        "sr": 97.43589743589743,
+        "spl": 91.70204546791436,
+        "ne": 0.5281880895708784
+      },
+      "candidate": {
+        "successes": 76,
+        "sr": 97.43589743589743,
+        "spl": 91.70204546791436,
+        "ne": 0.5281880895708784
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": 0.0,
+      "ne_delta_m": 0.0,
+      "path_changed": 0,
+      "end_changed": 0
+    },
+    "no_switch_after_earlier_switch": {
+      "n": 296,
+      "native": {
+        "successes": 283,
+        "sr": 95.60810810810811,
+        "spl": 93.56184576530474,
+        "ne": 0.6255561311014883
+      },
+      "candidate": {
+        "successes": 283,
+        "sr": 95.60810810810811,
+        "spl": 93.56184576530474,
+        "ne": 0.6255561311014883
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": 0.0,
+      "ne_delta_m": 0.0,
+      "path_changed": 0,
+      "end_changed": 0
+    }
+  },
+  "confirm": {
+    "n": 552,
+    "native": {
+      "successes": 537,
+      "sr": 97.28260869565217,
+      "spl": 95.44785289021772,
+      "ne": 0.5778231238779108
+    },
+    "candidate": {
+      "successes": 539,
+      "sr": 97.64492753623189,
+      "spl": 95.58999216249562,
+      "ne": 0.533368917185461
+    },
+    "rescued": 4,
+    "hurt": 2,
+    "net": 2,
+    "sr_delta_pp": 0.36231884057971797,
+    "spl_delta_pp": 0.1421392722779018,
+    "ne_delta_m": -0.044454206692449816,
+    "path_changed": 22,
+    "end_changed": 19,
+    "switched": {
+      "n": 42,
+      "native": {
+        "successes": 36,
+        "sr": 85.71428571428571,
+        "spl": 84.34574320304526,
+        "ne": 1.8717925537627769
+      },
+      "candidate": {
+        "successes": 38,
+        "sr": 90.47619047619048,
+        "spl": 86.69548651633765,
+        "ne": 1.2474488176296437
+      },
+      "rescued": 4,
+      "hurt": 2,
+      "net": 2,
+      "sr_delta_pp": 4.761904761904773,
+      "spl_delta_pp": 2.349743313292393,
+      "ne_delta_m": -0.6243437361331332,
+      "path_changed": 21,
+      "end_changed": 18
+    },
+    "no_switch": {
+      "n": 510,
+      "native": {
+        "successes": 501,
+        "sr": 98.23529411764706,
+        "spl": 96.36214427622015,
+        "ne": 0.4712609355344512
+      },
+      "candidate": {
+        "successes": 501,
+        "sr": 98.23529411764706,
+        "spl": 96.32248086276746,
+        "ne": 0.4745623371488813
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": -0.039663413452686314,
+      "ne_delta_m": 0.0033014016144300995,
+      "path_changed": 1,
+      "end_changed": 1
+    },
+    "no_switch_before_any_switch": {
+      "n": 60,
+      "native": {
+        "successes": 58,
+        "sr": 96.66666666666667,
+        "spl": 94.83348678434815,
+        "ne": 0.4422260130283241
+      },
+      "candidate": {
+        "successes": 58,
+        "sr": 96.66666666666667,
+        "spl": 94.83348678434815,
+        "ne": 0.4422260130283241
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": 0.0,
+      "ne_delta_m": 0.0,
+      "path_changed": 0,
+      "end_changed": 0
+    },
+    "no_switch_after_earlier_switch": {
+      "n": 450,
+      "native": {
+        "successes": 443,
+        "sr": 98.44444444444444,
+        "spl": 96.56596527513642,
+        "ne": 0.47513225853526814
+      },
+      "candidate": {
+        "successes": 443,
+        "sr": 98.44444444444444,
+        "spl": 96.5210134065567,
+        "ne": 0.4788738470316223
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": -0.04495186857971589,
+      "ne_delta_m": 0.0037415884963541424,
+      "path_changed": 1,
+      "end_changed": 1
+    }
+  },
+  "combined": {
+    "n": 963,
+    "native": {
+      "successes": 931,
+      "sr": 96.67705088265836,
+      "spl": 94.48951545359552,
+      "ne": 0.6019727338992045
+    },
+    "candidate": {
+      "successes": 934,
+      "sr": 96.98857736240913,
+      "spl": 94.71260237981755,
+      "ne": 0.5654195186257744
+    },
+    "rescued": 5,
+    "hurt": 2,
+    "net": 3,
+    "sr_delta_pp": 0.31152647975076775,
+    "spl_delta_pp": 0.22308692622203807,
+    "ne_delta_m": -0.03655321527343003,
+    "path_changed": 30,
+    "end_changed": 27,
+    "switched": {
+      "n": 79,
+      "native": {
+        "successes": 71,
+        "sr": 89.87341772151899,
+        "spl": 88.62840389762887,
+        "ne": 1.4302959472125925
+      },
+      "candidate": {
+        "successes": 74,
+        "sr": 93.67088607594937,
+        "spl": 91.60386023703022,
+        "ne": 0.9634040341534462
+      },
+      "rescued": 5,
+      "hurt": 2,
+      "net": 3,
+      "sr_delta_pp": 3.7974683544303787,
+      "spl_delta_pp": 2.9754563394013473,
+      "ne_delta_m": -0.46689191305914624,
+      "path_changed": 29,
+      "end_changed": 26
+    },
+    "no_switch": {
+      "n": 884,
+      "native": {
+        "successes": 860,
+        "sr": 97.28506787330316,
+        "spl": 95.01330257228484,
+        "ne": 0.5279483743383927
+      },
+      "candidate": {
+        "successes": 860,
+        "sr": 97.28506787330316,
+        "spl": 94.99041983375444,
+        "ne": 0.5298530291159486
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": -0.022882738530398683,
+      "ne_delta_m": 0.0019046547775558587,
+      "path_changed": 1,
+      "end_changed": 1
+    },
+    "no_switch_before_any_switch": {
+      "n": 138,
+      "native": {
+        "successes": 134,
+        "sr": 97.10144927536231,
+        "spl": 93.0635416924508,
+        "ne": 0.4908132736828113
+      },
+      "candidate": {
+        "successes": 134,
+        "sr": 97.10144927536231,
+        "spl": 93.0635416924508,
+        "ne": 0.4908132736828113
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": 0.0,
+      "ne_delta_m": 0.0,
+      "path_changed": 0,
+      "end_changed": 0
+    },
+    "no_switch_after_earlier_switch": {
+      "n": 746,
+      "native": {
+        "successes": 726,
+        "sr": 97.31903485254692,
+        "spl": 95.37398219884933,
+        "ne": 0.5348178701701223
+      },
+      "candidate": {
+        "successes": 726,
+        "sr": 97.31903485254692,
+        "spl": 95.34686646042991,
+        "ne": 0.5370748605499606
+      },
+      "rescued": 0,
+      "hurt": 0,
+      "net": 0,
+      "sr_delta_pp": 0.0,
+      "spl_delta_pp": -0.027115738419425384,
+      "ne_delta_m": 0.002256990379838286,
+      "path_changed": 1,
+      "end_changed": 1
+    }
+  }
+}

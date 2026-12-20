@@ -1,0 +1,68 @@
+{
+  "discovery-full": {
+    "n": 411,
+    "successes": 395,
+    "sr": 96.10705596107056,
+    "spl": 93.53421025229132,
+    "switches": 37,
+    "rescued": 1,
+    "lost": 0,
+    "net": 1,
+    "pairs": 438
+  },
+  "discovery-no_relation": {
+    "n": 411,
+    "successes": 395,
+    "sr": 96.10705596107056,
+    "spl": 93.53421025229132,
+    "switches": 38,
+    "rescued": 1,
+    "lost": 0,
+    "net": 1,
+    "pairs": 438
+  },
+  "discovery-no_memory": {
+    "n": 411,
+    "successes": 395,
+    "sr": 96.10705596107056,
+    "spl": 93.46518825795353,
+    "switches": 26,
+    "rescued": 2,
+    "lost": 1,
+    "net": 1,
+    "pairs": 438
+  },
+  "confirm-full": {
+    "n": 552,
+    "successes": 539,
+    "sr": 97.64492753623189,
+    "spl": 95.62663770241448,
+    "switches": 43,
+    "rescued": 4,
+    "lost": 2,
+    "net": 2,
+    "pairs": 587
+  },
+  "confirm-no_relation": {
+    "n": 552,
+    "successes": 539,
+    "sr": 97.64492753623189,
+    "spl": 95.62663770241448,
+    "switches": 42,
+    "rescued": 4,
+    "lost": 2,
+    "net": 2,
+    "pairs": 587
+  },
+  "confirm-no_memory": {
+    "n": 552,
+    "successes": 536,
+    "sr": 97.10144927536231,
+    "spl": 95.27313427759755,
+    "switches": 28,
+    "rescued": 2,
+    "lost": 3,
+    "net": -1,
+    "pairs": 587
+  }
+}

@@ -1,5 +1,11 @@
 # Memoir 实验结果
 
+## RouteFormer · 三层双路线解码器
+
+[训练与开发集消融](20261219-routeformer/training.md) · [单种子验证与配对比较](20261219-routeformer/README.md) · [模型与复核代码](../experiments/routeformer/README.md) · [分色架构图](../experiments/routeformer/figure/routeformer.pdf)
+
+2026-12-19，IR2R val_unseen 全量验证（batch 8，seed 0）成功 **1,939 / 2,349** 条，**SR 82.55%，SPL 78.25%**。与同条件的 H14-RCMA 相比少成功 10 条。与使用相同停点策略的 H14 V2 相比，train_dev 闭环净多成功 3 条，val_unseen 净少成功 2 条。
+
 ## H14-RCMA · 路线条件化记忆注意力
 
 [Table II 三种子结果](20261214-nokey2-table2/README.md) · [单种子验证与配对比较](20261214-h14-cfmem/README.md) · [训练与开发集消融](20261213-h14-cfmem/README.md) · [模型、训练及评测代码](../experiments/h14-cfmem/README.md)

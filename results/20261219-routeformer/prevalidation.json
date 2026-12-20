@@ -1,0 +1,226 @@
+{
+  "split": "train_dev",
+  "selection": {
+    "split": "train_dev",
+    "deployed_files": {
+      "config.json": "8e245a9a6a1a1e3efd4e38805e300325ddb9ce1fc2f38ffb8f34452e6d2428ea",
+      "deploy.pt": "5dd500cd057f424f34eff0cd80f61c83fd9401f77ddd683f51f5d7823918663d",
+      "features.py": "4fde0460ec3920dfe9cd9052139b1a083576269eeb2119bea1e304ca492ed8b4",
+      "forks.py": "0dcbad8fab7cc60660e98ac3ee8f46713648ef464e0a39e0d785d9db24ea32ba",
+      "goal.py": "5fefb345cf04f9ac2f6b2328a8abf6c15326dea0aa421a22ee7be1ef087d6168",
+      "head.pt": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313",
+      "policy.py": "2c46a36d4d95a0a80b761af8c90a0f7b7926dc228619fe93b61309a3d5e7fe19",
+      "route.py": "6ed0a51e2a68d4d13b3c3fba205082dbcaa74446342940e5e5fa1fdb0b9d68ea",
+      "signals.py": "0b4b51e5422dd64d236ec3d4750e9cf39c3c92e1a34abf5e959468c7c13dbe61"
+    },
+    "selection": {
+      "epoch": 13,
+      "step": 962,
+      "criterion": "first B utility strictly greater than A; maximize discovery successes, SPL, then fewer switches and earlier epoch",
+      "discovery": {
+        "n": 411,
+        "successes": 395,
+        "sr": 96.10705596107056,
+        "spl": 93.53421025229132,
+        "switches": 37,
+        "rescued": 1,
+        "lost": 0,
+        "net": 1,
+        "pairs": 438
+      },
+      "weights_sha256": "5dd500cd057f424f34eff0cd80f61c83fd9401f77ddd683f51f5d7823918663d",
+      "state_sha256": "62f39352b88b10dae06c9ff68e3b1992b404346c900f4a608842bacd3dcbf093",
+      "manifest_sha256": "02f419a3dab1d17de5fd767e37a9e9752cf45df6037d653b9850a846c7018c0f",
+      "history_sha256": "b2a5fc9fcef1729c867d1d0c60bd4ba268cd99bcdf7e79bafe2f89cda831269a"
+    },
+    "feature_manifest": "84107511a936ff2ad46170c975c46e0dae8fafcf0e0d2b8268d697dfa2e28f0e",
+    "fit": {
+      "provenance": {
+        "recipe": {
+          "seed": 417,
+          "epochs": 18,
+          "batch": 48,
+          "lr": 0.00018,
+          "weight_decay": 0.04,
+          "beta": 0.15,
+          "discordant_weight": 2.5,
+          "lambda_spl": 0.15,
+          "clip": 1.0,
+          "terms": [
+            "sr",
+            "spl",
+            "utility",
+            "rank",
+            "diff",
+            "prior_kl"
+          ],
+          "coeff": [
+            1.0,
+            0.65,
+            0.4,
+            0.25,
+            0.25,
+            0.2
+          ]
+        },
+        "code": {
+          "fit.py": "23bb9a1d940d7728f2671912d35ff620ff1ae8860f8af96aace5b49f6e86afe7",
+          "route.py": "6ed0a51e2a68d4d13b3c3fba205082dbcaa74446342940e5e5fa1fdb0b9d68ea",
+          "revision.json": "1c98862e8867d4b6471b7208adcf1f19ba35fd29899fabbc566cca032ca863fe",
+          "go.sh": "b7b479d9d86a528500b0e0a3e61cb67705b95a84c3ca24467f44bc6db33c08de",
+          "features.py": "4fde0460ec3920dfe9cd9052139b1a083576269eeb2119bea1e304ca492ed8b4",
+          "prepare.py": "a2015fccaa1141749585023c442ea2b68f6c1fca9de296db27bb3d899d7b4ecf"
+        },
+        "train": [
+          "clean",
+          "hard",
+          "mid",
+          "natural",
+          "more"
+        ],
+        "assets": {
+          "clean": "ac0fbb66ca2b0511ab99c88d0228c77e94674ddc9c0422f969697ef2a2d83ac9",
+          "hard": "75566b02cd583dafda8787480fdc4faf5744069db4d077de082defa721682b9e",
+          "mid": "bd995f2b33bc301abfd688059551969401e5b52e59cb03b3cf81f3f96f098b33",
+          "natural": "c5c88df988e78d1770d0e1fa1b672e8aca876fddf7bde022cc83628cddd172ae",
+          "more": "d007467f4e87d899545e98b02bb366a44add139a964dc96585857bfc23465233",
+          "discovery": "0e95318d708d304ef2773b1cc6751add6aeb0716dee64b9ff801a9bae534b30a"
+        },
+        "selection_rule": "first B utility strictly greater than A; maximize discovery successes, SPL, then fewer switches and earlier epoch",
+        "python": "3.11.16",
+        "torch": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "revision": {
+          "mac_base": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+          "wsl_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9",
+          "memoir_base": "ea7fb9066366eb2aff3eabbc87b227a567cc6b90",
+          "experiment": "routeformer-20261219"
+        }
+      },
+      "command": [
+        "fit.py",
+        "--data",
+        "/dev/shm/routeformer-20261219-v1",
+        "--out",
+        "trained"
+      ],
+      "parameters": 4470796,
+      "count_neither_a_b_both": [
+        289,
+        243,
+        166,
+        2853
+      ],
+      "fit_pairs": 3551
+    },
+    "discovery": {
+      "arm": "discovery",
+      "split": "train_dev",
+      "n": 411,
+      "successes": 395,
+      "sr": 96.10705596107056,
+      "spl": 93.53421026293606,
+      "ne": 0.6084655818740786,
+      "meters": 9.654997032319745,
+      "counts": {
+        "real_panorama_acquisitions": 441,
+        "queries": 2579,
+        "off_location_queries": 1828,
+        "pano_forwards": 1174,
+        "camera_aim_rotations": 2042,
+        "physical_edges": 2048,
+        "physical_graph_actions": 665,
+        "head_calls": 411,
+        "changed_stop": 68,
+        "changed_to_other_photo": 25,
+        "fork_calls": 424,
+        "fork_switches": 37,
+        "pano_hits": 1405,
+        "evictions": 483
+      },
+      "elapsed": 55.46923545799973,
+      "timeline_sha256": "493fb40643fdc8d71d8d31f79f09150f16edbb52cca35947899ea55b3813ad79",
+      "identity_sha256": "fef862466d7ed4384068879e20d2eea5192c5ad78a998eb09ae9987138df58cb"
+    },
+    "confirm": {
+      "arm": "confirm",
+      "split": "train_dev",
+      "n": 552,
+      "successes": 539,
+      "sr": 97.64492753623189,
+      "spl": 95.58999216249562,
+      "ne": 0.5333689171854609,
+      "meters": 9.23586080088442,
+      "counts": {
+        "real_panorama_acquisitions": 619,
+        "queries": 3422,
+        "off_location_queries": 2413,
+        "pano_forwards": 1621,
+        "camera_aim_rotations": 2839,
+        "physical_edges": 2788,
+        "physical_graph_actions": 904,
+        "head_calls": 552,
+        "changed_stop": 82,
+        "changed_to_other_photo": 26,
+        "pano_hits": 1801,
+        "fork_calls": 563,
+        "fork_switches": 42,
+        "evictions": 853
+      },
+      "elapsed": 87.25724075100061,
+      "timeline_sha256": "66f69ab33afdd737ef19dfcb01053014ba4fcd57739cef7bacb98a601de405b5",
+      "identity_sha256": "e0742dc7fcc5869d7f7cc014834973c02dd0a431e3f30cc877f6d7ac90dc89a9"
+    }
+  },
+  "evidence": {
+    "discovery": {
+      "forks": {
+        "fork_switches": 37,
+        "instructions_with_forks": 270,
+        "fork_calls": 424,
+        "route_memory_reads": 8996
+      },
+      "order_sha256": "187170f6d782230d915b4120e3191fe8dae5a767e4be3cf53ea5f27df37a1ab6"
+    },
+    "confirm": {
+      "forks": {
+        "fork_switches": 42,
+        "instructions_with_forks": 352,
+        "fork_calls": 563,
+        "route_memory_reads": 10948
+      },
+      "order_sha256": "842add30c639f01e1f8ed5bb6684b40aa87771bad065a32bf468d9287b816c68"
+    }
+  },
+  "source_sha256": "7e38c1c67bab79e45bc5cc0a955d537533b45b0e23af4533fa13ac3bee6b476b",
+  "ledger_sha256": "9d73fbb0d01e8029ecc27eb13ca18a6e19bae6052ea14705afde09f563471add",
+  "local_date": "2026-12-19",
+  "git": {
+    "mac_base": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+    "wsl_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9",
+    "memoir_base": "ea7fb9066366eb2aff3eabbc87b227a567cc6b90",
+    "experiment": "routeformer-20261219"
+  },
+  "controller_sha256": "034e84c85877dd7d0689be9fea30b5acee88262c7d9710ee536d3ad9d4474c5e",
+  "drivers": {
+    "evaluate.py": "5d49a2adb1a69d4cb6cc52dea023e0069a4d9517dac4dcebf7763f36f14dca67",
+    "table2_evaluate.py": "dbb48eb1059e9bb37cb240a758e8c75b84cda421971e1ff4ba9773b2b4c3bdae",
+    "run.sh": "12020ecd56522d668e5445cd5b5e034dd932d1333d19db37263648be6c23040f"
+  },
+  "evaluation": {
+    "seed": 0,
+    "batch": 8,
+    "n": 2349,
+    "primary": "SR",
+    "secondary": "SPL",
+    "comparisons": {
+      "memory": "H14ABL-20261207-MEMORY-B8-S0",
+      "goal": "H14GOAL-20261213-PAIR-B8-S0",
+      "counter": "H14COUNTER-20261213-FACTORED-B8-S0",
+      "future": "H14FUTURE-20261213-PATH-B8-S0",
+      "rcma": "H14CFMEM-20261214-NOKEY-B8-S0"
+    },
+    "protocol": "35ad9a69f9e82d436ba2351662e7623c93fb2851692bca3cd4bcbf7c5ae59fc2"
+  }
+}

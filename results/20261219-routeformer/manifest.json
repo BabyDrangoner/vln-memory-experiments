@@ -1,0 +1,80 @@
+{
+  "provenance": {
+    "recipe": {
+      "seed": 417,
+      "epochs": 18,
+      "batch": 48,
+      "lr": 0.00018,
+      "weight_decay": 0.04,
+      "beta": 0.15,
+      "discordant_weight": 2.5,
+      "lambda_spl": 0.15,
+      "clip": 1.0,
+      "terms": [
+        "sr",
+        "spl",
+        "utility",
+        "rank",
+        "diff",
+        "prior_kl"
+      ],
+      "coeff": [
+        1.0,
+        0.65,
+        0.4,
+        0.25,
+        0.25,
+        0.2
+      ]
+    },
+    "code": {
+      "fit.py": "23bb9a1d940d7728f2671912d35ff620ff1ae8860f8af96aace5b49f6e86afe7",
+      "route.py": "6ed0a51e2a68d4d13b3c3fba205082dbcaa74446342940e5e5fa1fdb0b9d68ea",
+      "revision.json": "1c98862e8867d4b6471b7208adcf1f19ba35fd29899fabbc566cca032ca863fe",
+      "go.sh": "b7b479d9d86a528500b0e0a3e61cb67705b95a84c3ca24467f44bc6db33c08de",
+      "features.py": "4fde0460ec3920dfe9cd9052139b1a083576269eeb2119bea1e304ca492ed8b4",
+      "prepare.py": "a2015fccaa1141749585023c442ea2b68f6c1fca9de296db27bb3d899d7b4ecf"
+    },
+    "train": [
+      "clean",
+      "hard",
+      "mid",
+      "natural",
+      "more"
+    ],
+    "assets": {
+      "clean": "ac0fbb66ca2b0511ab99c88d0228c77e94674ddc9c0422f969697ef2a2d83ac9",
+      "hard": "75566b02cd583dafda8787480fdc4faf5744069db4d077de082defa721682b9e",
+      "mid": "bd995f2b33bc301abfd688059551969401e5b52e59cb03b3cf81f3f96f098b33",
+      "natural": "c5c88df988e78d1770d0e1fa1b672e8aca876fddf7bde022cc83628cddd172ae",
+      "more": "d007467f4e87d899545e98b02bb366a44add139a964dc96585857bfc23465233",
+      "discovery": "0e95318d708d304ef2773b1cc6751add6aeb0716dee64b9ff801a9bae534b30a"
+    },
+    "selection_rule": "first B utility strictly greater than A; maximize discovery successes, SPL, then fewer switches and earlier epoch",
+    "python": "3.11.16",
+    "torch": "2.5.1+cu121",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "revision": {
+      "mac_base": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+      "wsl_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9",
+      "memoir_base": "ea7fb9066366eb2aff3eabbc87b227a567cc6b90",
+      "experiment": "routeformer-20261219"
+    }
+  },
+  "command": [
+    "fit.py",
+    "--data",
+    "/dev/shm/routeformer-20261219-v1",
+    "--out",
+    "trained"
+  ],
+  "parameters": 4470796,
+  "count_neither_a_b_both": [
+    289,
+    243,
+    166,
+    2853
+  ],
+  "fit_pairs": 3551
+}

@@ -16,6 +16,12 @@ Both H14 rows use every visited viewpoint for t-nDTW, including intermediate vie
 
 The [single-H14 navigation code](experiments/h14-memory/README.md) adds a cross-instruction panorama cache to frozen ScaleVLN-H14. The memory-only configuration achieved 80.97% SR and 77.23% SPL on IR2R val_unseen (2,349 instructions, batch 8, seed 0). [Configuration and evaluated source hashes](experiments/h14-memory/release.json)
 
+## RouteFormer
+
+The three-layer decoder compares two candidate routes using instruction tokens and panoramas from earlier instructions. It shares the frozen H14 encoders and keeps the V2 stopping policy. On IR2R val_unseen (batch 8, seed 0), it completed **1,939 of 2,349 instructions** with **82.55% SR and 78.25% SPL**. H14-RCMA completed 10 more instructions in the matched run.
+
+[Architecture and code](experiments/routeformer/README.md) · [Training and ablations](results/20261219-routeformer/training.md) · [Validation and paired comparisons](results/20261219-routeformer/README.md)
+
 ## Table II rendering skill
 
 The reusable [memoir-table2 skill](skills/memoir-table2/SKILL.md) includes the table layout, JSON input schema, renderer, and an example using archived navigation results. It produces a Methods column and grouped Val Seen / Val Unseen metrics in PNG, vector PDF, and Markdown. The example is illustrative; use the checkpoints and metrics selected for your experiment.

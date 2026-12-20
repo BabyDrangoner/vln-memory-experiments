@@ -1,0 +1,110 @@
+{
+  "source_sha256": "a84aaad1d9a5ccc3e240becf3c31294aae080cd680abd867f75e2401aba411aa",
+  "owners": 33,
+  "counts": {
+    "records": 2349,
+    "panoramas": 2437,
+    "queries": 16531,
+    "edges": 12363,
+    "aim_rotations": 14521,
+    "moves": 3946,
+    "meters": 23754.7220006094,
+    "off_location_queries": 12239
+  },
+  "examples": [
+    {
+      "iid": "6550_1",
+      "physical": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037",
+          "c9b5c7e60e7c42b48598171d960ec6c4",
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "virtual": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037"
+        ],
+        [
+          "c9b5c7e60e7c42b48598171d960ec6c4"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ],
+        [
+          "a51a0e2811f342a599ae4cdb9b84ff23"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "prior_source_examples": [
+        [
+          1,
+          "2250_1",
+          9
+        ],
+        [
+          2,
+          "2250_1",
+          2
+        ]
+      ],
+      "metres": 2.965116160950103
+    },
+    {
+      "iid": "4592_0",
+      "physical": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037",
+          "c9b5c7e60e7c42b48598171d960ec6c4",
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "virtual": [
+        [
+          "9926b38bd87e44e292d9c375050dd17d"
+        ],
+        [
+          "61dabfb7fecf4f328ad300a6f4b96037"
+        ],
+        [
+          "c9b5c7e60e7c42b48598171d960ec6c4"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ],
+        [
+          "a51a0e2811f342a599ae4cdb9b84ff23"
+        ],
+        [
+          "b7e0b8b0d65b439382afa4c79db018a7"
+        ]
+      ],
+      "prior_source_examples": [
+        [
+          1,
+          "2250_0",
+          5
+        ],
+        [
+          2,
+          "2250_0",
+          2
+        ]
+      ],
+      "metres": 2.965116160950103
+    }
+  ],
+  "additional_memory_forwards": {},
+  "cross_instruction_queries": 14094
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "event": "registered",
+  "study_id": "arrival-evidence-20261003",
+  "access_id": "ROUTEFORMER-20261219-B8-S0",
+  "registered_utc": "2026-12-19T13:43:37.450320+00:00",
+  "request": {
+    "category": "pilot",
+    "variant_id": "routeformer-fe9270b20bfe7d3b",
+    "config_sha256": "fe9270b20bfe7d3beaf95f9dce0ff62d84d1b35bb76084c8eef4ff1b3227efe7",
+    "checkpoint_sha256": "2922a0cb6f53d0b33750c6b18ced3079db0830c6a2aeb43eb1524c90e5040565",
+    "code_sha256": "03261a444c4570118670f20d6ec60cee57a19272e65d2f45c911f7b87359a095",
+    "purpose": "Ordered B8 RouteFormer validation, paired SR/SPL changes against frozen H14 references.",
+    "split": "val_unseen",
+    "seed": 0,
+    "expected_episodes": 2349,
+    "subset": false,
+    "subset_ids": [],
+    "label_use": "evaluation",
+    "parameter_fitting_split": "train_fit"
+  },
+  "budget_group": "pilot",
+  "budget": {
+    "limits": {
+      "budget_id": "pilot",
+      "category": "pilot",
+      "max_variants": 32,
+      "max_accesses": 96,
+      "max_accesses_per_variant": 3,
+      "seeds": [
+        0
+      ],
+      "splits": [
+        "val_unseen"
+      ]
+    },
+    "study_config_sha256": "5f8b76d74ec48dbd7582d78e669733e50c4e24daa387dd1f1f4da00ba0eaa761"
+  }
+}

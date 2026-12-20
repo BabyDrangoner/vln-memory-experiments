@@ -1,0 +1,20 @@
+{
+  "epoch": 13,
+  "step": 962,
+  "criterion": "first B utility strictly greater than A; maximize discovery successes, SPL, then fewer switches and earlier epoch",
+  "discovery": {
+    "n": 411,
+    "successes": 395,
+    "sr": 96.10705596107056,
+    "spl": 93.53421025229132,
+    "switches": 37,
+    "rescued": 1,
+    "lost": 0,
+    "net": 1,
+    "pairs": 438
+  },
+  "weights_sha256": "5dd500cd057f424f34eff0cd80f61c83fd9401f77ddd683f51f5d7823918663d",
+  "state_sha256": "62f39352b88b10dae06c9ff68e3b1992b404346c900f4a608842bacd3dcbf093",
+  "manifest_sha256": "02f419a3dab1d17de5fd767e37a9e9752cf45df6037d653b9850a846c7018c0f",
+  "history_sha256": "b2a5fc9fcef1729c867d1d0c60bd4ba268cd99bcdf7e79bafe2f89cda831269a"
+}

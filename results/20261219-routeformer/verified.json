@@ -1,0 +1,100 @@
+{
+  "access_id": "ROUTEFORMER-20261219-B8-S0",
+  "split": "val_unseen",
+  "seed": 0,
+  "batch": 8,
+  "instructions": 2349,
+  "successes": 1939,
+  "metrics": {
+    "sr": 82.54576415495956,
+    "oracle_sr": 86.50489570029801,
+    "spl": 78.24628181779067,
+    "nDTW": 81.86903084703083,
+    "SDTW": 75.0365022235461,
+    "CLS": 80.1508516333876,
+    "action_steps": 1.679863771817795,
+    "steps": 5.26309067688378,
+    "lengths": 10.112695565277651,
+    "nav_error": 2.18888566608566,
+    "oracle_error": 1.418939116171424,
+    "t_ndtw": 68.58760584215625
+  },
+  "resources": {
+    "batch_size": 8,
+    "replicas": 1,
+    "elapsed_seconds": 400.74038905499947,
+    "peak_reserved_mib": 988.0
+  },
+  "raw": {
+    "identity.json": "f82521baa919cd75010308a70d136fbd2a57af43a8c8ee0ad26dc57bd1730a89",
+    "complete.json": "95a457ccf9a33bb628fffc17de3148b8d4fa59c15b7f3ddea7523a54aae9accf",
+    "episodes.jsonl": "c860761cf9bd5f629be5f8f0bfd0db79fc9f001e93ef44ce9f8a358ae3f2d91d",
+    "metrics.json": "097c8f5b89455297b29ba4cc571ae96c3bf34ac42595c0593105f1e9d3578c30",
+    "predictions.json": "959ee80d13d740e27ed34a4878598660a4bede3a0a61916a81f04ec87c71b990",
+    "physical-timeline.jsonl.gz": "a84aaad1d9a5ccc3e240becf3c31294aae080cd680abd867f75e2401aba411aa"
+  },
+  "physical_counts": {
+    "real_panorama_acquisitions": 2437,
+    "queries": 16531,
+    "off_location_queries": 12239,
+    "pano_forwards": 7144,
+    "camera_aim_rotations": 14521,
+    "physical_edges": 12363,
+    "physical_graph_actions": 3946,
+    "head_calls": 2349,
+    "changed_stop": 665,
+    "changed_to_other_photo": 207,
+    "fork_calls": 3139,
+    "fork_switches": 358,
+    "pano_hits": 9387,
+    "evictions": 3504
+  },
+  "forks": {
+    "fork_switches": 358,
+    "instructions_with_forks": 1866,
+    "fork_calls": 3139,
+    "route_memory_reads": 57070
+  },
+  "cross_instruction_queries": 14094,
+  "execution_order_sha256": "8bfdc06fdd7a15756d054eb8ad526d5b2150a9714fc56674edb68e49b68a5814",
+  "timeline_audit_sha256": "283046ba3532ed26d87e820ecfe425d04d6a3b1db54c8d749282982ef146cbc2",
+  "tour_scores_sha256": "fdcade0b715ab4a395c02f5b863db9d2d0ee93546488a94328b47109fa27a759",
+  "config_sha256": "fe9270b20bfe7d3beaf95f9dce0ff62d84d1b35bb76084c8eef4ff1b3227efe7",
+  "code_sha256": "03261a444c4570118670f20d6ec60cee57a19272e65d2f45c911f7b87359a095",
+  "checkpoint_sha256": "2922a0cb6f53d0b33750c6b18ced3079db0830c6a2aeb43eb1524c90e5040565",
+  "vs_memory": {
+    "access_id": "H14ABL-20261207-MEMORY-B8-S0",
+    "recovery": 81,
+    "regression": 44,
+    "sr_pp": 1.5751383567475585,
+    "spl_pp": 1.0127575565228852
+  },
+  "vs_goal": {
+    "access_id": "H14GOAL-20261213-PAIR-B8-S0",
+    "recovery": 25,
+    "regression": 27,
+    "sr_pp": -0.08514261387824718,
+    "spl_pp": -0.11336101312900837
+  },
+  "vs_counter": {
+    "access_id": "H14COUNTER-20261213-FACTORED-B8-S0",
+    "recovery": 21,
+    "regression": 37,
+    "sr_pp": -0.6811409110259632,
+    "spl_pp": -0.8263030995085501
+  },
+  "vs_future": {
+    "access_id": "H14FUTURE-20261213-PATH-B8-S0",
+    "recovery": 60,
+    "regression": 88,
+    "sr_pp": -1.1919965942954462,
+    "spl_pp": -0.6937222643276897
+  },
+  "vs_rcma": {
+    "access_id": "H14CFMEM-20261214-NOKEY-B8-S0",
+    "recovery": 26,
+    "regression": 36,
+    "sr_pp": -0.4257130693912359,
+    "spl_pp": -0.5435257822444868
+  }
+}

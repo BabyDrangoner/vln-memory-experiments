@@ -1,0 +1,26 @@
+{
+  "id": "routeformer-20261219",
+  "local_date": "2026-12-19",
+  "authorization_basis": "User requested training and testing the integrated RouteFormer design on RTX 4060.",
+  "evidence": "Fit only on train_fit. Frozen epoch 13 selected on train_dev. Closed-loop discovery: 395/411, SPL 93.534210; confirm: 539/552, SPL 95.589992. Fixed before opening val_unseen.",
+  "variant_id": "routeformer-fe9270b20bfe7d3b",
+  "access_id": "ROUTEFORMER-20261219-B8-S0",
+  "previous_max_variants": 31,
+  "revised_max_variants": 32,
+  "previous_derived_max_accesses": 93,
+  "revised_derived_max_accesses": 96,
+  "usage_before_revision": {
+    "pilot_accesses": 46,
+    "pilot_variants": 31
+  },
+  "ledger_before_revision_sha256": "9d73fbb0d01e8029ecc27eb13ca18a6e19bae6052ea14705afde09f563471add",
+  "study_before_revision_file_sha256": "35ad9a69f9e82d436ba2351662e7623c93fb2851692bca3cd4bcbf7c5ae59fc2",
+  "method_file_sha256": "8e245a9a6a1a1e3efd4e38805e300325ddb9ce1fc2f38ffb8f34452e6d2428ea",
+  "frozen_identity_sha256": "e6f306adc735f0270ca1d2f36a3c726a7121fb80647e73a924bc71e50a05eda9",
+  "development_sha256": "ce55b112435cd0cc11d91f9c2bdf6587790d0b273d2a74a52e6a8b654016323c",
+  "new_authorized_attempts": 1,
+  "scope": "One full seed-zero B8 val_unseen pilot for the frozen RouteFormer. No thresholds, retries, second variant or additional seed. Preserve all previous charges.",
+  "config_sha256": "fe9270b20bfe7d3beaf95f9dce0ff62d84d1b35bb76084c8eef4ff1b3227efe7",
+  "code_sha256": "03261a444c4570118670f20d6ec60cee57a19272e65d2f45c911f7b87359a095",
+  "checkpoint_sha256": "2922a0cb6f53d0b33750c6b18ced3079db0830c6a2aeb43eb1524c90e5040565"
+}

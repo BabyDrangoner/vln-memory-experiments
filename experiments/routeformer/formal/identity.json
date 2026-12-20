@@ -1,0 +1,86 @@
+{
+  "config": {
+    "batch": 8,
+    "seed": 0,
+    "arm": "routeformer",
+    "strength": 1.0,
+    "controller": "bundle.make_policy",
+    "native_config_sha256": "7078956ac33a8ce08f40e5f8e43b4cc0d75ae1a2811754952e03e540f2cc71c1",
+    "weights": {
+      "h14": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+      "bundle_assets": {
+        "config.json": "8e245a9a6a1a1e3efd4e38805e300325ddb9ce1fc2f38ffb8f34452e6d2428ea",
+        "deploy.pt": "5dd500cd057f424f34eff0cd80f61c83fd9401f77ddd683f51f5d7823918663d",
+        "head.pt": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313"
+      }
+    },
+    "max_action_len": 15,
+    "robots": 1,
+    "instruction_reset": false,
+    "policy": {
+      "method": "H14 RouteFormer with fixed V2 goal field",
+      "fit": "frozen H14, CE + success ranking + squared loss on train_fit",
+      "scope": "tour",
+      "defer": true,
+      "tour_routes": true,
+      "plan_aim": true,
+      "pose_capacity": 128,
+      "steps": 15,
+      "selection": "first B utility strictly greater than A; maximize discovery successes, SPL, then fewer switches and earlier epoch",
+      "decoder": {
+        "mode": "field",
+        "temperature": 1.0,
+        "safe": true,
+        "threshold": 0.03,
+        "penalty": 0.0
+      },
+      "head_sha256": "96fb45a02abfd9684304cf5572d37b1ac1508b07af86196738661aba5b0f3313",
+      "training_sha256": "e661bc8550c038bd19e8a4a036093e2370d0ecb803cd8d523dabcbde4148449f",
+      "routing": "routeformer",
+      "route_sha256": "5dd500cd057f424f34eff0cd80f61c83fd9401f77ddd683f51f5d7823918663d",
+      "route_fit": "02f419a3dab1d17de5fd767e37a9e9752cf45df6037d653b9850a846c7018c0f",
+      "route_epoch": 13,
+      "route_parameters": 4470796,
+      "route": {
+        "width": 256,
+        "heads": 4,
+        "radii": [
+          1,
+          2,
+          3
+        ],
+        "spl_weight": 0.15,
+        "candidates": 2,
+        "max_calls": 2,
+        "max_switches": 1,
+        "logit_gap_lt": 4.0
+      }
+    },
+    "candidate_sources": {
+      "features.py": "4fde0460ec3920dfe9cd9052139b1a083576269eeb2119bea1e304ca492ed8b4",
+      "forks.py": "0dcbad8fab7cc60660e98ac3ee8f46713648ef464e0a39e0d785d9db24ea32ba",
+      "goal.py": "5fefb345cf04f9ac2f6b2328a8abf6c15326dea0aa421a22ee7be1ef087d6168",
+      "policy.py": "2c46a36d4d95a0a80b761af8c90a0f7b7926dc228619fe93b61309a3d5e7fe19",
+      "route.py": "6ed0a51e2a68d4d13b3c3fba205082dbcaa74446342940e5e5fa1fdb0b9d68ea",
+      "signals.py": "0b4b51e5422dd64d236ec3d4750e9cf39c3c92e1a34abf5e959468c7c13dbe61"
+    }
+  },
+  "config_sha256": "fe9270b20bfe7d3beaf95f9dce0ff62d84d1b35bb76084c8eef4ff1b3227efe7",
+  "checkpoint_sha256": "2922a0cb6f53d0b33750c6b18ced3079db0830c6a2aeb43eb1524c90e5040565",
+  "code_files": {
+    "table2_evaluate.py": "dbb48eb1059e9bb37cb240a758e8c75b84cda421971e1ff4ba9773b2b4c3bdae",
+    "planner.py": "148c345d4d70c314cff783dc99ac8210bd3ab54b0a599069c9d9cfed24d7abce",
+    "expert.py": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a",
+    "iter_env.py": "29d2b54f7174643b4fd710ff443e8c959f421d68d271062f1a5cec2a78ac2b08",
+    "data_utils.py": "b57756acefa68113db8eccd404d2294ad16a60af1b43a3ff29b3a2fcf5a6d2f9",
+    "utils/data.py": "64fd1df0676331bdf61ce7422b8475a3d8625e83157ff5ef71a017a78f71b894",
+    "execution_evaluate.py": "5d49a2adb1a69d4cb6cc52dea023e0069a4d9517dac4dcebf7763f36f14dca67",
+    "bundle/features.py": "4fde0460ec3920dfe9cd9052139b1a083576269eeb2119bea1e304ca492ed8b4",
+    "bundle/forks.py": "0dcbad8fab7cc60660e98ac3ee8f46713648ef464e0a39e0d785d9db24ea32ba",
+    "bundle/goal.py": "5fefb345cf04f9ac2f6b2328a8abf6c15326dea0aa421a22ee7be1ef087d6168",
+    "bundle/policy.py": "2c46a36d4d95a0a80b761af8c90a0f7b7926dc228619fe93b61309a3d5e7fe19",
+    "bundle/route.py": "6ed0a51e2a68d4d13b3c3fba205082dbcaa74446342940e5e5fa1fdb0b9d68ea",
+    "bundle/signals.py": "0b4b51e5422dd64d236ec3d4750e9cf39c3c92e1a34abf5e959468c7c13dbe61"
+  },
+  "code_sha256": "03261a444c4570118670f20d6ec60cee57a19272e65d2f45c911f7b87359a095"
+}

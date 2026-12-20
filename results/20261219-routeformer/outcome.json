@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "access_id": "ROUTEFORMER-20261219-B8-S0",
+  "recorded_utc": "2026-12-19T13:50:46.921219+00:00",
+  "event": "completed",
+  "metrics": {
+    "sr": 82.54576415495956,
+    "oracle_sr": 86.50489570029801,
+    "spl": 78.24628181779067,
+    "nDTW": 81.86903084703083,
+    "SDTW": 75.0365022235461,
+    "CLS": 80.1508516333876,
+    "action_steps": 1.679863771817795,
+    "steps": 5.26309067688378,
+    "lengths": 10.112695565277651,
+    "nav_error": 2.18888566608566,
+    "oracle_error": 1.418939116171424,
+    "t_ndtw": 68.58760584215625
+  },
+  "resources": {
+    "batch_size": 8,
+    "replicas": 1,
+    "elapsed_seconds": 400.74038905499947,
+    "peak_reserved_mib": 988.0
+  },
+  "decision": "Single-seed B8 development evaluation vs RCMA: SR -0.4257 pp, SPL -0.5435 pp.",
+  "report": "verified.json",
+  "report_sha256": "da64cfde4c5242006477bdf51f9f3b807eef84fa35b38cf77131b1858d5f6218",
+  "error": null
+}

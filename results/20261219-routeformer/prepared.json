@@ -1,0 +1,85 @@
+{
+  "groups": {
+    "clean": {
+      "episodes": 449,
+      "pairs": 528,
+      "size": 47437450,
+      "sha256": "ac0fbb66ca2b0511ab99c88d0228c77e94674ddc9c0422f969697ef2a2d83ac9",
+      "elapsed": 11.20336293199989
+    },
+    "hard": {
+      "episodes": 714,
+      "pairs": 1072,
+      "size": 90638922,
+      "sha256": "75566b02cd583dafda8787480fdc4faf5744069db4d077de082defa721682b9e",
+      "elapsed": 19.13276690800012
+    },
+    "mid": {
+      "episodes": 324,
+      "pairs": 361,
+      "size": 25896258,
+      "sha256": "bd995f2b33bc301abfd688059551969401e5b52e59cb03b3cf81f3f96f098b33",
+      "elapsed": 7.765619976999915
+    },
+    "natural": {
+      "episodes": 709,
+      "pairs": 820,
+      "size": 67754538,
+      "sha256": "c5c88df988e78d1770d0e1fa1b672e8aca876fddf7bde022cc83628cddd172ae",
+      "elapsed": 13.92736246200002
+    },
+    "more": {
+      "episodes": 521,
+      "pairs": 770,
+      "size": 65216058,
+      "sha256": "d007467f4e87d899545e98b02bb366a44add139a964dc96585857bfc23465233",
+      "elapsed": 12.241938468999706
+    },
+    "discovery": {
+      "episodes": 411,
+      "pairs": 438,
+      "size": 37808474,
+      "sha256": "0e95318d708d304ef2773b1cc6751add6aeb0716dee64b9ff801a9bae534b30a",
+      "elapsed": 6.217485353000029
+    },
+    "confirm": {
+      "episodes": 552,
+      "pairs": 587,
+      "size": 48743986,
+      "sha256": "9be0c3ecced3c3101b1ead7f1c2ac6594f23464d07097ebbbd687744868da61b",
+      "elapsed": 8.543886893000035
+    }
+  },
+  "assets": {
+    "external_assets": {
+      "assets/h14-weights/duet_vit-h14_ft_best_val_unseen": "3383cceae07fd556d0ca33d8a29da4d983e74df0ba4b8e3b0c28492dae5364b9",
+      "assets/h14-features/clip_vit-h14_mp3d_original.hdf5": "7b0ae9641aa5926082a76da510d1fe33fb26e93e2eb0338f40867bf31bfc8799",
+      "expert.py": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a",
+      "online.py": "417beaa12519d368d3beff6e154bf4455c2abefa54a780a2f3d4f98bdbc590b3",
+      "bert-config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+      "map_nav_src/models/vilmodel.py": "313ead190800aa11277aa3549c56e9d0b63b09f678620940766bfadbf698d8ca",
+      "map_nav_src/models/ops.py": "54abfd78b3172113a5ff34730b61b3d107b2606cad2316f59209e6fc78416be8",
+      "map_nav_src/models/graph_utils.py": "efa87875995af9c37420634d749c2291cc184fa766f5019cfbe7183d553f1095",
+      "map_nav_src/models/transformer.py": "cb128fb8b505fff29b9d4b1f09f7b9383020db49e3e9ee933506a42fd4848cca"
+    },
+    "model": "ScaleVLN DUET CLIP ViT-h14",
+    "feature_dim": 1024,
+    "model_epoch": 42501,
+    "tensor_count": 423,
+    "upstream_revision": "3bdff0da2216066cade2e7923c4ad0b5c36d6592",
+    "release_revision": "8ef638db28d49184e23ad3edf8aa5281fd8db7e3",
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "train_annotations": "7745f32c24e40b75107c11593ec768eb2b26a5ab784675346abef3c9edf46d5c",
+  "revision": {
+    "mac_base": "4e2afb18c6f10e5cc490954828ada85bd1d92848",
+    "wsl_base": "f3b50ec7bc0b72ae330a451712f5381cd6641cb9",
+    "memoir_base": "ea7fb9066366eb2aff3eabbc87b227a567cc6b90",
+    "experiment": "routeformer-20261219"
+  },
+  "source": {
+    "features.py": "4fde0460ec3920dfe9cd9052139b1a083576269eeb2119bea1e304ca492ed8b4",
+    "prepare.py": "a2015fccaa1141749585023c442ea2b68f6c1fca9de296db27bb3d899d7b4ecf",
+    "go.sh": "b7b479d9d86a528500b0e0a3e61cb67705b95a84c3ca24467f44bc6db33c08de"
+  }
+}
