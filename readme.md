@@ -8,7 +8,7 @@
 
 **H14-Route Transformer** retains the frozen ScaleVLN-H14 encoders and uses a shared action score for STOP and every legal destination. It selects a reachable stopping point by the predicted probability of finishing within three meters of the goal.
 
-Across evaluation seeds 0, 1 and 2, it averages **82.00% SR and 75.66% SPL** on Val Seen and **83.01% SR and 79.02% SPL** on Val Unseen. Each seed produced the same predictions by instruction despite different tour schedules. [Six runs](results/20261221-routeformer-sap5-table2/README.md) · [Training and inference](experiments/route-transformer/README.md) · [Development ablations](results/20261221-routeformer-sap5/ablation.md)
+Across evaluation seeds 0, 1 and 2, it averages **82.00% SR and 75.66% SPL** on Val Seen and **83.01% SR and 79.02% SPL** on Val Unseen. Each seed produced the same predictions by instruction despite different tour schedules. [Six runs](results/20261221-routeformer-sap5-table2/README.md) · [Architecture](experiments/route-transformer/README.md#architecture) · [Training and inference](experiments/route-transformer/README.md) · [Development ablations](results/20261221-routeformer-sap5/ablation.md)
 
 **H14-RCMA** uses Route-Conditioned Memory Attention with a frozen ScaleVLN-H14 policy. At each preview step, a candidate route queries past panoramas unique to that route.
 

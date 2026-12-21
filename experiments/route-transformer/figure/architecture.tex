@@ -1,0 +1,253 @@
+% H14 Route Transformer. Coordinates in TeX points, positive y points down.
+\definecolor{ink}{HTML}{152B40}%
+\definecolor{muted}{HTML}{43566B}%
+\definecolor{wire}{HTML}{52667C}%
+\definecolor{hair}{HTML}{B2C1CB}%
+\definecolor{ice}{HTML}{F0F4F7}%
+\definecolor{ocean}{HTML}{145F9C}%
+\definecolor{plum}{HTML}{64489B}%
+\definecolor{berry}{HTML}{944060}%
+\definecolor{fixedLine}{HTML}{416BB7}%
+\definecolor{fixedFill}{HTML}{E0EBFF}%
+\definecolor{fixedText}{HTML}{1D447F}%
+\definecolor{learnLine}{HTML}{008363}%
+\definecolor{learnFill}{HTML}{D7F4E8}%
+\definecolor{learnText}{HTML}{005D45}%
+\definecolor{stateLine}{HTML}{8694A4}%
+\definecolor{stateFill}{HTML}{F1F3F6}%
+\definecolor{stateText}{HTML}{394B5F}%
+\newcommand{\basefont}{\sffamily\fontsize{8.35}{9.55}\selectfont}%
+\newcommand{\noteft}{\sffamily\fontsize{7.45}{8.55}\selectfont}%
+\newcommand{\titleft}{\sffamily\bfseries\fontsize{9.65}{11}\selectfont}%
+\newcommand{\midft}{\sffamily\bfseries\fontsize{8.05}{9.35}\selectfont}%
+\tikzset{%
+ nav/.style={x=1pt,y=-1pt,line cap=round,line join=round,%
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\basefont,text=ink,align=center}},%
+ small/.style={font=\noteft,text=muted}, subfig/.style={font=\titleft,anchor=west},%
+ boxbase/.style={line width=.73pt,rounded corners=2.6pt},%
+ frozen/.style={boxbase,draw=fixedLine,fill=fixedFill},%
+ learned/.style={boxbase,draw=learnLine,fill=learnFill},%
+ stateless/.style={boxbase,draw=stateLine,fill=stateFill},%
+ keylabel/.style={anchor=west,font=\sffamily\fontsize{7.1}{8}\selectfont,text=muted,text height=5pt,text depth=1.25pt},%
+ main/.style={draw=ink,-{Stealth[length=3.6pt,width=3.6pt]},line width=.82pt,rounded corners=2.5pt},%
+ inp/.style={draw=wire,-{Stealth[length=3.35pt,width=3.45pt]},line width=.7pt,rounded corners=2.5pt},%
+ train/.style={draw=berry,-{Stealth[length=3.2pt,width=3.5pt]},line width=.75pt,dash pattern=on 2.5pt off 1.8pt,rounded corners=2pt},%
+ branch/.style={line width=1.15pt},thinrule/.style={draw=hair,line width=.5pt}}%
+\newcommand{\relay}[2]{\fill[ink](#1,#2) circle(1.15pt);}%
+\newcommand{\merge}[2]{%
+ \filldraw[draw=ink,fill=white,line width=.65pt] (#1,#2)circle(4.35pt);%
+ \draw[draw=ink,line width=.65pt](#1-2.35,#2)--(#1+2.35,#2) (#1,#2-2.35)--(#1,#2+2.35);}%
+\newcommand{\labft}{\sffamily\fontsize{7.0}{8.3}\selectfont}%
+\tikzset{des/.style={font=\labft,text=muted},lbl/.style={font=\midft,text=learnText},
+  stepbox/.style={draw=berry,line width=.72pt,dash pattern=on 2.4pt off 1.7pt,rounded corners=2.6pt,fill=berry!4},
+  skip/.style={line width=.66pt,draw=wire,rounded corners=2pt,-{Stealth[length=2.95pt,width=3.1pt]}}}%
+\begin{tikzpicture}[nav]
+\path[use as bounding box](0,0) rectangle (600,334);
+% (a) The inference path. Only training signals are dashed.
+\node[subfig] at (4,9){(a) H14-Route Transformer};
+\draw[frozen,rounded corners=1.3pt](151,5.5)rectangle(161,12.5);
+\node[keylabel,text=fixedText]at(165,9){\textbf{\iN{Frozen}{冻结参数}}};
+\draw[learned,rounded corners=1.3pt](200,5.5)rectangle(210,12.5);
+\node[keylabel,text=learnText]at(214,9){\textbf{\iN{Trainable}{参与训练}}};
+\draw[stateless,rounded corners=1.3pt](259,5.5)rectangle(269,12.5);
+\node[keylabel,text=stateText]at(273,9){\textbf{\iN{Parameter-free}{无可学习参数}}};
+\draw[thinrule](338,4.5)--(338,13.5) (489,4.5)--(489,13.5);
+\draw[main](349,9)--(363,9);
+\node[keylabel]at(367,9){\iN{Forward pass}{前向计算}};
+\draw[train](418,9)--(432,9);
+\node[keylabel]at(436,9){\iN{Training only}{仅训练时}};
+\node[small,anchor=east]at(596,9){\iN{1.86M trainable parameters}{可训练参数量 186 万}};
+\draw[thinrule](4,17)--(596,17);
+% Language and sensory state.
+\node[font=\rmfamily\itshape\fontsize{8.2}{9.8}\selectfont] at(54.5,36){
+\iN{\textquotedblleft Pass the pool and enter\\the room on the left.\textquotedblright}{“经过泳池，进入\\左边的房间。”}};
+\draw[main](106.5,36)--(117,36);
+\draw[frozen](118,23.5) rectangle(196,48.5);
+\node[text=fixedText] at(157,36){\iN{Language\\encoder}{语言编码器}};
+\draw[main](197,36)--(290,36);
+\node[small,text=fixedText]at(242,28.8){\iN{Instruction tokens}{指令词元}};
+\draw[learned](291,23.5)rectangle(363,48.5);
+\node[text=learnText]at(327,36){\iN{Text projection}{文本投影}\\$768\rightarrow192$};
+\draw[main](364,36)--(422,36)--(422,54.5);
+\node[small,text=learnText]at(411,28.8){\iN{Projected text}{指令表征} $T$};
+% The tour bank stores the input panorama, not an instruction-conditioned state.
+\begin{scope}[shift={(5,57)}]\input{panorama}\end{scope}
+\draw[draw=muted!68,line width=.5pt](5,57)rectangle(104,83);
+\node[small] at(54.5,90){\iN{Captured panorama}{实拍全景}};
+\draw[main](106.5,70)--(117,70);
+\begin{scope}[shift={(5,98)}]
+ \path[fill=ice,draw=hair,line width=.5pt](0,4)--(17,4)--(17,0)--(75,0)--(75,5)--(99,5)--(99,29)--(75,29)--(75,33)--(17,33)--(17,29)--(0,29)--cycle;
+ \draw[hair,line width=.7pt](17,4)--(17,10) (17,23)--(17,29) (49,0)--(49,5) (49,12)--(49,20) (49,28)--(49,33) (75,5)--(75,11) (75,23)--(75,29);
+ \draw[wire,branch](9,17)--(28,17)--(40,8)--(59,8)--(86,17)--(59,25)--(40,25)--(28,17);
+ \draw[wire,branch](59,25)--(59,8);
+ \foreach \x/\y in {9/17,28/17,40/8,40/25}{\fill[ocean](\x,\y)circle(2.6pt);}
+ \foreach \x/\y in {59/25,86/17}{\filldraw[draw=wire,line width=.85pt,fill=white](\x,\y)circle(2.6pt);}
+ \filldraw[draw=ink,line width=.8pt,fill=white](28,17)circle(3.65pt);
+ \fill[ink](28,17)circle(1.5pt);
+ \filldraw[draw=plum,line width=.9pt,fill=plum!14](55.9,4.9)rectangle(62.1,11.1);
+ \node[small,text=ink]at(28,7.5){$x_t$};
+ \node[small,text=plum]at(68,5.6){$q_t$};
+\end{scope}
+\node[small]at(54.5,139){\iN{Robot}{机器人} $x_t$\quad\textcolor{plum}{\iN{Query}{查询视点} $q_t$}};
+\draw[main](106.5,115)--(117,115);
+\draw[stateless](118,55.5)rectangle(196,132);
+\node[font=\midft,text=stateText]at(157,64.5){\iN{Tour memory}{跨指令记忆池} $\mathcal M$};
+\foreach \x in {128,148,168}{
+ \filldraw[fill=white,draw=stateLine,line width=.45pt](\x+2,71.5)rectangle++(16,8);
+ \filldraw[fill=white,draw=stateLine,line width=.45pt](\x+1,73)rectangle++(16,8);
+ \begin{scope}[shift={(\x,74.5)},xscale=.162,yscale=.30]\input{panorama}\end{scope}
+ \draw[draw=wire,line width=.38pt](\x,74.5)rectangle++(16,7.8);}
+\node[des,text=stateText]at(157,90){\iN{Panoramas and edges}{全景特征与已观测边}};
+\draw[thinrule](124,97)--(190,97);
+\node[des,text=stateText]at(157,106){\iN{\textbf{Hit}\enspace Recall in place}{\textbf{命中}\quad 原地读取}};
+\node[des,text=stateText]at(157,120){\iN{\textbf{Miss}\enspace Move and store}{\textbf{未命中}\quad 移动并写入}};
+% Both multimodal encoders receive visual state and the unprojected language.
+\draw[frozen](210,80.5)rectangle(267,106.5);
+\node[text=fixedText]at(238.5,93.5){\iN{Panorama\\encoder}{全景编码器}};
+\draw[main](197,93.5)--(209,93.5);
+\node[small,text=muted]at(238.5,71){\iN{Panorama at}{查询视点} $q_t$};
+\draw[main](268,93.5)--(276.8,93.5);
+\draw[draw=ink,line width=.82pt](278,36)--(278,69);
+\relay{278}{36}
+\draw[draw=ink,line width=.82pt](278,69)--(278,116);
+\relay{278}{69}\relay{278}{93.5}
+\foreach \y in {69,116}{\draw[main](278,\y)--(290,\y);\draw[main](364,\y)--(378,\y);}
+\draw[frozen](291,55.5)rectangle(363,82.5);
+\draw[frozen](291,102.5)rectangle(363,129.5);
+\node[text=fixedText]at(327,69){\iN{Global graph\\encoder}{全局图编码器}};
+\node[text=fixedText]at(327,116){\iN{Local visual\\encoder}{局部视觉编码器}};
+\node[small,text=fixedText]at(287,139){\iN{ScaleVLN-H14 encoders}{ScaleVLN-H14 编码器}};
+% Three independently parameterized attention blocks.
+\draw[learned](379,55.5)rectangle(465,129.5);
+\node[lbl]at(422,69){\iN{Route\\Transformer}{路线 Transformer}};
+\foreach \x/\z in {398/G,446/L}{
+ \filldraw[draw=learnLine,fill=white,rounded corners=1.9pt,line width=.6pt](\x-10,84)rectangle++(20,13);
+ \node[text=learnText]at(\x,90.5){$\z$};}
+\draw[inp,draw=learnText](398,98)--(398,108)--(410.5,108);
+\draw[inp,draw=learnText](446,98)--(446,108)--(433.5,108);
+\filldraw[draw=learnLine,fill=learnLine!86!black,rounded corners=1.9pt,line width=.6pt](412,101.5)rectangle++(20,13);
+\node[text=white]at(422,108){$H$};
+\node[des,text=learnText]at(422,122){\iN{Three blocks}{三个注意力块}\enspace(b)};
+% A common linear map emits a logit for every legal action.
+\draw[main](466,69)--(480,69);
+\draw[learned](481,55.5)rectangle(595,82.5);
+\node[lbl]at(538,64){\iN{Shared action readout}{共享动作打分层}};
+\node[text=learnText]at(538,75.2){$s_i=w^\top[G_i;E_i;H_i]+b$};
+\draw[stepbox](481,23.5)rectangle(595,44);
+\node[des,text=berry]at(538,33.75){\iN{\textbf{Step correction} + distillation}{\textbf{单步纠错}与蒸馏}\\$\mathcal L_{\rm step}+\mathcal L_{\rm KL}+0.012\,\mathcal L_{\rm MSE}$};
+\draw[train](538,54.5)--(538,45);
+\draw[main](538,83.5)--(538,99.5);
+\node[small,anchor=east]at(533.5,91.5){\iN{STOP}{停止}};
+\node[small,anchor=west]at(542.5,91.5){\iN{All frontiers}{全部前沿节点}};
+\draw[stateless](481,100.5)rectangle(595,141);
+\node[font=\midft,text=stateText]at(538,109){\iN{Choose action}{动作选择}\enspace$\arg\max_i s_i$};
+\draw[thinrule](488,115)--(588,115);
+\node[des,text=stateText]at(538,122.5){\iN{Continue $\rightarrow$ Query next view}{继续 $\rightarrow$ 查询下一视点}};
+\node[des,text=stateText]at(538,133.5){\iN{End $\rightarrow$ Choose endpoint (c)}{终止 $\rightarrow$ 按图 (c) 选择停点}};
+% (b) Branch-specific computation and an expanded action block.
+\draw[thinrule](4,165)--(372,165) (388,165)--(596,165) (380,170)--(380,329);
+\node[subfig]at(4,155){\iN{(b) Route Transformer blocks}{(b) 路线 Transformer 的三个注意力块}};
+\node[small,anchor=east]at(372,155){\iN{Width 192\quad 4 heads per block}{隐藏维度 192\quad 每块 4 个注意力头}};
+\node[small,text=fixedText]at(26,180.5){\iN{Frontiers}{前沿节点}\\$+$\ \iN{STOP}{停止}};
+\draw[main](6,194)--(53,194);
+\node[des]at(26,202){\iN{+ geometry}{+ 几何特征}};
+\node[small,text=fixedText]at(26,224){\iN{Directions}{可行方向}\\$+$\ \iN{STOP}{停止}};
+\draw[main](6,237.5)--(53,237.5);
+\draw[learned](54,173.5)rectangle(134,200.5);
+\draw[learned](54,222)rectangle(134,249);
+\node[lbl]at(94,182){\iN{Global block}{全局注意力块}};
+\node[des,text=learnText]at(94,193.5){\iN{Self-attn.\ with bias}{自注意力加入偏置} $B$};
+\node[lbl]at(94,230.5){\iN{Local block}{局部注意力块}};
+\node[des,text=learnText]at(94,242){\iN{Self-attn.\ without $B$}{自注意力不加 $B$}};
+\node[des,text=learnText]at(67,211.4){\iN{Text cross-attention}{文本交叉注意力}\enspace $K,V=T$};
+\draw[inp](126.5,211.25)--(126.5,201.5);
+\draw[inp](126.5,211.25)--(126.5,221);
+\draw[wire,line width=.68pt](118.5,211.25)--(126.5,211.25);
+\fill[wire](126.5,211.25)circle(.95pt);
+% Destination-to-direction correspondence is a parameter-free matrix.
+\draw[main](135,187)--(176,187)--(176,202)--(203,202);
+\node[text=learnText]at(154.5,180.5){$G$};
+\draw[main](135,235.5)--(157,235.5);
+\node[text=learnText]at(146,228){$L$};
+\draw[stateless](158,223.5)rectangle(195,247.5);
+\node[font=\noteft,text=stateText]at(176.5,235.5){\iN{Align}{对齐}\\$E=AL$};
+\draw[main](176,222.5)--(176,216)--(203,216);
+\node[text=stateText]at(188,209){$E$};
+\draw[learned](204,190)rectangle(281,229);
+\node[lbl]at(242.5,198){\iN{Action embedding}{动作嵌入}};
+\node[des,text=learnText]at(242.5,209.5){$[G;E;\mathrm{direct};\mathrm{count}]$};
+\node[small,text=learnText]at(242.5,220.5){$386\rightarrow192$};
+\draw[main](282,209.5)--(301,209.5);
+\node[text=learnText]at(291.5,202){$Q$};
+\draw[learned](302,190)rectangle(358,229);
+\node[lbl]at(330,203){\iN{Action\\block}{动作注意力块}};
+\node[des,text=learnText]at(330,219){\iN{Local $K,V$}{局部 $K,V$}};
+\draw[main](359,209.5)--(373,209.5);
+\node[text=learnText]at(366,202){$H$};
+\relay{146}{235.5}
+\draw[main](146,235.5)--(146,255)--(330,255)--(330,230);
+\node[small,fill=white,inner sep=2pt,text=learnText]at(246,255){\iN{Local tokens}{局部表征} $L$};
+\node[des,anchor=west]at(205,178.5){\iN{One query per legal action}{每个合法动作对应一个查询向量}};
+\node[des,anchor=west]at(204,240.5){\iN{$A$ links actions to directions}{$A$ 将动作与局部方向对应}};
+% Expand the actual pre-norm, scaled-residual sublayers.
+\draw[thinrule](5,264)--(372,264);
+\node[font=\midft,anchor=west]at(5,273.5){\iN{Inside the action block}{动作注意力块内部}};
+\node[des,anchor=east]at(372,273.5){\iN{Pre-norm\quad$\oplus$ Scaled residual}{前置层归一化\quad$\oplus$ 缩放残差连接}};
+\node[small,text=muted]at(72,286){$K,V=L$\quad\iN{Bias}{偏置} $+2A$};
+\node[small,text=muted]at(211,286){$B=-\min(D,30)/12$};
+\draw[inp](72,291)--(72,295.5);
+\draw[inp](211,291)--(211,295.5);
+\node[text=learnText]at(10,296){$Q$};
+\draw[main](5,306.5)--(22,306.5);
+\draw[learned](23,296.5)rectangle(121,316.5);
+\node[text=learnText]at(72,306.5){\iN{Local cross-attention}{局部交叉注意力}};
+\draw[main](122,306.5)--(131.5,306.5);
+\merge{136.5}{306.5}
+\draw[main](141,306.5)--(161,306.5);
+\draw[learned](162,296.5)rectangle(260,316.5);
+\node[text=learnText]at(211,306.5){\iN{Action self-attention}{动作间自注意力}};
+\draw[main](261,306.5)--(270.5,306.5);
+\merge{275.5}{306.5}
+\draw[main](280,306.5)--(299,306.5);
+\draw[learned](300,296.5)rectangle(334,316.5);
+\node[text=learnText]at(317,306.5){FFN};
+\draw[main](335,306.5)--(344.5,306.5);
+\merge{349.5}{306.5}
+\draw[main](354,306.5)--(373,306.5);
+\node[text=learnText]at(365,296){$H$};
+\foreach \x/\y in {11/136.5,150/275.5,289/349.5}{
+ \relay{\x}{306.5}\draw[skip](\x,306.5)--(\x,326)--(\y,326)--(\y,311.5);}
+% (c) Numerical illustration, checked with lab/terminal.py::choose.
+\node[subfig]at(388,155){\iN{(c) Coverage-based stopping}{(c) 基于区域覆盖的停点选择}};
+\node[small,anchor=east]at(596,155){\iN{Example}{示例}};
+\node[small]at(492,176){\iN{$z$ combines the latest STOP and final frontier logits}{$z$ 汇集各视点最近一次停止得分与末轮前沿节点得分}};
+\node[small,text=stateText]at(492,188){$p=\mathrm{softmax}(z/2.5)$\qquad $\mathrm{A}=\arg\max_v P_v(\mathrm{STOP})$};
+\draw[wire,line width=1.2pt](419,218)--(492,218)--(565,218);
+\node[des]at(455.5,211.5){$2$\,m};
+\node[des]at(528.5,211.5){$2$\,m};
+\filldraw[draw=ocean,fill=ocean!10,line width=1pt](419,218)circle(9pt);
+\filldraw[draw=plum,fill=plum!12,line width=1pt](492,218)circle(9pt);
+\draw[plum,line width=.55pt](492,218)circle(11.4pt);
+\filldraw[draw=wire,fill=white,line width=.9pt](556.8,209.8)rectangle(573.2,226.2);
+\foreach \x/\key/\val/\col in {419/A/0.50/ocean,492/B/0.20/plum,565/C/0.30/wire}{
+ \node[font=\midft,text=\col]at(\x,218){\key};
+ \node[small,text=\col]at(\x,201){$\val$};}
+\node[des,text=ocean]at(419,235){\iN{Robot and anchor}{机器人与初始停点}};
+\node[des,text=plum]at(492,235){\iN{Visited, reachable}{已拍摄且可达}};
+\node[des]at(565,235){\iN{Frontier}{前沿节点}};
+\node[text=stateText]at(492,250){$C(v)=\sum_{u:\,d(v,u)<3\,\mathrm{m}}p(u)$};
+\foreach \y/\key/\col/\right/\mass in {266/A/ocean/526.75/0.70,281/B/plum/565/1.00}{
+ \node[small,anchor=west,text=\col]at(392,\y){$C(\mathrm{\key})$};
+ \path[fill=ice,rounded corners=1.1pt](437.5,\y-4.5)rectangle(565,\y+4.5);
+ \path[fill=\col!93,rounded corners=1.1pt](437.5,\y-4.5)rectangle(\right,\y+4.5);
+ \node[font=\sffamily\bfseries\fontsize{6.7}{7}\selectfont,text=white]at(469.375,\y){A};
+ \node[font=\sffamily\bfseries\fontsize{6.7}{7}\selectfont,text=white]at(514,\y){B};
+ \node[small,anchor=east,text=\col]at(592,\y){$\mass$};}
+\node[font=\sffamily\bfseries\fontsize{6.7}{7}\selectfont,text=white]at(545.875,281){C};
+\draw[white,line width=.85pt](501.25,261.5)--(501.25,270.5) (501.25,276.5)--(501.25,285.5) (526.75,276.5)--(526.75,285.5);
+\node[des]at(492,295){\iN{Extra travel to B costs $0.03\times 2=0.06$}{改停 B 多走 2 米，额外代价为 $0.03\times2=0.06$}};
+\draw[stateless](390,304)rectangle(594,328);
+\node[small,text=stateText]at(461,316){$1.00-0.70-0.06=0.24>0.07$};
+\draw[main](527,316)--(539,316);
+\node[font=\midft,text=plum]at(566,316){\iN{Stop at B}{改停 B 点}};
+\end{tikzpicture}%

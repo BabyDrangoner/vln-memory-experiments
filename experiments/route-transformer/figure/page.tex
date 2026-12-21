@@ -1,0 +1,35 @@
+\documentclass[10pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \pdfinfo{/Title (H14 Route Transformer - Step correction and coverage-based stopping)}
+\else
+  \usepackage{lmodern,xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\fi
+\usepackage{amsmath,amssymb,graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\ifdefined\ChineseEdition
+  \newcommand{\iN}[2]{#2}
+\else
+  \newcommand{\iN}[2]{#1}
+\fi
+\pagestyle{empty}
+\newsavebox{\drawing}
+\begin{document}
+\sbox{\drawing}{\input{architecture}}%
+\ifPDFTeX
+  \pdfpagewidth=\wd\drawing
+  \pdfpageheight=\dimexpr\ht\drawing+\dp\drawing\relax
+  \pdfhorigin=0pt\pdfvorigin=0pt
+  \shipout\hbox{\usebox{\drawing}}%
+\else
+  \hoffset=-1in\voffset=-1in
+  \edef\sizepaper{papersize=\the\wd\drawing,\the\dimexpr\ht\drawing+\dp\drawing\relax}%
+  \shipout\hbox{\special{\sizepaper}\usebox{\drawing}}%
+\fi
+\end{document}

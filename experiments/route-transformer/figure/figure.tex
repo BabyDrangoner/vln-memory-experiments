@@ -1,0 +1,18 @@
+% Requires graphicx. Place the English vector PDF alongside the manuscript.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{route-transformer-en.pdf}
+  \caption{\textbf{H14-Route Transformer for iterative vision-and-language navigation.}
+  (a) A persistent memory supplies a panorama at query viewpoint $q_t$.
+  A cache hit leaves the robot at $x_t$. Frozen ScaleVLN-H14 encoders supply
+  features to a policy that scores STOP and every legal frontier with a shared linear readout.
+  The dashed branch shows the fine-tuning losses.
+  (b) Global and local blocks attend to the instruction. The correspondence
+  matrix $A$ maps local directions to actions. The action block compares
+  candidates using local evidence and a bias derived from graph distances $D$.
+  (c) At termination, the decoder compares reachable, photographed viewpoints
+  within 3\,m of the highest-probability STOP anchor. In this illustrative example,
+  stopping at B instead of A covers the additional mass at C. The gain after
+  travel cost is $0.24$, above the threshold of $0.07$.}
+  \label{fig:h14-route-transformer}
+\end{figure*}

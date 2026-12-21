@@ -6,6 +6,14 @@ The policy scores STOP and every legal destination in the observed navigation gr
 
 On IR2R `val_unseen` at batch 8, seed 0, the selected policy completed 1,950 of 2,349 instructions with **83.01% SR and 79.02% SPL**. The original Stage 3 policy completed 1,899. On the 552-instruction development confirmation split, changing only the stopping rule raised successes from 533 to 537. The selected combination of training and decoding achieved 536. The strongest consistent evidence favors the stopping rule. The batch 8 run measures the combined change.
 
+## Architecture
+
+![H14-Route Transformer uses frozen H14 encoders, global and local attention blocks, and an action block to score every legal action. The example shows how coverage changes the stopping point.](figure/route-transformer-en.png)
+
+[English PDF](figure/route-transformer-en.pdf) · [中文高清图](figure/route-transformer-zh.png) · [中文 PDF](figure/route-transformer-zh.pdf) · [TikZ source and caption](figure/route-transformer-tikz.zip) · [Figure notes and build instructions](figure/README.md)
+
+Blue marks frozen encoders, green marks trainable modules, and gray marks operations without learned parameters. The dashed arrow shows the fine-tuning losses. Panel (c) uses illustrative probabilities to show how the decoder balances coverage against additional travel.
+
 ## One decision
 
 1. The [tour memory](../h14-memory/planner.py) keeps panoramas acquired by the physical robot and the outgoing edges observed at those positions. Querying a known panorama reuses its stored visual input. Acquiring a new one requires actual travel. The instruction-local graph resets on each instruction and the photo bank resets on each tour.

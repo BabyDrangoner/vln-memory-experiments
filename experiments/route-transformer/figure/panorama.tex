@@ -1,0 +1,65 @@
+% Original schematic illustration, 99 by 26 pt in a downward y-axis.
+\begin{scope}[line join=round,line cap=round,line width=.35pt]
+  \definecolor{rpInk}{HTML}{344D56}
+  \definecolor{rpSlate}{HTML}{69818A}
+  \definecolor{rpIvory}{HTML}{FCF7E9}
+  \definecolor{rpSand}{HTML}{E5D6BC}
+  \definecolor{rpWood}{HTML}{BC8855}
+  \definecolor{rpSky}{HTML}{C8E3ED}
+  \definecolor{rpWater}{HTML}{65BFBE}
+  \definecolor{rpDeep}{HTML}{237E8C}
+  \path[use as bounding box] (0,0) rectangle (99,26);
+  \clip (0,0) rectangle (99,26);
+  % Atrium and paving.
+  \fill[rpIvory] (0,0) rectangle (99,26);
+  \fill[rpSand!65!white] (0,14.8) rectangle (99,26);
+  \fill[rpIvory] (42.5,14.8) -- (63.2,14.8) -- (99,23) -- (99,26) -- (15,26) -- cycle;
+  \fill[rpSand!45!white] (13,0) -- (89,0) -- (63.2,6.5) -- (42.5,6.5) -- cycle;
+  \draw[rpSand,line width=.4pt] (7,22) -- (99,22) (23,18.1) -- (92,18.1)
+    (21,26) -- (43,14.8) (35,26) -- (46.5,14.8);
+  % End wall, glazed doors and the gallery ceiling.
+  \fill[rpSand] (42.5,6.5) rectangle (63.2,14.8);
+  \fill[rpSlate] (44.8,8.1) rectangle (50,14.8);
+  \fill[rpInk] (45.4,8.7) rectangle (49.5,14.8);
+  \fill[rpSky,draw=rpSlate] (52,8.2) rectangle (61.2,14.5);
+  \fill[rpSlate!55!rpWater] (52.2,12.2) -- (55.9,10.8) -- (61,12.8) -- (61,14.3) -- (52.2,14.3) -- cycle;
+  \draw[rpIvory,line width=.6pt] (56.5,8.2) -- (56.5,14.5);
+  \fill[rpWood] (22.3,0) -- (26.4,0) -- (43.3,6.4) -- (42.3,6.9) -- cycle;
+  \fill[rpWood!80!rpInk] (85,0) -- (89,0) -- (63.2,6.9) -- (62.2,6.4) -- cycle;
+  \fill[rpWood!75!rpInk] (33,3.1) -- (75,3.1) -- (71,4.1) -- (35.5,4.1) -- cycle;
+  % Left room with a timber door standing open.
+  \fill[rpSand] (0,0) -- (22.3,0) -- (42.5,6.5) -- (42.5,14.8) -- (22.3,21.3) -- (0,21.3) -- cycle;
+  \fill[rpIvory] (1.8,1.9) rectangle (20.5,20.7);
+  \fill[rpWood] (2.4,3) rectangle (4.8,20.6);
+  \fill[rpWood] (17.6,3) rectangle (20,20.6);
+  \fill[rpSky,draw=rpSlate] (4.9,3) rectangle (17.5,17.4);
+  \fill[rpWater!40!rpSlate] (5.1,11.2) -- (8.4,9) -- (14,11.5) -- (17.3,8.8) -- (17.3,17.2) -- (5.1,17.2) -- cycle;
+  \draw[rpIvory,line width=.65pt] (11.2,3) -- (11.2,17.5);
+  \fill[rpSlate] (25.6,2.4) -- (36.2,5.4) -- (36.2,16.9) -- (25.6,20.2) -- cycle;
+  \fill[rpInk] (26.6,3.5) -- (35.5,6) -- (35.5,17.1) -- (26.6,19.8) -- cycle;
+  \fill[rpWood] (26.6,3.5) -- (30.6,5.9) -- (30.6,17.2) -- (26.6,19.8) -- cycle;
+  \fill[rpIvory] (29.7,11.7) circle[radius=.48pt];
+  \fill[rpIvory] (38.9,5.35) -- (40.3,5.8) -- (40.3,15.6) -- (38.9,16.1) -- cycle;
+  % Table and small plant.
+  \fill[rpSand!80!rpSlate] (0,24.9) -- (18.6,21.3) -- (27.5,22.9) -- (13,26) -- (0,26) -- cycle;
+  \fill[rpInk] (4,17) rectangle (5.5,24.9) (18.9,17) rectangle (20.4,24.9);
+  \fill[rpInk] (2.2,16.9) rectangle (22.2,18.4);
+  \fill[rpWood!78!rpIvory,draw=rpInk] (2.2,16.9) -- (5.2,14.7) -- (19.2,14.7) -- (22.2,16.9) -- cycle;
+  \fill[rpInk] (12.4,13.6) .. controls (12,9.7) and (13.4,8.5) .. (14.8,8.1) .. controls (15,10.3) and (14.2,11.6) .. cycle
+    (12.4,13.6) .. controls (9.2,13) and (9.3,11.4) .. (9,10.4) .. controls (11.6,10.5) and (12.3,12.1) .. cycle;
+  \fill[rpIvory,draw=rpInk] (10.6,12.9) -- (14,12.9) -- (13.5,15.6) -- (11.1,15.6) -- cycle;
+  % Continuous glazing along the right wall.
+  \fill[rpSky] (63.2,6.5) -- (89,0) -- (99,0) -- (99,22.7) -- (63.2,14.8) -- cycle;
+  \fill[rpSlate!45!rpSky] (63.2,11) -- (71,8.2) -- (80,10.5) -- (91,5.6) -- (99,8.8) -- (99,22.7) -- (63.2,14.8) -- cycle;
+  \fill[rpDeep!38!rpSlate] (63.2,12.9) -- (81,12.2) -- (93,10.1) -- (99,11.3) -- (99,22.7) -- (63.2,14.8) -- cycle;
+  \draw[rpIvory,line width=.7pt] (63.2,13.5) -- (99,18.4);
+  \draw[rpInk,line width=.9pt] (63.2,6.7) -- (63.2,14.8) -- (99,22.7)
+    (70.3,5) -- (70.3,16.4) (81.4,2) -- (81.4,18.8) (96.5,0) -- (96.5,22);
+  % Water, inlaid coping and reflected window light.
+  \fill[rpSlate] (48.7,16) -- (61.5,16) -- (95,26) -- (43,26) -- cycle;
+  \fill[rpWater] (49.6,16.9) -- (61.5,16.9) -- (92,26) -- (44.7,26) -- cycle;
+  \fill[rpDeep!70!rpWater] (49.6,16.9) -- (61.5,16.9) -- (92,26) -- (82,26) -- (60,17.9) -- (49.1,17.9) -- cycle;
+  \draw[white,line width=.52pt] (52,19.3) -- (58,19.3) (62,20.3) -- (68,20.3)
+    (53.6,23.6) -- (65.7,23.6) (72,24.5) -- (81,24.5);
+  \draw[rpDeep,line width=.45pt] (49,21.7) -- (56.5,21.7) (69.8,22.1) -- (74.4,22.1);
+\end{scope}%
