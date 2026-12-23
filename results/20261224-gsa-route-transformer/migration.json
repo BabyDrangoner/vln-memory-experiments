@@ -1,0 +1,53 @@
+{
+  "changed_config": [
+    "pretrained.device_name"
+  ],
+  "from_gpu": "Tesla T4",
+  "migrated": {
+    "bytes": 27886212,
+    "file": "iter-12000.pt",
+    "sha256": "85c27889374528682579fe599438ec42d7e1c249dadad01f6cef62748ae1f0f8",
+    "step": 12000
+  },
+  "parent": {
+    "bytes": 27889126,
+    "file": "iter-12000.pt",
+    "sha256": "a93aa4d8b1e61c70a597ae62039ac35ffc670d82e31b46357853eb5d3e02d3ce",
+    "step": 12000
+  },
+  "software": {
+    "numpy": "1.26.4",
+    "python": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+    "torch": "2.5.1+cu121"
+  },
+  "source_hashes": {
+    "activate.sh": "2862fb8d725c7e7c6e15a1b9be2b2159cf4441583a823648b164effebb2b7c3a",
+    "launch.sh": "e38451547b4fadabfdf7a1f335ac1cab98d75221cd6cd3729032dab0ef71bcdb",
+    "migrate.py": "261043ca234f31864f61537bbb565325f65838b04c451113b8e180bd24a18582",
+    "src/assets.py": "075c34da67e387394d9868ad9ce3a5af861523b32365c8deb86ef4d744f2d1f5",
+    "src/batch.py": "1c33d7d6040d64f080e1a1fad73221bbc1a3db5a2e5ee719b25d69afe753f5c2",
+    "src/check_val.py": "7a9e3e3d765eb362eee35b7889301c363f50b43105682314707ff8e420a6d8ed",
+    "src/checkdata.py": "b83426bc778e11960ba2839eea1c0d78153633df863c96f5f48764405d200b30",
+    "src/collector.py": "f9d34979ce351b972eee2b3c7824d35b342d10e0fba3a60ffecea85e3c30649a",
+    "src/data.py": "7458aa874203e5788a182d00bf5dee2e211f64a5de346ce811530efa68ee9561",
+    "src/data_utils.py": "b57756acefa68113db8eccd404d2294ad16a60af1b43a3ff29b3a2fcf5a6d2f9",
+    "src/download_extra.py": "5665775b5e96a1eb31444c2087a18caf866ebc7ccca6f85ce88eee1991c98f2c",
+    "src/env.py": "552fa55374a32f455becb71f0dcb1052910a9c55378eb6477f92468e68943138",
+    "src/evaluate.py": "ed7a94875c2d0f6dbab6b2d341ab83c2ff47b16a20fbd583abf83d00a6d5a5f9",
+    "src/fast_val.py": "38ad37feb341226eff78509db32f06674f374f14742a7da149ddc7eee37f6fdd",
+    "src/geometry.py": "9e29bd5defae9eb7972706f6c69cf9458e8ad2f4ef8ffc634b5d359df2733f01",
+    "src/gr.py": "87098fa5d6fbad03a1b2f8365bb156490e45539b59ab8cb42cb77e69e6d34779",
+    "src/gsa_env.py": "14b0ad9f98ec2ea5ff57c733e9a2f0a140e546f1087e8206601a6c1f7beff8c0",
+    "src/gsa_eval.py": "e347180e0a80792672ddc7c1dab8acb99a3883769bcbb5a34432fb454b00d904",
+    "src/gsa_train_env.py": "6d9fbb41c2d5ba49f47033862cce4ec79478e0e849f32569a69fb52ea9ffec50",
+    "src/model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+    "src/prepare_train.py": "608c98d8fb42d2f3f0c76072d1f8e573615c6e68c1da8016c4069e6f3a8b4dd0",
+    "src/sanity.py": "46233567ddf7fd936ca3d33a0ed6e43ff62a21091e1b930c427cbc7fb9ccaaa0",
+    "src/suite.py": "79af639006f4cd7901eb55605000ec950ff884939a122e5545d8f844abe864fd",
+    "src/terminal.py": "3c66779d22e642c9953cd8add4c4ac36ff5fac3e0109547a7dad2d72ee98543d",
+    "src/train.py": "8e750c5a368f669cfee3da04e7b126c9969c551d4c087083ab8886184ca9f9a5",
+    "src/train_gsa_rt.py": "d1530f38eb4ac2a1dc9c76305afa67f170f4ce91d800ca85fa6d07b0616a3f28"
+  },
+  "source_revision": "690e4d0ec77264d1d20f8380e3198ba24a6f995b",
+  "to_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

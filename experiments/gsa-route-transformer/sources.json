@@ -1,0 +1,130 @@
+{
+  "Memoir/nav_src/__init__.py": {
+    "source": "nav_src/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Memoir/nav_src/envs/__init__.py": {
+    "source": "nav_src/envs/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Memoir/nav_src/envs/eval_utils.py": {
+    "source": "nav_src/envs/eval_utils.py",
+    "sha256": "088269040a0272a48141757239737f7d6a2a353e2e995c016b4e588934b9dacf"
+  },
+  "Memoir/utils/__init__.py": {
+    "source": "utils/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Memoir/utils/data.py": {
+    "source": "utils/data.py",
+    "sha256": "64fd1df0676331bdf61ce7422b8475a3d8625e83157ff5ef71a017a78f71b894"
+  },
+  "Memoir/utils/ops.py": {
+    "source": "utils/ops.py",
+    "sha256": "74bfc00fe53a5eac253c30e399d0d3c1c810c628a541358a8fda8c3c95366bd7"
+  },
+  "Memoir/utils/transformer.py": {
+    "source": "utils/transformer.py",
+    "sha256": "cb128fb8b505fff29b9d4b1f09f7b9383020db49e3e9ee933506a42fd4848cca"
+  },
+  "Memoir/utils/transformer_decoder.py": {
+    "source": "utils/transformer_decoder.py",
+    "sha256": "ceac90c3aca4bdd268c5f4939b9fe4c816356131033fbe4a3d38124a1eee5f25"
+  },
+  "Memoir/vlnbert/drama_mamba2.py": {
+    "source": "vlnbert/drama_mamba2.py",
+    "sha256": "bfcdd66e90e39716481bfd22d615c2d070b5eeb4d8bd38a0ce6baa18760ff9c5"
+  },
+  "Memoir/vlnbert/vilmodel.py": {
+    "source": "vlnbert/vilmodel.py",
+    "sha256": "3c32be727aa985a2dd4fc09fa97f9af8971001de020a539920820a698b01d7db"
+  },
+  "scale/bert-config.json": {
+    "source": "experiments/h14-memory/bert-config.json",
+    "sha256": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20"
+  },
+  "scale/expert.py": {
+    "source": "experiments/h14-memory/expert.py",
+    "sha256": "4424b8b7203d1ecafbbf82f19b1eef681186ab44252a39103aa6a5fc8840ff3a"
+  },
+  "scale/planner.py": {
+    "source": "experiments/h14-memory/planner.py",
+    "sha256": "148c345d4d70c314cff783dc99ac8210bd3ab54b0a599069c9d9cfed24d7abce"
+  },
+  "src/assets.py": {
+    "source": "experiments/gsa-route-transformer/src/assets.py",
+    "sha256": "075c34da67e387394d9868ad9ce3a5af861523b32365c8deb86ef4d744f2d1f5"
+  },
+  "src/batch.py": {
+    "source": "experiments/gsa-route-transformer/src/batch.py",
+    "sha256": "1c33d7d6040d64f080e1a1fad73221bbc1a3db5a2e5ee719b25d69afe753f5c2"
+  },
+  "src/check_val.py": {
+    "source": "experiments/gsa-route-transformer/src/check_val.py",
+    "sha256": "7a9e3e3d765eb362eee35b7889301c363f50b43105682314707ff8e420a6d8ed"
+  },
+  "src/collector.py": {
+    "source": "experiments/route-transformer/src/collector.py",
+    "sha256": "f9d34979ce351b972eee2b3c7824d35b342d10e0fba3a60ffecea85e3c30649a"
+  },
+  "src/data.py": {
+    "source": "experiments/gsa-route-transformer/src/data.py",
+    "sha256": "7458aa874203e5788a182d00bf5dee2e211f64a5de346ce811530efa68ee9561"
+  },
+  "src/env.py": {
+    "source": "experiments/route-transformer/src/env.py",
+    "sha256": "552fa55374a32f455becb71f0dcb1052910a9c55378eb6477f92468e68943138"
+  },
+  "src/evaluate.py": {
+    "source": "experiments/gsa-route-transformer/src/evaluate.py",
+    "sha256": "ed7a94875c2d0f6dbab6b2d341ab83c2ff47b16a20fbd583abf83d00a6d5a5f9"
+  },
+  "src/fast_val.py": {
+    "source": "experiments/gsa-route-transformer/src/fast_val.py",
+    "sha256": "38ad37feb341226eff78509db32f06674f374f14742a7da149ddc7eee37f6fdd"
+  },
+  "src/geometry.py": {
+    "source": "experiments/gsa-route-transformer/src/geometry.py",
+    "sha256": "9e29bd5defae9eb7972706f6c69cf9458e8ad2f4ef8ffc634b5d359df2733f01"
+  },
+  "src/gr.py": {
+    "source": "experiments/gsa-route-transformer/src/gr.py",
+    "sha256": "87098fa5d6fbad03a1b2f8365bb156490e45539b59ab8cb42cb77e69e6d34779"
+  },
+  "src/gsa_env.py": {
+    "source": "nav_src/envs/r2r/gsa_env.py",
+    "sha256": "14b0ad9f98ec2ea5ff57c733e9a2f0a140e546f1087e8206601a6c1f7beff8c0"
+  },
+  "src/gsa_eval.py": {
+    "source": "experiments/gsa-route-transformer/src/gsa_eval.py",
+    "sha256": "e347180e0a80792672ddc7c1dab8acb99a3883769bcbb5a34432fb454b00d904"
+  },
+  "src/model.py": {
+    "source": "experiments/route-transformer/src/model.py",
+    "sha256": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5"
+  },
+  "src/prepare_train.py": {
+    "source": "experiments/gsa-route-transformer/src/prepare_train.py",
+    "sha256": "608c98d8fb42d2f3f0c76072d1f8e573615c6e68c1da8016c4069e6f3a8b4dd0"
+  },
+  "src/roster.json": {
+    "source": "experiments/route-transformer/src/roster.json",
+    "sha256": "9e196f2f993188d4078a51c48580bf4e23d4ef2db88b6cde0ba46510d246ae7d"
+  },
+  "src/sanity.py": {
+    "source": "experiments/gsa-route-transformer/src/sanity.py",
+    "sha256": "46233567ddf7fd936ca3d33a0ed6e43ff62a21091e1b930c427cbc7fb9ccaaa0"
+  },
+  "src/suite.py": {
+    "source": "experiments/gsa-route-transformer/src/suite.py",
+    "sha256": "79af639006f4cd7901eb55605000ec950ff884939a122e5545d8f844abe864fd"
+  },
+  "src/terminal.py": {
+    "source": "experiments/route-transformer/lab/terminal.py",
+    "sha256": "3c66779d22e642c9953cd8add4c4ac36ff5fac3e0109547a7dad2d72ee98543d"
+  },
+  "src/train_gsa_rt.py": {
+    "source": "experiments/gsa-route-transformer/src/train_gsa_rt.py",
+    "sha256": "d1530f38eb4ac2a1dc9c76305afa67f170f4ce91d800ca85fa6d07b0616a3f28"
+  }
+}

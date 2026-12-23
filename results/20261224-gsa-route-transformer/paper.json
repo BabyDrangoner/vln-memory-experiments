@@ -1,0 +1,32 @@
+{
+ "source":"https://arxiv.org/pdf/2510.08553",
+ "tables":"Main Table III p.9 and supplementary Tables II, III and IV p.21",
+ "metrics":["sr","spl","ndtw","tl","ne"],
+ "memoir":{
+  "Test_Residential_Basic":[69.8,64.9,73.3,9.3,3.0],
+  "Test_Non-residential_Basic":[57.7,52.0,61.9,9.3,4.2],
+  "Test_Non-residential_Scene":[50.2,44.8,56.2,10.3,5.1],
+  "Test_Residential_User_child":[66.5,61.3],
+  "Test_Residential_User_keith":[68.0,63.6],
+  "Test_Residential_User_moira":[62.5,57.5],
+  "Test_Residential_User_rachel":[68.2,63.6],
+  "Test_Residential_User_sheldon":[65.3,60.4],
+  "User":[66.1,61.3]
+ },
+ "memoir_pm":{
+  "Test_Residential_Basic":[0.2,0.4,0.2,0.0,0.0],
+  "Test_Non-residential_Basic":[0.1,0.1,0.4,0.2,0.0],
+  "Test_Non-residential_Scene":[0.3,0.4,0.6,0.4,0.0],
+  "Test_Residential_User_child":[0.5,0.5],
+  "Test_Residential_User_keith":[0.1,0.2],
+  "Test_Residential_User_moira":[0.3,0.4],
+  "Test_Residential_User_rachel":[0.1,0.3],
+  "Test_Residential_User_sheldon":[0.1,0.3]
+ },
+ "gr_duet_aligned":{
+  "Test_Residential_Basic":[67.6,63.6,71.9,8.6,3.2],
+  "Test_Non-residential_Basic":[55.3,50.4,60.8,8.7,4.4],
+  "Test_Non-residential_Scene":[47.1,42.2,54.1,9.9,5.5],
+  "User":[63.8,59.8]
+ }
+}

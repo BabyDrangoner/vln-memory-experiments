@@ -1,8 +1,21 @@
-# IR2R navigation experiments
+# Vision-and-language navigation experiments
 
 [Experiment reports](results/README.md) · [Navigation replay](navigation_replay/README.md)
 
-## World-model comparison (Table II)
+## GSA-R2R · GR-DUET B16 + Route Transformer
+
+We trained one action policy for 40,000 steps with frozen GR-DUET encoders and CLIP ViT-B/16 features. The **seed 627** release covers 21,000 validation and 95,400 test instructions at batch size 4. The eight test groups include five user styles.
+
+| Test group | SR (%) | SPL (%) |
+|:--|--:|--:|
+| Residential basic | 52.90 | 50.71 |
+| Non-residential basic | 45.10 | 43.27 |
+| Non-residential scene | 36.03 | 34.69 |
+| User instructions, five-style mean | 48.70 | 46.76 |
+
+[Training and evaluation](experiments/gsa-route-transformer/README.md) · [Full results and comparison with Memoir](results/20261224-gsa-route-transformer/README.md) · [Per-group metrics](results/20261224-gsa-route-transformer/metrics.csv)
+
+## IR2R world-model comparison (Table II)
 
 ![IR2R Table II. H14-Route Transformer reaches 82.00% SR on Val Seen and 83.01% on Val Unseen.](results/20261130-table-ii-multiseed/table-ii.png)
 

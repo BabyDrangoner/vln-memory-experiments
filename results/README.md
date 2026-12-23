@@ -1,5 +1,11 @@
 # Memoir 实验结果
 
+## GSA-R2R · GR-DUET B16 + Route Transformer
+
+[分组成绩和 Memoir 对比](20261224-gsa-route-transformer/README.md) · [逐组数据](20261224-gsa-route-transformer/metrics.csv) · [训练与评测代码](../experiments/gsa-route-transformer/README.md)
+
+单次训练 40,000 步，batch 4。此处发布 seed 627 的 3 个验证组和 8 个测试组。住宅基础、非住宅基础、非住宅场景的 Test SR/SPL 分别为 52.90/50.71、45.10/43.27、36.03/34.69，五种用户指令等权平均为 48.70/46.76（%）。
+
 ## H14-Route Transformer · 全动作打分与区域停点
 
 [Table II 三种子结果](20261221-routeformer-sap5-table2/README.md) · [训练消融](20261221-routeformer-sap5/ablation.md) · [batch 8 开发验证](20261221-routeformer-sap5/README.md) · [模型与训练代码](../experiments/route-transformer/README.md)
