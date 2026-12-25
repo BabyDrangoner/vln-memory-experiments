@@ -1,0 +1,25 @@
+{
+  "control": "d0757d3bbb413e77170e45cfb1698b1468a885ee022b35a7ed01c99687e53518",
+  "full": "0cce3bde88f813618f76d4effd78a6aa1048d2724dd550a7b84c18ce1416d499",
+  "nearstop_vs_anchor": {
+    "baseline_queries": 20566,
+    "counts": {
+      "other": 241,
+      "other_lost": 23,
+      "other_lost_unvisited": 14,
+      "other_recovered": 28,
+      "same": 2292,
+      "same_lost": 5,
+      "same_lost_unvisited": 1,
+      "same_recovered": 6,
+      "short_dist_3_to_4": 16,
+      "short_native_last": 33,
+      "shorter": 357,
+      "shorter_lost": 42,
+      "shorter_lost_unvisited": 33,
+      "shorter_recovered": 29
+    },
+    "new_queries": 19485
+  },
+  "script": "b9fdc740d9a102afac6d39ae07ce741063c0647a0c00117c5dd2b02b613ee475"
+}

@@ -1,0 +1,36 @@
+{
+  "arms": [
+    "control",
+    "kd",
+    "memory",
+    "staged",
+    "combined"
+  ],
+  "batch": 4,
+  "comparison": "Test eight-split macro SR and SPL must both exceed Memoir. Also report per-group gaps.",
+  "data": "same inherited train_fit across all arms, 49 houses; no dev memory",
+  "extend": [
+    1536,
+    4096,
+    8192
+  ],
+  "fit": "4 teacher and 4 sampled trajectories; incremental steps after 40k",
+  "orders": [
+    627,
+    628,
+    629
+  ],
+  "parent_sha256": "83a99771bb23c6a63bfc8beae4c4aa356c2ed3cf07f075c82201a8d60057fa7b",
+  "ref_sha": "89c94026305b85e431a39604b4d0527302771c63f79c779144aa3b764e2a0e89",
+  "selection": "Full train_dev (2890) SR + SPL, highest of four interventions continues. After extension choose highest of all new runs. Break ties by SR, earlier step, arm order. No use of formal metrics.",
+  "source_revision": "9f85a1e24de775d9bf35cea56a256959ed9560e0",
+  "steps": 256,
+  "train_code": {
+    "continue_train.py": "ef2f4cad53c752e0fec1814bb0964ec9cfc029f88714b480906fef30de80facb",
+    "pipeline.py": "4b4d7c6c20e19691e7d5d1e1f875aec0769eaa49f6af7aae562246c7895ad20e",
+    "refit.py": "d59c315e2b47f278731447270a8ba40a4d94948d31975d4b81f287e5e332d340",
+    "teacher.py": "a971bac8d761a74f7123a3ce5954c968e1daa1c98ea173cab4a2354c49bc8c90",
+    "tour_train.py": "a3c19b8dc5b27e285255f691762a732e6a06131a7e791dea56bdab992137449b",
+    "train_arms.py": "50047d32a11a545938edb722465d2662f0007205a5710a502ffe153dd45636a1"
+  }
+}

@@ -2,9 +2,9 @@
 
 ## GSA-R2R · GR-DUET B16 + Route Transformer
 
-[分组成绩和 Memoir 对比](20261224-gsa-route-transformer/README.md) · [逐组数据](20261224-gsa-route-transformer/metrics.csv) · [训练与评测代码](../experiments/gsa-route-transformer/README.md)
+[三顺序结果和 Memoir 对照](20261225-gsa-training/README.md) · [正式评测明细](20261225-gsa-training/metrics.csv) · [开发集消融](20261225-gsa-training/train-dev.csv) · [训练代码](../experiments/gsa-route-transformer/training/README.md) · [历史 627 报告](20261224-gsa-route-transformer/README.md)
 
-单次训练 40,000 步，batch 4。此处发布 seed 627 的 3 个验证组和 8 个测试组。住宅基础、非住宅基础、非住宅场景的 Test SR/SPL 分别为 52.90/50.71、45.10/43.27、36.03/34.69，五种用户指令等权平均为 48.70/46.76（%）。
+按 batch 4、627/628/629 三种指令顺序和八个 Test 子集等权统计。已完整评测的 adapt 取得 **52.57% SR / 50.78% SPL**，combined 为 52.49% / 50.37%。anneal 只完成 627、628，两个顺序均值为 53.33% / 51.32%。629 的已完成分项单列。
 
 ## H14-Route Transformer · 全动作打分与区域停点
 

@@ -1,0 +1,43 @@
+{
+  "batch": 4,
+  "candidates": [
+    2000,
+    8000,
+    16000,
+    28000,
+    40000
+  ],
+  "code": {
+    "eval_fixed.py": "e1e663c2b762c259ee9c7efbc8459515570e987e67f8a3881ce2aa136a84e72f",
+    "paired.sh": "fd5f9297d224295a1a2707e7b853d9b18fa1c6aa8dcebf6e73b67f9932999747",
+    "pipeline.py": "4b4d7c6c20e19691e7d5d1e1f875aec0769eaa49f6af7aae562246c7895ad20e",
+    "refit.py": "d59c315e2b47f278731447270a8ba40a4d94948d31975d4b81f287e5e332d340",
+    "score.py": "03df5e4c1bd00d843a498a06e7face83ef4c80e725c2789ec545c6c27df6c0a9"
+  },
+  "compare": "Eight test groups weighted equally. Require gains on both SR and SPL. Also show all four groups.",
+  "criterion": "maximum dev SR+SPL, earliest tie",
+  "dev": "12 other houses, 2890 instructions",
+  "expected": {
+    "Test_Non-residential_Basic": 9000,
+    "Test_Non-residential_Scene": 9000,
+    "Test_Residential_Basic": 14400,
+    "Test_Residential_User_child": 12600,
+    "Test_Residential_User_keith": 12600,
+    "Test_Residential_User_moira": 12600,
+    "Test_Residential_User_rachel": 12600,
+    "Test_Residential_User_sheldon": 12600,
+    "Validation_Non-residential_Basic": 6000,
+    "Validation_Non-residential_Scene": 6000,
+    "Validation_Residential_Basic": 9000,
+    "dev": 2890,
+    "probe": 192
+  },
+  "model": "published GR-DUET B16 + Route Transformer",
+  "orders": [
+    627,
+    628,
+    629
+  ],
+  "reference_sha": "89c94026305b85e431a39604b4d0527302771c63f79c779144aa3b764e2a0e89",
+  "train_fit": "49 houses, R2R and PREVALENT"
+}

@@ -1,0 +1,239 @@
+{
+  "arm": "combined",
+  "base": {
+    "base": "bb099841033f898f8144a281d6803055515a12a1",
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "original": {
+      "algorithm": "DAgger",
+      "batch": 4,
+      "data_manifest": "f9819996252fbdb75206debd2384f2f5de2fd9c7dfa95df596aff5afd9c7919a",
+      "dropout": 0.4,
+      "encoders": "GR-DUET frozen",
+      "lr": 1e-05,
+      "max_steps": 40000,
+      "ml_weight": 0.2,
+      "optimizer": "AdamW",
+      "pretrained": {
+        "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "external_assets": {
+          "features/clip_vit-b16_mp3d_hm3d_gibson.hdf5": "35b6e1658f2283df15caa8b01e5f2be32ff59f9cc314721fceafbf88dec4b983",
+          "pretrained/grduet_tssm_dropout.pt": "871db1c876fd8d1e18f63236204675b2642de50eb708f10d8454f2542d446e5d"
+        },
+        "feature_dim": 512,
+        "frozen_parameters": 177927170,
+        "max_instr_len": 512,
+        "model": "GR-DUET pretrained encoders, CLIP ViT-B/16",
+        "release_revision": "4fb5ed6685645065b5cf637b6b2239183471c856",
+        "sources": {
+          "Memoir/utils/ops.py": "74bfc00fe53a5eac253c30e399d0d3c1c810c628a541358a8fda8c3c95366bd7",
+          "Memoir/utils/transformer.py": "cb128fb8b505fff29b9d4b1f09f7b9383020db49e3e9ee933506a42fd4848cca",
+          "Memoir/vlnbert/vilmodel.py": "3c32be727aa985a2dd4fc09fa97f9af8971001de020a539920820a698b01d7db",
+          "scale/bert-config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+          "scale/map_nav_src/models/graph_utils.py": "efa87875995af9c37420634d749c2291cc184fa766f5019cfbe7183d553f1095",
+          "src/gr.py": "87098fa5d6fbad03a1b2f8365bb156490e45539b59ab8cb42cb77e69e6d34779"
+        },
+        "tensor_count": 406
+      },
+      "revision": "690e4d0ec77264d1d20f8380e3198ba24a6f995b",
+      "router": "stage3 fresh, independent of IR2R",
+      "seed": 627,
+      "source": {
+        "batch.py": "1c33d7d6040d64f080e1a1fad73221bbc1a3db5a2e5ee719b25d69afe753f5c2",
+        "collector.py": "f9d34979ce351b972eee2b3c7824d35b342d10e0fba3a60ffecea85e3c30649a",
+        "evaluate.py": "ed7a94875c2d0f6dbab6b2d341ab83c2ff47b16a20fbd583abf83d00a6d5a5f9",
+        "geometry.py": "9e29bd5defae9eb7972706f6c69cf9458e8ad2f4ef8ffc634b5d359df2733f01",
+        "gr.py": "87098fa5d6fbad03a1b2f8365bb156490e45539b59ab8cb42cb77e69e6d34779",
+        "model.py": "ee535d9e2a395e2058986f03ff5a17fa974175554fe4d283f9d4132a01303ae5",
+        "prepare_train.py": "608c98d8fb42d2f3f0c76072d1f8e573615c6e68c1da8016c4069e6f3a8b4dd0",
+        "train_gsa_rt.py": "d1530f38eb4ac2a1dc9c76305afa67f170f4ce91d800ca85fa6d07b0616a3f28"
+      },
+      "train_assets": {
+        "aug_fit": {
+          "annotations": "annotations/R2R_prevalent_aug_train_enc.json",
+          "n": 1069620,
+          "records": 178270,
+          "sha256": "a9323073630aca770cb64934ddc7aa32002e2d56aa0290c43f483ce9a2e4f6c0"
+        },
+        "distances.pkl": "68b1bba44532b65c9280f78d1af90526b70bdaf8f4a437af739a8b1ec413b6c2",
+        "images.npy": "8f5fd50d3e72da3e73bc9aec24d61927dec107b84a65632abdd93c5316d68988",
+        "train_fit": {
+          "annotations": "annotations/ESA_Dataset/Train/R2R_train_enc.json",
+          "n": 14039,
+          "records": 4675,
+          "sha256": "43f3cad1aba00e1dacc0022f8be5d3f35fddec5035eb0688613c3486f03b59c4"
+        },
+        "views.json": "a923e35dfcc5d3825ad06f7683ca82a822486bc745f19c9b379c537492e42792"
+      },
+      "train_geometry": {
+        "17DRP5sb8fy": "4e009fec4fe138abf661bc131d2f7b7e74ac003f58be105960dee8d152705829",
+        "1LXtFkjw3qL": "82c4183444ba4cd1b91dee3398646ae019cdfd16a4055f77db33f3081456bbe8",
+        "1pXnuDYAj8r": "5716fd3a5a9a573aa87d266e624f71492ce94df1d06928492feb65a2ddd13163",
+        "29hnd4uzFmX": "aa2abc560c22249b912523dbe75078a606d158cf4833c57026327aa707ac8700",
+        "2n8kARJN3HM": "da6f60e78e3ab710c0befc2b3fc567eda868b0c5ae97621c1b61194fe12f5206",
+        "5LpN3gDmAk7": "4293f2b7108ede0d1ade2b8c2416198a1364cea07c3f318e337e6594b225f55c",
+        "5q7pvUzZiYa": "2a30b23f416ef50f8e281585d8ac8e06f0914b5c480743519903486332233e3f",
+        "759xd9YjKW5": "70e37b1e881168f1df173d9da194d590ab22fc35094eebf59ed7939601ed0b30",
+        "7y3sRwLe3Va": "fe8f9277c476a8aa243cc642043986a07c5804b074cb76bdf3c77d2bdebe2bcf",
+        "82sE5b5pLXE": "44b9d285a80d1919858b71833afa8954c585bf1aff1d0be97bdcfadf75353ba3",
+        "8WUmhLawc2A": "a78da7f766d299dd007c09e232072611b07f921c991ba2deb71c142ef4141a18",
+        "B6ByNegPMKs": "21e14da744a37ebfcedad36a7c3828b829a24d365829bb5aea96cd1ad0cbee81",
+        "D7G3Y4RVNrH": "fc5cf5ea4f5e085f895cc991c772adfa945805d309342d6fdb89c9b986ac00d7",
+        "D7N2EKCX4Sj": "1eea69fa6ff433cd551bed31b17514291555e6e18dafc888df167a25975d5f1a",
+        "E9uDoFAP3SH": "28e0c029d6fc04e8a478443a3a3782e3aafb56dfeb7921215899c82237fc823d",
+        "EDJbREhghzL": "8d0c63dd611d039adfc636d8e247185828ffb0fe9eff4b61fc4f059362530daa",
+        "GdvgFV5R1Z5": "d44517be4c51c9016651ee28c28db726df46445180cee216f6e01f58f3c8ff60",
+        "HxpKQynjfin": "068ca39a6301244ac3ec9cf3d112c6f95672ee0d00a725f113244f24dc6c7735",
+        "JF19kD82Mey": "a74aaa864af9b3cbdcb5cc886d12aa77ce84657ffdd6bc0c06206173b4e82e67",
+        "JeFG25nYj2p": "d5c861022d84e607f80a56940f22d0b7ec39086efef7b4be18ace54914f6395b",
+        "JmbYfDe2QKZ": "fbdd6f08eed93062dc08aefc64d7ace7b605b4a3eedc5cea98c093a1099ce8ec",
+        "PX4nDJXEHrG": "7fe8f4d44c1afdb188b0e7ac8be5f469fd9f03c4a24d6ecaf2d24ff00d0da862",
+        "Pm6F8kyY3z2": "d9e52b953cbe2e4a04a6a72974e79e3906880ebc8c6c0ce40d2b62bb905dd766",
+        "PuKPg4mmafe": "0c2203ab83c7ca5d3214dccd29e9eff1d107b4002439a5265e5d80721d081ebd",
+        "S9hNv5qa7GM": "7d354c9f52a49fbdc3d2cdaecaac12f069006ad3fc25f5081abb203831cc95df",
+        "SN83YJsR3w2": "08313e4e1a6cbc003a3eccd1596032e34d14d318cb60c4cd0cb96ac4b5980798",
+        "ULsKaCPVFJR": "7539a567f22c0d1129758ee0116908f6ec85e9ca4b5222bd6df4dc5d0133212b",
+        "Uxmj2M2itWa": "0c6f45ffed571a03579fb5cb7f79086821b90c6fbeee3eed66b705e6a2258138",
+        "V2XKFyX4ASd": "bc8e62c39320d3057432fd4b9e0ec9f03e0846dc835409f6b381149139485979",
+        "VFuaQ6m2Qom": "399df44cf39a7c9daf7c28d2aeb4a2857de0ad11a405818ff453da05bdd0bb69",
+        "VLzqgDo317F": "56fd090ec745569cb3648be3c9deaee4e74f7f61b95b5fc87e1ff97dbcff5bb5",
+        "VVfe2KiqLaN": "2f0d90a53ceed4c1b047224c4169df9defd98837107521f16aa47cbd03f8b8fe",
+        "Vvot9Ly1tCj": "fb23bd480dd3b13d93ac318bd915619ad5ab20d949bba389411ee91476d44ad0",
+        "VzqfbhrpDEA": "475c531ef3e5e1515ae3926121c6b98141817b3fc284388d7ce267b598ec409d",
+        "XcA2TqTSSAj": "550e85282e7d1902254a1d679f2838520b370353215e8c40de3889d7777b0a18",
+        "YmJkqBEsHnH": "57e40117692006034416c71e3c87efc246d26060905f9205201b5da6d2f9231b",
+        "ZMojNkEp431": "7dc44d9cb437537b0494c8b53b9af30e14f8b244674e48815d61066561f0b207",
+        "aayBHfsNo7d": "d5c66b4e821020a98627005759c0304dfc01b1713c891df4b81df0b32982b797",
+        "ac26ZMwG7aT": "c80146734445c608e2e4c52c23612c433441cd7472640b049971b36544807f36",
+        "b8cTxDM8gDG": "b297f42f3f65bb2ce8053dff5f578cde7cc92bc37858c1ad536fa8c90a77bd33",
+        "cV4RVeZvu5T": "497724d03849989093c12751837b0c599dddf15129e1e93ee77d1f9f1a37c5d3",
+        "dhjEzFoUFzH": "c3a37f54856156d570daf07c62f17f6f589292b33c9952636e33efc2df86a325",
+        "e9zR4mvMWw7": "5f6ba55f64a7cb9cb17d4b47b2e60fbbffc58b48b031a5b8b531345fd4031f74",
+        "gTV8FGcVJC9": "c0dd050a82bc4661caf87e3147ed5aa82c513fb3d03be647875e74235f75d4bb",
+        "gZ6f7yhEvPG": "51ebb42dd921f860ffaec454ce7e188deef2c2affb1e887932c629cf89fa1c3b",
+        "i5noydFURQK": "ce083817b6bb98f4553ffdd3161e5fccc42629e39bd05a8b4f74ea226218ef24",
+        "jh4fc5c5qoQ": "da82f770afc76cda5ab58cdc4bc0c47add4e11635f3295ef5cb290fd150098f4",
+        "kEZ7cmS4wCh": "b3b3f65cc1ad978b27ac5015271a838deea4edbf400e5268fcbf3d65a5d03a1e",
+        "mJXqzFtmKg4": "66a3a6c0c7989653729759972caa77c13d05e23545f92f38e14be916af4609e0",
+        "p5wJjkQkbXX": "05606b031224469c33c21612a08e46afed018468a658d96b821ad96d9a3eadaf",
+        "pRbA3pwrgk9": "a03fc550ea50d2a966ea32cd3dbf63d611c60a2f8923d27577c4bbaaa749c8b3",
+        "qoiz87JEwZ2": "da546e5667cee5db6b195b1a954c5580e77c8016238e357d0ca2330fb8444c78",
+        "r1Q1Z4BcV1o": "482ee7ac7e66171b050aa0f1000be7995c53fa11f96eaf5a4ded3fe82cf5552b",
+        "r47D5H71a5s": "318f6f027e8349963e88b919a9a9a2d36fe89146e22aa8433cc131a74e3ba8a2",
+        "rPc6DW4iMge": "00c41c1394327009397cfe68be6ad7d2be467dbeeb43a2a9b8d5d149895c3d3e",
+        "s8pcmisQ38h": "5e6b3d836394e962f124ef642ecd1c4ce0b76fcf61518aa4e6ef20361aea78d0",
+        "sKLMLpTHeUy": "85d760d9b9c13bdce55ea1b53470c72918504e053d3d4b69d751d80bfa5e5217",
+        "sT4fr6TAbpF": "9fd4004669644aad4844d89d748b69d2ce4036a72a2723039d96c7239bf90f0c",
+        "uNb9QFRL6hY": "81b0def79a04520c19c2159e2f583564e5cdb7546596e0b762251542ef9e3372",
+        "ur6pFq6Qu1A": "c03ab4eb630b140351292cd4d5be7b194bd88b5c64e9b996111b2af941031fd1",
+        "vyrNrziPKCB": "49f60b3edff48bfab872f0146d2bc97187f14f7c828373388bcb32bae0251491"
+      },
+      "train_precision": "FP16 autocast frozen encoder, FP32 router",
+      "trajectory_steps": 15,
+      "wd": 0.01
+    },
+    "pins": {
+      "runs/b16-627/config.json": "8b070663e55289e6761a3fd6083550a8d2266f75a98436eeea8203556e3297cf",
+      "src/fast_val.py": "38ad37feb341226eff78509db32f06674f374f14742a7da149ddc7eee37f6fdd",
+      "src/gsa_eval.py": "e347180e0a80792672ddc7c1dab8acb99a3883769bcbb5a34432fb454b00d904",
+      "src/roster.json": "9e196f2f993188d4078a51c48580bf4e23d4ef2db88b6cde0ba46510d246ae7d",
+      "src/terminal.py": "3c66779d22e642c9953cd8add4c4ac36ff5fac3e0109547a7dad2d72ee98543d"
+    },
+    "program": {
+      "batch": 4,
+      "checkpoint_steps": [
+        256,
+        512,
+        2000,
+        8000,
+        16000,
+        28000,
+        40000
+      ],
+      "clip": 40.0,
+      "dropout": 0.4,
+      "horizon": 15,
+      "language_layers": 3,
+      "max_steps": 40000,
+      "min_lr_ratio": 0.1,
+      "objective": "DAgger CE",
+      "optimizer": "AdamW",
+      "pair": 512,
+      "peak_lr": {
+        "graph": 1e-05,
+        "language": 4e-06,
+        "router": 0.00016
+      },
+      "precision": "bf16 autocast encoder, fp32 master/router",
+      "sampling": "alternate train_fit and aug_fit, 4 teacher + 4 policy",
+      "schedule": "warmup-cosine",
+      "seed": 627,
+      "teacher_anneal": 2000,
+      "teacher_end": 0.2,
+      "teacher_start": 1.0,
+      "warm": 256,
+      "warm_lr_steps": 96,
+      "weight_decay": 0.01
+    },
+    "source": "d59c315e2b47f278731447270a8ba40a4d94948d31975d4b81f287e5e332d340",
+    "split": {
+      "aug_fit": {
+        "excluded": 156744,
+        "indices": "76444df6832f3054633f037fc197838d87ba1f2f0514fffba84dcbcc0224ab13",
+        "n": 912876
+      },
+      "train_fit": {
+        "excluded": 2890,
+        "indices": "dd27f91aef8bd528dcb7fb92127fbb1c1862da789dbdbaf1af7f8db1e1e17b00",
+        "n": 11149
+      }
+    },
+    "torch": "2.5.1+cu121"
+  },
+  "recipe": {
+    "batch": 4,
+    "checkpoints": [
+      256,
+      1536,
+      4096,
+      8192
+    ],
+    "dropout": 0.4,
+    "gradient_clip": 40.0,
+    "horizon": 15,
+    "kd_gate": "teacher top1 equals expert",
+    "kd_weight": 0.35,
+    "lr": {
+      "graph": 4e-06,
+      "language": 1.6e-06,
+      "router": 4e-05
+    },
+    "memory": "acquired per-scan, cost-aware sampled targets",
+    "optimizer": "inherited AdamW",
+    "parent": "83a99771bb23c6a63bfc8beae4c4aa356c2ed3cf07f075c82201a8d60057fa7b",
+    "parent_revision": "9f85a1e24de775d9bf35cea56a256959ed9560e0",
+    "parent_step": 40000,
+    "phases": [
+      "router",
+      "upper graph 2",
+      "all graph",
+      "language last 3"
+    ],
+    "schedule": "16-step linear ramp from previous LR then cosine to 0.2 peak",
+    "seed": 627,
+    "start": [
+      1,
+      33,
+      97,
+      161
+    ],
+    "teacher_weight": 0.2,
+    "temperature": 2.0
+  },
+  "source": {
+    "continue_train.py": "ef2f4cad53c752e0fec1814bb0964ec9cfc029f88714b480906fef30de80facb",
+    "refit.py": "d59c315e2b47f278731447270a8ba40a4d94948d31975d4b81f287e5e332d340",
+    "teacher.py": "a971bac8d761a74f7123a3ce5954c968e1daa1c98ea173cab4a2354c49bc8c90",
+    "tour_train.py": "a3c19b8dc5b27e285255f691762a732e6a06131a7e791dea56bdab992137449b"
+  }
+}

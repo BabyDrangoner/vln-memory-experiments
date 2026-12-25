@@ -1,5 +1,33 @@
 # GSA-R2R 训练对照
 
+[正式结果与开发集消融](../../../results/20261225-gsa-training/README.md) · [训练配置](../../../results/20261225-gsa-training/opt/config.json) · [只读复核](../../../results/20261225-gsa-training/verify.py)
+
+## 实验顺序
+
+1. 本页的 **adapt** 重新划分训练场景并微调编码器。[原始冻结版](../README.md) 单独保留。
+2. [combined](ablation/README.md) 以 adapt 为起点，比较蒸馏、记忆纠正和分阶段解冻。
+3. [anneal](forks/README.md) 从 combined 继续，比较岔路重采样、困难动作排序、一次早停纠正、记忆重置、蒸馏衰减。
+4. 固定 anneal 后，[学习率与记忆](preserve/README.md)、[停止排序](arrival/README.md)、[停止监督比例](balance/README.md)、[父策略蒸馏](anchor/README.md)、[轨迹内排序](stoprank/README.md)、[教师扰动](clean/README.md)、[按路线分组](scope/README.md)、[近目标软标签](nearstop/README.md)和[半量标签](halfstop/README.md)只产生开发集结果。[farstop](farstop/README.md) 仅有预注册计划与代码。
+
+## 公开代码与运行归档
+
+前三级保留实际训练与评测源码。后续消融同时提供生成器和生成后的 Python 文件，便于直接查看各组真实训练逻辑。部分脚本依赖同一实验的完整父断点、原始清单、运行目录及相同的 WSL 挂载。公开结果包含摘要和计数，无法替代这些文件。缺少祖先状态时不要绕过校验或从头续训。不同组有同名核验脚本，按各组文档在独立目录组装。
+
+后续消融的公开存储检查从环境读取经独立核验的 G 盘 ext4 卷 UUID（`GSA_VOLUME_UUID`）、WSL 根分区文件系统 ID（`GSA_ROOT_FSID`，可用 0x 十六进制）及 E 盘 VHDX 的 inode（`GSA_VHD_INODE`）。原始私有路径改用当前用户主目录。磁盘缺失、身份不符或空间不足时仍拒绝写入。[六处文件的版本摘要](../../../results/20261225-gsa-training/storage-sources.json)区分运行原稿与公开版。生成器只接受原始归档，不能直接用公开摘要重建私有运行目录。
+
+## 离线检查
+
+从仓库根目录运行。训练单元测试使用 Python 3.11、PyTorch 和 NumPy，不读取正式数据或调用 GPU。
+
+```bash
+python3.11 results/20261225-gsa-training/verify.py
+cd experiments/gsa-route-transformer/training
+export PYTHONPATH="$(find "$PWD" -maxdepth 1 -type d | paste -sd ':' -)"
+python3.11 -B -m unittest $(find . -name 'test_*.py' -exec basename {} .py \; | sort)
+```
+
+## 编码器微调
+
 本轮以 [bb09984](https://github.com/BabyDrangoner/vln-memory-experiments/commit/bb099841033f898f8144a281d6803055515a12a1) 为起点，只改训练。GR-DUET 的五个编码模块、CLIP B/16 预提取特征、[Route Transformer](../../route-transformer/src/model.py)、[记忆查询与实际移动](../src/fast_val.py)、COVER 停点、15 步上限、batch 4 和指标实现均保持原样。推理仍然没有原 SAP 头、外部教师或第二个模型。
 
 ## 训练设计

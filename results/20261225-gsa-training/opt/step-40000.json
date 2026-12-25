@@ -1,0 +1,9 @@
+{
+  "branch": "adapt",
+  "bytes": 1191184851,
+  "elapsed": 40386.60633738595,
+  "file": "step-40000.pt",
+  "parent": "b1c2788be6fa8ab284d4fd5538cc64c1f8a9634826773e3f5bd365afc98cabcb",
+  "sha256": "83a99771bb23c6a63bfc8beae4c4aa356c2ed3cf07f075c82201a8d60057fa7b",
+  "step": 40000
+}

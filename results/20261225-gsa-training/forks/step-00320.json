@@ -1,0 +1,31 @@
+{
+  "arm": "anneal",
+  "bytes": 1194233811,
+  "config_sha256": "ebe400629db3a3519e3ca19d1d15de7dead2d4db307662656ac7f01f131d5c23",
+  "effect_totals": {
+    "dense_samples": 798,
+    "examples": 2560,
+    "hard_rows": 16005,
+    "invalid_stops": 275,
+    "kd_accepted": 10802.0,
+    "kd_sum": 14411.19404411316,
+    "long_dense": 71,
+    "mem_corrected": 1497,
+    "mem_hits": 18265,
+    "mem_meters": 247.08341541747168,
+    "mem_policy": 8043,
+    "mem_queries": 18328,
+    "mem_remote": 15732,
+    "mem_writes": 63,
+    "rank_sum": 11201.574326515198,
+    "rescues": 0,
+    "states": 18328,
+    "teacher_correct": 10802.0
+  },
+  "elapsed": 436.731191960047,
+  "file": "step-00320.pt",
+  "initial": "e5ce894018fc6792a0e29575368fe0286e534eaf27e3c011acd1d62886d24395",
+  "parent": "e5ce894018fc6792a0e29575368fe0286e534eaf27e3c011acd1d62886d24395",
+  "sha256": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+  "step": 320
+}

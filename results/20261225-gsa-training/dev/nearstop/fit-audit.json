@@ -1,0 +1,27 @@
+{
+  "assets_sha": "e3b82e72ad3d6adea3eff3a798348a5c16199a3485aca89d942cc910f55432da",
+  "fit_scenes": 49,
+  "horizon": 15,
+  "radius_m": 3,
+  "roster_sha": "9e196f2f993188d4078a51c48580bf4e23d4ef2db88b6cde0ba46510d246ae7d",
+  "streams": {
+    "aug_fit": {
+      "exact_goal_before_end": 0,
+      "instructions": 912876,
+      "instructions_with_near_move": 712932,
+      "moves": 4622256,
+      "near_moves": 900636,
+      "path_records": 152146,
+      "paths_with_near_move": 118822
+    },
+    "train_fit": {
+      "exact_goal_before_end": 0,
+      "instructions": 11149,
+      "instructions_with_near_move": 9646,
+      "moves": 55819,
+      "near_moves": 13195,
+      "path_records": 3712,
+      "paths_with_near_move": 3212
+    }
+  }
+}

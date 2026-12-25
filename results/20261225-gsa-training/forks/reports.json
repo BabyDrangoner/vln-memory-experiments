@@ -1,0 +1,591 @@
+{
+  "choice": {
+    "arm": "anneal",
+    "dev_sha256": "1543efaaff40e460f1caade7326c1e6337fcf7bca1c8882029e539fbd49484ab",
+    "evaluation_sha256": "1f1e8b94a2888458fa4bd38b3baa38b4b98082b23c3c38c260e755281ba30c00",
+    "plan_sha256": "24d0adbdd1b50ca4c689f27a4f9fda5c8bda601ef1f98b8b9ef7379c2b25d8b4",
+    "sha256": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+    "step": 320
+  },
+  "comparison": {
+    "above_all_eight": false,
+    "above_all_four": false,
+    "all_orders_finished": false,
+    "groups": {
+      "Test_Non-residential_Basic": {
+        "above_both": false,
+        "memoir_spl": 52.0,
+        "memoir_sr": 57.7,
+        "spl": 47.659015537935545,
+        "spl_pp": -4.340984462064455,
+        "sr": 49.81666666666666,
+        "sr_pp": -7.88333333333334
+      },
+      "Test_Non-residential_Scene": {
+        "above_both": false,
+        "memoir_spl": 44.8,
+        "memoir_sr": 50.2,
+        "spl": 37.791207907212495,
+        "spl_pp": -7.008792092787502,
+        "sr": 39.327777777777776,
+        "sr_pp": -10.872222222222227
+      },
+      "Test_Residential_Basic": {
+        "above_both": false,
+        "memoir_spl": 64.9,
+        "memoir_sr": 69.8,
+        "spl": 57.84699838086999,
+        "spl_pp": -7.053001619130015,
+        "sr": 60.28125,
+        "sr_pp": -9.518749999999997
+      },
+      "User": {
+        "above_both": false,
+        "memoir_spl": 61.3,
+        "memoir_sr": 66.1,
+        "spl": 53.44793624969221,
+        "spl_pp": -7.852063750307785,
+        "sr": 55.44285714285714,
+        "sr_pp": -10.657142857142851
+      }
+    },
+    "macro8": {
+      "above_both": false,
+      "memoir_spl": 58.5125,
+      "memoir_sr": 63.525,
+      "spl": 51.317112884309886,
+      "spl_pp": -7.195387115690117,
+      "sr": 53.32999751984127,
+      "sr_pp": -10.195002480158728
+    },
+    "n_orders": 2
+  },
+  "results": {
+    "627": {
+      "Test_Non-residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 41090,
+          "off_location_queries": 58909,
+          "physical_edges": 42550,
+          "physical_graph_actions": 10378,
+          "queries": 69484,
+          "real_panorama_acquisitions": 2033
+        },
+        "identity": "8046cff7e5b76b8e23ebd656af2c1eed3b6bdce68c01066e41cc6f71717b761d",
+        "n": 9000,
+        "ndtw": 60.67666343031011,
+        "ne": 5.120194287362238,
+        "seed": 627,
+        "spl": 47.60633343605233,
+        "split": "Test_Non-residential_Basic",
+        "sr": 49.75555555555555,
+        "tl": 7.018772620069364
+      },
+      "Test_Non-residential_Scene": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 40379,
+          "off_location_queries": 53761,
+          "physical_edges": 39449,
+          "physical_graph_actions": 10673,
+          "queries": 64710,
+          "real_panorama_acquisitions": 2597
+        },
+        "identity": "f71ea4d54e72afc6c538c6750c7f2807cb0793e5c189d4e5dad4fcd02f6d0036",
+        "n": 9000,
+        "ndtw": 54.133329425553256,
+        "ne": 6.283226008480065,
+        "seed": 627,
+        "spl": 37.81302176531814,
+        "split": "Test_Non-residential_Scene",
+        "sr": 39.34444444444444,
+        "tl": 7.064448660337547
+      },
+      "Test_Residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 73898,
+          "off_location_queries": 92884,
+          "physical_edges": 68777,
+          "physical_graph_actions": 17155,
+          "queries": 110482,
+          "real_panorama_acquisitions": 4249
+        },
+        "identity": "5d596e9c8b530d997018ecad52dcdb04642c0b20c64520a87b46fd3368ab9378",
+        "n": 14400,
+        "ndtw": 68.89536079979389,
+        "ne": 4.034204885343329,
+        "seed": 627,
+        "spl": 57.809094340391944,
+        "split": "Test_Residential_Basic",
+        "sr": 60.22222222222222,
+        "tl": 7.777318465181488
+      },
+      "Test_Residential_User_child": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 63254,
+          "off_location_queries": 78685,
+          "physical_edges": 58912,
+          "physical_graph_actions": 14908,
+          "queries": 93998,
+          "real_panorama_acquisitions": 3647
+        },
+        "identity": "9160c65a085677bb17c87886a00ee031cafb95ea5cc78a4b4a78c1749b99bb81",
+        "n": 12600,
+        "ndtw": 66.28749856208458,
+        "ne": 4.214299667862719,
+        "seed": 627,
+        "spl": 53.81227268487556,
+        "split": "Test_Residential_User_child",
+        "sr": 55.92063492063492,
+        "tl": 7.278501939174249
+      },
+      "Test_Residential_User_keith": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 62270,
+          "off_location_queries": 76013,
+          "physical_edges": 57757,
+          "physical_graph_actions": 14928,
+          "queries": 91336,
+          "real_panorama_acquisitions": 3655
+        },
+        "identity": "e10d58c2d7bab9626dd353b703232f69fc37e1d67c0a05b206aebbf4d2b644cd",
+        "n": 12600,
+        "ndtw": 67.18193846450197,
+        "ne": 4.076944496952267,
+        "seed": 627,
+        "spl": 54.54406320277333,
+        "split": "Test_Residential_User_keith",
+        "sr": 56.55555555555556,
+        "tl": 7.145668244668627
+      },
+      "Test_Residential_User_moira": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 61421,
+          "off_location_queries": 76671,
+          "physical_edges": 57381,
+          "physical_graph_actions": 14935,
+          "queries": 91976,
+          "real_panorama_acquisitions": 3651
+        },
+        "identity": "615d977b86b2ca1990613a0fd9393c156c36092e8fc0cfb96dca26fcb5bdeb52",
+        "n": 12600,
+        "ndtw": 64.92379743620153,
+        "ne": 4.4104394174426425,
+        "seed": 627,
+        "spl": 51.10240555378125,
+        "split": "Test_Residential_User_moira",
+        "sr": 53.039682539682545,
+        "tl": 7.09934423191879
+      },
+      "Test_Residential_User_rachel": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 62923,
+          "off_location_queries": 77513,
+          "physical_edges": 58298,
+          "physical_graph_actions": 14957,
+          "queries": 92854,
+          "real_panorama_acquisitions": 3652
+        },
+        "identity": "5922580d9548d3c324811f4b5a8c376b9ee6ef9b33338f9810baae82cc4cda36",
+        "n": 12600,
+        "ndtw": 67.42472558112775,
+        "ne": 4.046531491381677,
+        "seed": 627,
+        "spl": 55.018123767609275,
+        "split": "Test_Residential_User_rachel",
+        "sr": 57.12698412698413,
+        "tl": 7.202161244467339
+      },
+      "Test_Residential_User_sheldon": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 61925,
+          "off_location_queries": 76974,
+          "physical_edges": 57738,
+          "physical_graph_actions": 14945,
+          "queries": 92299,
+          "real_panorama_acquisitions": 3646
+        },
+        "identity": "865f297ba8bcab115ace2545a1829bef945fd5adb41797c61b4b317463a4d9dd",
+        "n": 12600,
+        "ndtw": 66.10782549534277,
+        "ne": 4.223410486215231,
+        "seed": 627,
+        "spl": 52.73182994197144,
+        "split": "Test_Residential_User_sheldon",
+        "sr": 54.61904761904762,
+        "tl": 7.125536217745844
+      },
+      "Validation_Non-residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 28935,
+          "off_location_queries": 38750,
+          "physical_edges": 27343,
+          "physical_graph_actions": 7172,
+          "queries": 46062,
+          "real_panorama_acquisitions": 1688
+        },
+        "identity": "4f58ab665a03f51c040e8f8c000267fb9b23e019df9e45de7f9b6e07a2b934f2",
+        "n": 6000,
+        "ndtw": 61.45425361067737,
+        "ne": 4.80807553202982,
+        "seed": 627,
+        "spl": 47.61647766870236,
+        "split": "Validation_Non-residential_Basic",
+        "sr": 49.71666666666666,
+        "tl": 6.81408342846556
+      },
+      "Validation_Non-residential_Scene": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 28509,
+          "off_location_queries": 35394,
+          "physical_edges": 26175,
+          "physical_graph_actions": 7138,
+          "queries": 42705,
+          "real_panorama_acquisitions": 1733
+        },
+        "identity": "7562ba8e1cdf372fd80d3078d71218423d2fc7335411d7d0f244e5ea2cd9f76c",
+        "n": 6000,
+        "ndtw": 54.97977501757335,
+        "ne": 5.860969544885353,
+        "seed": 627,
+        "spl": 37.75573404230981,
+        "split": "Validation_Non-residential_Scene",
+        "sr": 39.0,
+        "tl": 7.21731331952365
+      },
+      "Validation_Residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 44543,
+          "off_location_queries": 58345,
+          "physical_edges": 43092,
+          "physical_graph_actions": 10836,
+          "queries": 69459,
+          "real_panorama_acquisitions": 2814
+        },
+        "identity": "3b8f62499ea3b1a20dbf59b1d12572b91aa05b0aa27bfed79fa5b37957635606",
+        "n": 9000,
+        "ndtw": 68.09199549996914,
+        "ne": 3.9007513346466416,
+        "seed": 627,
+        "spl": 57.211834787047856,
+        "split": "Validation_Residential_Basic",
+        "sr": 59.72222222222222,
+        "tl": 7.212360874252769
+      }
+    },
+    "628": {
+      "Test_Non-residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 41129,
+          "off_location_queries": 58908,
+          "physical_edges": 42495,
+          "physical_graph_actions": 10379,
+          "queries": 69484,
+          "real_panorama_acquisitions": 2033
+        },
+        "identity": "f5488ce874b57caa0dc00a35ef46ecf7068825f55d26506384425723f5d58269",
+        "n": 9000,
+        "ndtw": 60.71728757755319,
+        "ne": 5.120134361264017,
+        "seed": 628,
+        "spl": 47.71169763981876,
+        "split": "Test_Non-residential_Basic",
+        "sr": 49.87777777777778,
+        "tl": 7.01233351139506
+      },
+      "Test_Non-residential_Scene": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 40195,
+          "off_location_queries": 53784,
+          "physical_edges": 39333,
+          "physical_graph_actions": 10655,
+          "queries": 64710,
+          "real_panorama_acquisitions": 2597
+        },
+        "identity": "cf7eaf51defade73423437e21b5ebac57bed982be3c060ff6ad8bc32fa2685bf",
+        "n": 9000,
+        "ndtw": 54.192703209984884,
+        "ne": 6.2820745786956556,
+        "seed": 628,
+        "spl": 37.76939404910684,
+        "split": "Test_Non-residential_Scene",
+        "sr": 39.31111111111111,
+        "tl": 7.050536114313631
+      },
+      "Test_Residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 73869,
+          "off_location_queries": 92904,
+          "physical_edges": 68697,
+          "physical_graph_actions": 17171,
+          "queries": 110482,
+          "real_panorama_acquisitions": 4249
+        },
+        "identity": "6a6357733ce8fbe03ea2bf4035367fff3309eff6986385d17383e6b081dd15b7",
+        "n": 14400,
+        "ndtw": 68.93431656807076,
+        "ne": 4.033607342342634,
+        "seed": 628,
+        "spl": 57.88490242134804,
+        "split": "Test_Residential_Basic",
+        "sr": 60.34027777777777,
+        "tl": 7.772240905331481
+      },
+      "Test_Residential_User_child": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 63395,
+          "off_location_queries": 78697,
+          "physical_edges": 58866,
+          "physical_graph_actions": 14921,
+          "queries": 93998,
+          "real_panorama_acquisitions": 3647
+        },
+        "identity": "39a17b16258839c44437085ce6e5b91fc9b0987e549b8f4ff599517f704d74e3",
+        "n": 12600,
+        "ndtw": 66.32879007350557,
+        "ne": 4.21525384936283,
+        "seed": 628,
+        "spl": 53.822426435868294,
+        "split": "Test_Residential_User_child",
+        "sr": 55.92063492063492,
+        "tl": 7.280543780988861
+      },
+      "Test_Residential_User_keith": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 62379,
+          "off_location_queries": 76033,
+          "physical_edges": 57715,
+          "physical_graph_actions": 14924,
+          "queries": 91336,
+          "real_panorama_acquisitions": 3655
+        },
+        "identity": "00ae76f4e88f4c9318cc526a5bf3fcb57246d76f3f39a449f22b6b7ea49678bd",
+        "n": 12600,
+        "ndtw": 67.18197529212317,
+        "ne": 4.078022478577011,
+        "seed": 628,
+        "spl": 54.56897784170496,
+        "split": "Test_Residential_User_keith",
+        "sr": 56.52380952380952,
+        "tl": 7.140224576373254
+      },
+      "Test_Residential_User_moira": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 61359,
+          "off_location_queries": 76660,
+          "physical_edges": 57345,
+          "physical_graph_actions": 14963,
+          "queries": 91976,
+          "real_panorama_acquisitions": 3651
+        },
+        "identity": "f3340f56d9d90f4bf525af5bbadbcb02ea3acd5b70d0a02ace2b3aca2420f147",
+        "n": 12600,
+        "ndtw": 64.97023520365586,
+        "ne": 4.41029937398262,
+        "seed": 628,
+        "spl": 51.097590176208826,
+        "split": "Test_Residential_User_moira",
+        "sr": 52.992063492063494,
+        "tl": 7.089264134362821
+      },
+      "Test_Residential_User_rachel": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 62713,
+          "off_location_queries": 77541,
+          "physical_edges": 58252,
+          "physical_graph_actions": 14948,
+          "queries": 92854,
+          "real_panorama_acquisitions": 3652
+        },
+        "identity": "777f6c8f4d335308780d3e767198684c034092360d7c14886bf2ec25605c2ddf",
+        "n": 12600,
+        "ndtw": 67.36877328643965,
+        "ne": 4.0461855533511875,
+        "seed": 628,
+        "spl": 55.07395727022808,
+        "split": "Test_Residential_User_rachel",
+        "sr": 57.13492063492064,
+        "tl": 7.199534845384026
+      },
+      "Test_Residential_User_sheldon": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 61824,
+          "off_location_queries": 76970,
+          "physical_edges": 57672,
+          "physical_graph_actions": 14959,
+          "queries": 92299,
+          "real_panorama_acquisitions": 3646
+        },
+        "identity": "f7ad77a452f6b49d89f8041ed89b1b2c4fb653a46366c3eeb61d6c748cc846c6",
+        "n": 12600,
+        "ndtw": 66.12732630619055,
+        "ne": 4.224424912612463,
+        "seed": 628,
+        "spl": 52.70771562190115,
+        "split": "Test_Residential_User_sheldon",
+        "sr": 54.595238095238095,
+        "tl": 7.118039523125894
+      },
+      "Validation_Non-residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 28918,
+          "off_location_queries": 38774,
+          "physical_edges": 27307,
+          "physical_graph_actions": 7134,
+          "queries": 46062,
+          "real_panorama_acquisitions": 1688
+        },
+        "identity": "ca501f75ce45687332f70f00f6d2ea9daeb9e9fdf17aa84b568670f6ba5d852d",
+        "n": 6000,
+        "ndtw": 61.458296434999745,
+        "ne": 4.809270889409015,
+        "seed": 628,
+        "spl": 47.6927200210455,
+        "split": "Validation_Non-residential_Basic",
+        "sr": 49.733333333333334,
+        "tl": 6.810742209359475
+      },
+      "Validation_Non-residential_Scene": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 28457,
+          "off_location_queries": 35405,
+          "physical_edges": 26160,
+          "physical_graph_actions": 7143,
+          "queries": 42705,
+          "real_panorama_acquisitions": 1733
+        },
+        "identity": "aa81792e5146c60156afdd1875d8f6072d6ae3f60d6a36c5033b67b1d0125743",
+        "n": 6000,
+        "ndtw": 55.04280419143493,
+        "ne": 5.862484276130216,
+        "seed": 628,
+        "spl": 37.76382515835236,
+        "split": "Validation_Non-residential_Scene",
+        "sr": 38.95,
+        "tl": 7.2069071304056225
+      },
+      "Validation_Residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 44602,
+          "off_location_queries": 58356,
+          "physical_edges": 43052,
+          "physical_graph_actions": 10842,
+          "queries": 69459,
+          "real_panorama_acquisitions": 2814
+        },
+        "identity": "d944b6ae18d460591288ac630698aa2adb1469b6489eb5a31eefeabe82ddd2cd",
+        "n": 9000,
+        "ndtw": 68.11025984847115,
+        "ne": 3.8983515902118033,
+        "seed": 628,
+        "spl": 57.25656375897202,
+        "split": "Validation_Residential_Basic",
+        "sr": 59.74444444444445,
+        "tl": 7.19889242303141
+      }
+    },
+    "629": {
+      "Test_Residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 74105,
+          "off_location_queries": 92925,
+          "physical_edges": 68814,
+          "physical_graph_actions": 17130,
+          "queries": 110482,
+          "real_panorama_acquisitions": 4249
+        },
+        "identity": "e9818857b5905283e2dd486e890662a3b4285898c88822da6ebe2d887ab3197a",
+        "n": 14400,
+        "ndtw": 68.8913563551538,
+        "ne": 4.034965043777488,
+        "seed": 629,
+        "spl": 57.84602303804288,
+        "split": "Test_Residential_Basic",
+        "sr": 60.27777777777777,
+        "tl": 7.78388298999012
+      },
+      "Validation_Non-residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 28747,
+          "off_location_queries": 38786,
+          "physical_edges": 27221,
+          "physical_graph_actions": 7106,
+          "queries": 46062,
+          "real_panorama_acquisitions": 1688
+        },
+        "identity": "05e4eeedfa49a667bf60cef5789e6d2dad52ebe64134875e2702b5d8dfd067af",
+        "n": 6000,
+        "ndtw": 61.497447667043204,
+        "ne": 4.8076549569292695,
+        "seed": 629,
+        "spl": 47.72952033854202,
+        "split": "Validation_Non-residential_Basic",
+        "sr": 49.75,
+        "tl": 6.789407416511105
+      },
+      "Validation_Non-residential_Scene": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 28606,
+          "off_location_queries": 35393,
+          "physical_edges": 26157,
+          "physical_graph_actions": 7144,
+          "queries": 42705,
+          "real_panorama_acquisitions": 1733
+        },
+        "identity": "fefb54aeeb909b1607da30553fc5e7c2e1f7e73a17a79f37915ea1574eb3a3e0",
+        "n": 6000,
+        "ndtw": 54.917801593029516,
+        "ne": 5.865015696279489,
+        "seed": 629,
+        "spl": 37.644270276253074,
+        "split": "Validation_Non-residential_Scene",
+        "sr": 38.96666666666667,
+        "tl": 7.218107802123943
+      },
+      "Validation_Residential_Basic": {
+        "batch": 4,
+        "counts": {
+          "camera_aim_rotations": 44463,
+          "off_location_queries": 58355,
+          "physical_edges": 42985,
+          "physical_graph_actions": 10820,
+          "queries": 69459,
+          "real_panorama_acquisitions": 2814
+        },
+        "identity": "8eb517d0d710c0f9f3c37f7432f8fbe8b015e91eda03c6af26f5cf2220506b48",
+        "n": 9000,
+        "ndtw": 68.08759502457701,
+        "ne": 3.898656754983767,
+        "seed": 629,
+        "spl": 57.30168068527435,
+        "split": "Validation_Residential_Basic",
+        "sr": 59.8,
+        "tl": 7.1937979291504535
+      }
+    }
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "checkpoints": {
+    "stoprank": {
+      "arm": "stoprank",
+      "bytes": 30221028,
+      "config_sha256": "24763166b206400265530299744c61780cfc3f2caf8bd0497d399c0a8267b00a",
+      "effect_totals": {
+        "anchor_accepted": 12005,
+        "anchor_kl_sum": 103.24118312925998,
+        "anchor_stop": 1523,
+        "dense_samples": 718,
+        "examples": 2560,
+        "hard_rows": 16226,
+        "invalid_stops": 221,
+        "long_dense": 69,
+        "mem_corrected": 1415,
+        "mem_hits": 18565,
+        "mem_meters": 185.8654514150945,
+        "mem_policy": 8083,
+        "mem_queries": 18604,
+        "mem_remote": 16016,
+        "mem_writes": 39,
+        "negative_stop": 13617,
+        "positive_stop": 1965,
+        "premature_top1": 745,
+        "rank_pairs": 1965,
+        "rank_sum": 10602.940994739532,
+        "rank_violations": 109,
+        "rescues": 0,
+        "states": 18604,
+        "trajectory_rank_sum": 42.28872738369324
+      },
+      "elapsed": 234.5217184399953,
+      "file": "step-00320.pt",
+      "parent": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+      "sha256": "148063fcd1b3f7ca7e80c9a9b34062bc1140064e976a3ab4208eecfc645f67fc",
+      "step": 320
+    }
+  },
+  "development": {
+    "control-00320": {
+      "arm": "control",
+      "batch": 4,
+      "counts": {
+        "camera_aim_rotations": 14810,
+        "off_location_queries": 16755,
+        "physical_edges": 14336,
+        "physical_graph_actions": 3649,
+        "queries": 20566,
+        "real_panorama_acquisitions": 1183
+      },
+      "identity": "e44339f3bb4d6e7cb4cde8c03f1315b3bc898b6bf4da7065227837d3a3fda835",
+      "n": 2890,
+      "ndtw": 81.08757394338681,
+      "ne": 2.4940695515008136,
+      "seed": 627,
+      "sha256": "d0757d3bbb413e77170e45cfb1698b1468a885ee022b35a7ed01c99687e53518",
+      "source_arm": "anchor",
+      "spl": 74.79512251883095,
+      "split": "dev",
+      "sr": 77.95847750865052,
+      "step": 320,
+      "tl": 9.437000157427361
+    },
+    "stoprank-00320": {
+      "arm": "stoprank",
+      "batch": 4,
+      "counts": {
+        "camera_aim_rotations": 14601,
+        "off_location_queries": 16249,
+        "physical_edges": 14246,
+        "physical_graph_actions": 3625,
+        "queries": 20042,
+        "real_panorama_acquisitions": 1172
+      },
+      "identity": "d5a5d2632205626d44839de3b826ecb79bedf21980119018ddca69c128a0e345",
+      "n": 2890,
+      "ndtw": 81.1891074739832,
+      "ne": 2.51179322171859,
+      "seed": 627,
+      "sha256": "148063fcd1b3f7ca7e80c9a9b34062bc1140064e976a3ab4208eecfc645f67fc",
+      "spl": 74.85264729626965,
+      "split": "dev",
+      "sr": 77.82006920415225,
+      "step": 320,
+      "tl": 9.3584090288898
+    }
+  },
+  "development_sha256": "636dde30dfb35703aa6db46d73bf74e11d8fd65375b9b4a8a23fb0d1489b72a8",
+  "diagnosis": {
+    "stoprank": {
+      "checkpoint": "148063fcd1b3f7ca7e80c9a9b34062bc1140064e976a3ab4208eecfc645f67fc",
+      "groups": {
+        "all": {
+          "counts": {
+            "failed_after_exact_goal": 61,
+            "failed_after_near": 192,
+            "failed_never_near": 449,
+            "failed_never_near_adjacent": 215,
+            "failed_never_near_adjacent_short": 208,
+            "failed_never_near_at_limit": 20,
+            "failed_never_near_first_not_closer": 115,
+            "failed_never_near_no_neighbor": 234,
+            "failed_passed_physically": 127,
+            "n": 2890,
+            "query_near": 2433,
+            "success": 2249
+          },
+          "vs_parent": {
+            "first_move": {
+              "lost": 6,
+              "n": 50,
+              "recovered": 6
+            },
+            "later_move": {
+              "lost": 23,
+              "n": 211,
+              "recovered": 23
+            },
+            "longer": {
+              "lost": 4,
+              "n": 43,
+              "recovered": 3
+            },
+            "same_queries": {
+              "lost": 8,
+              "n": 2496,
+              "recovered": 2
+            },
+            "shorter": {
+              "lost": 7,
+              "n": 90,
+              "recovered": 4
+            }
+          }
+        },
+        "dense": {
+          "counts": {
+            "failed_after_exact_goal": 14,
+            "failed_after_near": 34,
+            "failed_never_near": 118,
+            "failed_never_near_adjacent": 59,
+            "failed_never_near_adjacent_short": 57,
+            "failed_never_near_at_limit": 9,
+            "failed_never_near_first_not_closer": 18,
+            "failed_never_near_no_neighbor": 59,
+            "failed_passed_physically": 16,
+            "n": 519,
+            "query_near": 400,
+            "success": 367
+          },
+          "vs_parent": {
+            "first_move": {
+              "lost": 1,
+              "n": 10,
+              "recovered": 2
+            },
+            "later_move": {
+              "lost": 4,
+              "n": 50,
+              "recovered": 7
+            },
+            "longer": {
+              "lost": 0,
+              "n": 8,
+              "recovered": 2
+            },
+            "same_queries": {
+              "lost": 1,
+              "n": 428,
+              "recovered": 0
+            },
+            "shorter": {
+              "lost": 1,
+              "n": 23,
+              "recovered": 0
+            }
+          }
+        },
+        "long_dense": {
+          "counts": {
+            "failed_after_exact_goal": 2,
+            "failed_after_near": 4,
+            "failed_never_near": 20,
+            "failed_never_near_adjacent": 9,
+            "failed_never_near_adjacent_short": 9,
+            "failed_never_near_at_limit": 1,
+            "failed_never_near_first_not_closer": 1,
+            "failed_never_near_no_neighbor": 11,
+            "failed_passed_physically": 2,
+            "n": 78,
+            "query_near": 58,
+            "success": 54
+          },
+          "vs_parent": {
+            "first_move": {
+              "lost": 0,
+              "n": 2,
+              "recovered": 0
+            },
+            "later_move": {
+              "lost": 0,
+              "n": 7,
+              "recovered": 0
+            },
+            "same_queries": {
+              "lost": 0,
+              "n": 65,
+              "recovered": 0
+            },
+            "shorter": {
+              "lost": 1,
+              "n": 4,
+              "recovered": 0
+            }
+          }
+        },
+        "other": {
+          "counts": {
+            "failed_after_exact_goal": 47,
+            "failed_after_near": 158,
+            "failed_never_near": 331,
+            "failed_never_near_adjacent": 156,
+            "failed_never_near_adjacent_short": 151,
+            "failed_never_near_at_limit": 11,
+            "failed_never_near_first_not_closer": 97,
+            "failed_never_near_no_neighbor": 175,
+            "failed_passed_physically": 111,
+            "n": 2371,
+            "query_near": 2033,
+            "success": 1882
+          },
+          "vs_parent": {
+            "first_move": {
+              "lost": 5,
+              "n": 40,
+              "recovered": 4
+            },
+            "later_move": {
+              "lost": 19,
+              "n": 161,
+              "recovered": 16
+            },
+            "longer": {
+              "lost": 4,
+              "n": 35,
+              "recovered": 1
+            },
+            "same_queries": {
+              "lost": 7,
+              "n": 2068,
+              "recovered": 2
+            },
+            "shorter": {
+              "lost": 6,
+              "n": 67,
+              "recovered": 4
+            }
+          }
+        }
+      },
+      "identity": "d5a5d2632205626d44839de3b826ecb79bedf21980119018ddca69c128a0e345"
+    }
+  },
+  "diagnosis_sha256": "f2b962f250811406810a4b3c91e339c7eb0ed6d9f37c51c307d76c7a08cb7973",
+  "eval-source": {
+    "arrival_state.py": "c7daf53d4ec19b8c965956e659d0622dfeda07d7d4251d29526ae2981895a15d",
+    "audit_ablation.py": "11198b9b895edfe968d3840e803de627f2b896ddcb7f3f33d26974c7ce5f0de9",
+    "eval_fixed.py": "e1e663c2b762c259ee9c7efbc8459515570e987e67f8a3881ce2aa136a84e72f",
+    "fork_audit.py": "b96bae74b1297a1d58d2b47044fadbb89ca4a794972147e1bcc781238d579282",
+    "pipeline.py": "4b4d7c6c20e19691e7d5d1e1f875aec0769eaa49f6af7aae562246c7895ad20e",
+    "preserve_study.py": "a6350ab9e4995ac474aa24c81bf9943fa49a65e81b6504d5ab0c35dd19a66118",
+    "stoprank_eval.py": "7b5a73f7d73beab7b6de5a1e48576189da4f8163a8f0df73468bcbfb63fe282f",
+    "stoprank_plan.py": "41e0203a404fb2fed6f658c51aa70b7e62eaec73e863c329936bda2543d55191",
+    "stoprank_study.py": "4288a35e55e9a9b3fa3303c387a7f60c26aba61cb8171799bd5cf7cc21deb8a0"
+  },
+  "paired-dev": {
+    "control": "d0757d3bbb413e77170e45cfb1698b1468a885ee022b35a7ed01c99687e53518",
+    "parent": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+    "results": {
+      "control-00320": {
+        "sha256": "d0757d3bbb413e77170e45cfb1698b1468a885ee022b35a7ed01c99687e53518",
+        "vs_control": {
+          "all": {
+            "lost": 0,
+            "n": 2890,
+            "recovered": 0,
+            "scenes_down": 0,
+            "scenes_up": 0,
+            "spl": 74.79512251883092,
+            "spl_pp": 0.0,
+            "sr": 77.95847750865052,
+            "sr_pp": 0.0
+          },
+          "dense": {
+            "lost": 0,
+            "n": 519,
+            "recovered": 0,
+            "scenes_down": 0,
+            "scenes_up": 0,
+            "spl": 68.67015972563324,
+            "spl_pp": 0.0,
+            "sr": 70.90558766859345,
+            "sr_pp": 0.0
+          },
+          "long_dense": {
+            "lost": 0,
+            "n": 78,
+            "recovered": 0,
+            "scenes_down": 0,
+            "scenes_up": 0,
+            "spl": 66.4811504177361,
+            "spl_pp": 0.0,
+            "sr": 69.23076923076923,
+            "sr_pp": 0.0
+          },
+          "other": {
+            "lost": 0,
+            "n": 2371,
+            "recovered": 0,
+            "scenes_down": 0,
+            "scenes_up": 0,
+            "spl": 76.13584613320025,
+            "spl_pp": 0.0,
+            "sr": 79.50231969633066,
+            "sr_pp": 0.0
+          }
+        },
+        "vs_parent": {
+          "all": {
+            "lost": 64,
+            "n": 2890,
+            "recovered": 58,
+            "scenes_down": 6,
+            "scenes_up": 3,
+            "spl": 74.79512251883092,
+            "spl_pp": -0.3529049772070312,
+            "sr": 77.95847750865052,
+            "sr_pp": -0.20761245674740486
+          },
+          "dense": {
+            "lost": 11,
+            "n": 519,
+            "recovered": 16,
+            "scenes_down": 3,
+            "scenes_up": 5,
+            "spl": 68.67015972563324,
+            "spl_pp": 0.5909497928977769,
+            "sr": 70.90558766859345,
+            "sr_pp": 0.9633911368015413
+          },
+          "long_dense": {
+            "lost": 1,
+            "n": 78,
+            "recovered": 0,
+            "scenes_down": 1,
+            "scenes_up": 0,
+            "spl": 66.4811504177361,
+            "spl_pp": -1.9637710741481653,
+            "sr": 69.23076923076923,
+            "sr_pp": -1.282051282051282
+          },
+          "other": {
+            "lost": 53,
+            "n": 2371,
+            "recovered": 42,
+            "scenes_down": 6,
+            "scenes_up": 3,
+            "spl": 76.13584613320025,
+            "spl_pp": -0.5595100491953886,
+            "sr": 79.50231969633066,
+            "sr_pp": -0.4639392661324336
+          }
+        }
+      },
+      "stoprank-00320": {
+        "sha256": "148063fcd1b3f7ca7e80c9a9b34062bc1140064e976a3ab4208eecfc645f67fc",
+        "vs_control": {
+          "all": {
+            "lost": 45,
+            "n": 2890,
+            "recovered": 41,
+            "scenes_down": 3,
+            "scenes_up": 5,
+            "spl": 74.85264729626965,
+            "spl_pp": 0.057524777438718935,
+            "sr": 77.82006920415225,
+            "sr_pp": -0.13840830449826988
+          },
+          "dense": {
+            "lost": 12,
+            "n": 519,
+            "recovered": 11,
+            "scenes_down": 3,
+            "scenes_up": 2,
+            "spl": 68.74662520241708,
+            "spl_pp": 0.07646547678382502,
+            "sr": 70.71290944123314,
+            "sr_pp": -0.1926782273603083
+          },
+          "long_dense": {
+            "lost": 0,
+            "n": 78,
+            "recovered": 0,
+            "scenes_down": 0,
+            "scenes_up": 0,
+            "spl": 67.14190130209667,
+            "spl_pp": 0.6607508843605601,
+            "sr": 69.23076923076923,
+            "sr_pp": 0.0
+          },
+          "other": {
+            "lost": 33,
+            "n": 2371,
+            "recovered": 30,
+            "scenes_down": 3,
+            "scenes_up": 6,
+            "spl": 76.18922488661528,
+            "spl_pp": 0.05337875341505379,
+            "sr": 79.37579080556728,
+            "sr_pp": -0.12652889076339097
+          }
+        },
+        "vs_parent": {
+          "all": {
+            "lost": 48,
+            "n": 2890,
+            "recovered": 38,
+            "scenes_down": 7,
+            "scenes_up": 3,
+            "spl": 74.85264729626965,
+            "spl_pp": -0.29538019976831226,
+            "sr": 77.82006920415225,
+            "sr_pp": -0.34602076124567477
+          },
+          "dense": {
+            "lost": 7,
+            "n": 519,
+            "recovered": 11,
+            "scenes_down": 3,
+            "scenes_up": 4,
+            "spl": 68.74662520241708,
+            "spl_pp": 0.667415269681602,
+            "sr": 70.71290944123314,
+            "sr_pp": 0.7707129094412332
+          },
+          "long_dense": {
+            "lost": 1,
+            "n": 78,
+            "recovered": 0,
+            "scenes_down": 1,
+            "scenes_up": 0,
+            "spl": 67.14190130209667,
+            "spl_pp": -1.3030201897876055,
+            "sr": 69.23076923076923,
+            "sr_pp": -1.282051282051282
+          },
+          "other": {
+            "lost": 41,
+            "n": 2371,
+            "recovered": 27,
+            "scenes_down": 9,
+            "scenes_up": 1,
+            "spl": 76.18922488661528,
+            "spl_pp": -0.5061312957803348,
+            "sr": 79.37579080556728,
+            "sr_pp": -0.5904681568958245
+          }
+        }
+      }
+    }
+  },
+  "plan": {
+    "arms": [
+      "stoprank"
+    ],
+    "assets": "f9819996252fbdb75206debd2384f2f5de2fd9c7dfa95df596aff5afd9c7919a",
+    "batch": 4,
+    "control": "d0757d3bbb413e77170e45cfb1698b1468a885ee022b35a7ed01c99687e53518",
+    "control_revision": "a6f50df2dfdc44ab45b10353ba2a4db885d94f38",
+    "evaluator": {
+      "arrival_state.py": "c7daf53d4ec19b8c965956e659d0622dfeda07d7d4251d29526ae2981895a15d",
+      "audit_ablation.py": "11198b9b895edfe968d3840e803de627f2b896ddcb7f3f33d26974c7ce5f0de9",
+      "eval_fixed.py": "e1e663c2b762c259ee9c7efbc8459515570e987e67f8a3881ce2aa136a84e72f",
+      "fork_audit.py": "b96bae74b1297a1d58d2b47044fadbb89ca4a794972147e1bcc781238d579282",
+      "pipeline.py": "4b4d7c6c20e19691e7d5d1e1f875aec0769eaa49f6af7aae562246c7895ad20e",
+      "preserve_study.py": "a6350ab9e4995ac474aa24c81bf9943fa49a65e81b6504d5ab0c35dd19a66118",
+      "stoprank_eval.py": "7b5a73f7d73beab7b6de5a1e48576189da4f8163a8f0df73468bcbfb63fe282f",
+      "stoprank_plan.py": "41e0203a404fb2fed6f658c51aa70b7e62eaec73e863c329936bda2543d55191",
+      "stoprank_study.py": "4288a35e55e9a9b3fa3303c387a7f60c26aba61cb8171799bd5cf7cc21deb8a0"
+    },
+    "fit": "49 train_fit houses. Preserve the exact anchor control sampling, optimiser, training pool and frozen encoders.",
+    "goal": "Three complete orders and eight equally weighted Test splits. Exceed 63.525 SR and 58.5125 SPL.",
+    "inherited": {
+      "continue_train.py": "ef2f4cad53c752e0fec1814bb0964ec9cfc029f88714b480906fef30de80facb",
+      "fork_plan.py": "fd07bfc38f599c7ef8c95097a1fff8056e739f48b276b639ad1e84ae3ff699b1",
+      "fork_sampler.py": "6d0042151ca94527209994a605e39e0f1564a81eb4a6f9d310db16587ff47811",
+      "fork_signals.py": "34f30077ef87f254440d96c719d63e866a21e73b3df668570d9a41af8c293030",
+      "fork_training.py": "9b3ad58c239e70be59a00b4664ea6f847e9a3971b57e03c7e1bede33fad7e20d",
+      "pipeline.py": "4b4d7c6c20e19691e7d5d1e1f875aec0769eaa49f6af7aae562246c7895ad20e",
+      "refit.py": "d59c315e2b47f278731447270a8ba40a4d94948d31975d4b81f287e5e332d340",
+      "teacher.py": "a971bac8d761a74f7123a3ce5954c968e1daa1c98ea173cab4a2354c49bc8c90",
+      "tour_train.py": "a3c19b8dc5b27e285255f691762a732e6a06131a7e791dea56bdab992137449b",
+      "train_arms.py": "50047d32a11a545938edb722465d2662f0007205a5710a502ffe153dd45636a1"
+    },
+    "orders": [
+      627,
+      628,
+      629
+    ],
+    "parent_plan": "38eef2021040697253cdf17fafd862724990de23f696b765747acdf7fea79d75",
+    "parent_revision": "1e497d65c9d450c99d0b879877b7f2c5deee2cbb",
+    "parent_sha256": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+    "previous_dev": "3a698f1b1fb994012438a628d48fd1c4d04f731364458db2f23ef30ca27f961f",
+    "prior_diagnosis": "147995d133a7b4d87372d7faeb734b9736249e4ec32deb98fc4b35167190f08e",
+    "prior_states": "2b0b9d04e454d3b48b38f9cffe0a45221a9bd50c6ab94f5a0936b182f5e8e7b5",
+    "reference": "89c94026305b85e431a39604b4d0527302771c63f79c779144aa3b764e2a0e89",
+    "revision": "459277e2883f282215b146471cb71228cb439f31",
+    "segments": [
+      320
+    ],
+    "selection": "Evaluate only at +320 on 2890 train_dev items at 627. Require SR >= incumbent and SR+SPL > incumbent.",
+    "source": {
+      "anchor_loss.py": "c199c5817c5cab668b589adcf8c280e604f855d56981ef29a45fc64cd3824beb",
+      "anchor_plan.py": "f45c9e28f42868f10563638ba389db2eba0dfe7f28646c597b7eb21499df31ec",
+      "arrival_loss.py": "a9722de9b9d460cc1df09afff435482d3051525f7911efc4e5dfcccc1c7592e5",
+      "arrival_plan.py": "e102d01cb0cf91a446a55835156cf50bc1e692d84cb5fc9f43eb102cf3a9c323",
+      "arrival_state.py": "c7daf53d4ec19b8c965956e659d0622dfeda07d7d4251d29526ae2981895a15d",
+      "balance_plan.py": "c799592646e409e694fc06121f07a88ea14abb8d908a156606133cf8867caaf9",
+      "preserve_plan.py": "a28061fa5ca423ebe0c24f3570e6998b4ffe912915c24eadca11f7e1b9d761f4",
+      "stoprank_fit.py": "3be68d10d6844f8f724c9bd8e55743d853352f26d2104d331b933499a81f76aa",
+      "stoprank_loss.py": "40e9d2e37b3c6667e1136239b0fc9d64142bcb4a3d906a10ee3b2aa85a79d654",
+      "stoprank_plan.py": "41e0203a404fb2fed6f658c51aa70b7e62eaec73e863c329936bda2543d55191",
+      "stoprank_trial.py": "4eefab1ab8a28eaea4b78b0d588d2a8a68f657db80b07989a00bec8ed26fffec"
+    },
+    "start": 41856,
+    "steps": 320,
+    "storage": "Pinned read-only ancestor plus complete change sets. Full parent restore, +320 readback. Retain all files.",
+    "supervision": "CE + 0.25 hard negative ranking + T^2 KL(parent || student), T=2. Shared encoded state, gate on parent top-1 equal to supervision with multiple legal actions. Add 0.25 times softplus(0.5 + max earlier bad STOP log-odds - endpoint STOP log-odds) per matched train_fit trajectory. Exclude forced states. Negatives require moving supervision and distance >= 3 m. Expert and sampled weights 0.2 and 1, divisor 4.",
+    "teacher_sha256": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+    "trainable": 1864129
+  },
+  "plan_sha256": "7285e13ffc0f28f8c5f230e7b43e1f93cbed5d0135e3766eb117392b7d6b27ed",
+  "retained": {
+    "dev_sha256": "636dde30dfb35703aa6db46d73bf74e11d8fd65375b9b4a8a23fb0d1489b72a8",
+    "incumbent": {
+      "arm": "anneal",
+      "batch": 4,
+      "counts": {
+        "camera_aim_rotations": 14677,
+        "off_location_queries": 16264,
+        "physical_edges": 14300,
+        "physical_graph_actions": 3622,
+        "queries": 20052,
+        "real_panorama_acquisitions": 1171
+      },
+      "identity": "682d75afee6d20c4d374a5af25877b6a4a57aafd748d43707866b0d13f3918ce",
+      "n": 2890,
+      "ndtw": 81.46776274214871,
+      "ne": 2.501676813479971,
+      "seed": 627,
+      "sha256": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+      "spl": 75.14802749603798,
+      "split": "dev",
+      "sr": 78.16608996539792,
+      "step": 320,
+      "tl": 9.38071471892492
+    }
+  },
+  "revision": "459277e2883f282215b146471cb71228cb439f31"
+}

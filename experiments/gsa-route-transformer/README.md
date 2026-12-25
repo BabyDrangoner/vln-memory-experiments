@@ -1,8 +1,8 @@
 # GSA-R2R · GR-DUET B16 + Route Transformer
 
-[运行结果与论文对照](../../results/20261224-gsa-route-transformer/README.md) · [训练配置](../../results/20261224-gsa-route-transformer/config.json) · [源码映射和校验值](sources.json)
+[后续训练和消融](training/README.md) · [三顺序结果](../../results/20261225-gsa-training/README.md) · [历史 627 结果与论文对照](../../results/20261224-gsa-route-transformer/README.md) · [训练配置](../../results/20261224-gsa-route-transformer/config.json) · [源码映射和校验值](sources.json)
 
-本实验在 GSA-R2R 上单独训练动作策略。沿用 Memoir 发布的 GR-DUET 编码器和 CLIP ViT-B/16 特征。冻结 177,927,170 个编码参数，从随机初始化训练 1,864,129 个决策参数。未加载 H14 权重、IR2R 下游权重或 Memoir 世界模型。
+本页记录最初的冻结编码器实验，在 GSA-R2R 上单独训练动作策略。沿用 Memoir 发布的 GR-DUET 编码器和 CLIP ViT-B/16 特征。冻结 177,927,170 个编码参数，从随机初始化训练 1,864,129 个决策参数。未加载 H14 权重、IR2R 下游权重或 Memoir 世界模型。
 
 - [编码器](src/gr.py) 加载词嵌入、语言编码器、全景嵌入和全局、局部图编码模块。[批量前向](src/batch.py) 由当前可见的观测构造状态。[图编码](src/evaluate.py) 使用 GR-DUET 节点类型嵌入。
 - [Route Transformer](../route-transformer/src/model.py) 为 STOP 和每个合法目的地构造查询，读取上下文并比较动作，共享打分层。[全景记忆](../h14-memory/planner.py) 在同一个场景内跨指令保留已访问视点，读取已存全景时机器人可以不移动。[终点解码](../route-transformer/lab/terminal.py) 只使用已观测图。

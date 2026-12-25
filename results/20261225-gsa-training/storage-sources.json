@@ -1,0 +1,26 @@
+{
+  "clean/clean_storage.py": {
+    "published_sha256": "87cf604db8a5386b2d7a2147781a21aca44f825432cd04d5f610a9997274ecb5",
+    "runtime_sha256": "f66905ac749f59a550fa10791c6dcb030bffe35c879fecb989f50862f4248b53"
+  },
+  "farstop/farstop_storage.py": {
+    "published_sha256": "c73c8be727418b54eda27640cb75e6fd800da96802c7c8df77af4471102b16ba",
+    "runtime_sha256": "f07d3af18167bbe20a2530b606e785837cc2d6f228cf0518775d85d7cf82e3bd"
+  },
+  "halfstop/halfstop_storage.py": {
+    "published_sha256": "1173f4d25d2a02b0e380bae6bc9c691cd15eb819c47664191355e6424f702801",
+    "runtime_sha256": "c56899b69f97041933d6b2c7704ebcfdf11286a8e3768a345c43af9b0a6a2e35"
+  },
+  "nearstop/nearstop_storage.py": {
+    "published_sha256": "b06ea1bf872c19eac002394d2cd6400e66863ec7786b61e56adcd3c01040578e",
+    "runtime_sha256": "6eed42a7cda33f6f284e6459416dc39a5d3fb8a31438914afbabc5da7ebb4788"
+  },
+  "preserve/preserve_plan.py": {
+    "published_sha256": "f2d40224d518138661de76445764d0a505ab3cee1c45f66829c31cf60c7873be",
+    "runtime_sha256": "a28061fa5ca423ebe0c24f3570e6998b4ffe912915c24eadca11f7e1b9d761f4"
+  },
+  "scope/scope_storage.py": {
+    "published_sha256": "9cc25566b63da43ea8e2415fd0cf5d5abfa4c4ed853d9f026adacb5f01c1782c",
+    "runtime_sha256": "2fd8b2418bb008dd7a822a3aa8fb46e3cc4f8d64d40772a9ec926068a2603b3f"
+  }
+}

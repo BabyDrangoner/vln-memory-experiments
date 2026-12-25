@@ -1,0 +1,23 @@
+{
+  "arm": "combined",
+  "bytes": 1194209107,
+  "effect_totals": {
+    "kd_accepted": 51105.0,
+    "kd_sum": 59585.106132507324,
+    "mem_corrected": 6477,
+    "mem_hits": 79452,
+    "mem_meters": 19878.491212145716,
+    "mem_policy": 36802,
+    "mem_queries": 85527,
+    "mem_remote": 68578,
+    "mem_writes": 6075,
+    "states": 85527,
+    "teacher_correct": 51105.0
+  },
+  "elapsed": 1378.551308294991,
+  "file": "step-01536.pt",
+  "initial": "83a99771bb23c6a63bfc8beae4c4aa356c2ed3cf07f075c82201a8d60057fa7b",
+  "parent": "d03b7a9bf1b4825519aee84575924409927386176bd148e9db97758fbdb91e45",
+  "sha256": "e5ce894018fc6792a0e29575368fe0286e534eaf27e3c011acd1d62886d24395",
+  "step": 1536
+}

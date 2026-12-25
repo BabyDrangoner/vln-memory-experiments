@@ -1,0 +1,8 @@
+{
+  "arm": "anneal",
+  "dev_sha256": "1543efaaff40e460f1caade7326c1e6337fcf7bca1c8882029e539fbd49484ab",
+  "evaluation_sha256": "1f1e8b94a2888458fa4bd38b3baa38b4b98082b23c3c38c260e755281ba30c00",
+  "plan_sha256": "24d0adbdd1b50ca4c689f27a4f9fda5c8bda601ef1f98b8b9ef7379c2b25d8b4",
+  "sha256": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+  "step": 320
+}

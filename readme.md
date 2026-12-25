@@ -4,16 +4,17 @@
 
 ## GSA-R2R · GR-DUET B16 + Route Transformer
 
-We trained one action policy for 40,000 steps with frozen GR-DUET encoders and CLIP ViT-B/16 features. The **seed 627** release covers 21,000 validation and 95,400 test instructions at batch size 4. The eight test groups include five user styles.
+All checkpoints use the same Route Transformer architecture, panorama memory and stopping rule at inference. The strongest complete result came from **adapt**, which fine-tunes both graph encoders and the final three language layers. Each row below covers three instruction orders (627, 628, 629) at batch size 4. The table weights the eight Test subsets equally.
 
-| Test group | SR (%) | SPL (%) |
-|:--|--:|--:|
-| Residential basic | 52.90 | 50.71 |
-| Non-residential basic | 45.10 | 43.27 |
-| Non-residential scene | 36.03 | 34.69 |
-| User instructions, five-style mean | 48.70 | 46.76 |
+| Checkpoint | Training steps | Test SR (%) | Test SPL (%) |
+|:--|--:|--:|--:|
+| Frozen encoders, original protocol | 40,000 | 47.22 | 45.35 |
+| **adapt** | 40,000 | **52.57** | **50.78** |
+| combined | 41,536 | 52.49 | 50.37 |
 
-[Training and evaluation](experiments/gsa-route-transformer/README.md) · [Full results and comparison with Memoir](results/20261224-gsa-route-transformer/README.md) · [Per-group metrics](results/20261224-gsa-route-transformer/metrics.csv)
+The original run used a validation subset for checkpoint selection. Subsequent experiments used 49 training scenes for fitting and 12 held-out training scenes for selection. The latest **anneal** checkpoint reached 53.33% SR and 51.32% SPL across orders 627 and 628. Order 629 was interrupted, so the table excludes this checkpoint.
+
+[Results and comparison with Memoir](results/20261225-gsa-training/README.md) · [All completed groups](results/20261225-gsa-training/metrics.csv) · [Training ablations](results/20261225-gsa-training/train-dev.csv) · [Code](experiments/gsa-route-transformer/training/README.md) · [Original protocol](experiments/gsa-route-transformer/README.md)
 
 ## IR2R world-model comparison (Table II)
 

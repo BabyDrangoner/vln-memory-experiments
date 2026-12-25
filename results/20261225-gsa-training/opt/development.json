@@ -1,0 +1,102 @@
+{
+  "2000": {
+    "batch": 4,
+    "counts": {
+      "camera_aim_rotations": 14405,
+      "off_location_queries": 17285,
+      "physical_edges": 13978,
+      "physical_graph_actions": 3643,
+      "queries": 21075,
+      "real_panorama_acquisitions": 1159
+    },
+    "identity": "28e4536aafa94f69d478bb064f1630e8e978220902b1c636a3184b4155807c6a",
+    "n": 2890,
+    "ndtw": 76.77861533827812,
+    "ne": 3.2271422424383474,
+    "seed": 627,
+    "spl": 67.97696967366164,
+    "split": "dev",
+    "sr": 70.69204152249135,
+    "tl": 9.102036115485273
+  },
+  "8000": {
+    "batch": 4,
+    "counts": {
+      "camera_aim_rotations": 14480,
+      "off_location_queries": 17299,
+      "physical_edges": 14127,
+      "physical_graph_actions": 3664,
+      "queries": 21107,
+      "real_panorama_acquisitions": 1183
+    },
+    "identity": "3d59efc73b803544690f7acffac465ca030b60d310a6058be706864a5e740e36",
+    "n": 2890,
+    "ndtw": 79.64969222610897,
+    "ne": 2.7825637895736097,
+    "seed": 627,
+    "spl": 73.11157003791597,
+    "split": "dev",
+    "sr": 75.91695501730104,
+    "tl": 9.18819037238422
+  },
+  "16000": {
+    "batch": 4,
+    "counts": {
+      "camera_aim_rotations": 14563,
+      "off_location_queries": 17122,
+      "physical_edges": 14262,
+      "physical_graph_actions": 3642,
+      "queries": 20922,
+      "real_panorama_acquisitions": 1171
+    },
+    "identity": "d7d450a7df7d90a5e217708600ed39d04d28fc2970d108dd2a84714f158a4a07",
+    "n": 2890,
+    "ndtw": 79.90620846117812,
+    "ne": 2.7215655540885977,
+    "seed": 627,
+    "spl": 73.38100315882082,
+    "split": "dev",
+    "sr": 76.12456747404845,
+    "tl": 9.257562387551157
+  },
+  "28000": {
+    "batch": 4,
+    "counts": {
+      "camera_aim_rotations": 14316,
+      "off_location_queries": 16402,
+      "physical_edges": 14083,
+      "physical_graph_actions": 3617,
+      "queries": 20183,
+      "real_panorama_acquisitions": 1166
+    },
+    "identity": "905539b701dc6538f8867db1582b9efd72d9acd7731670cb8f1c020884d0190f",
+    "n": 2890,
+    "ndtw": 80.02981159788261,
+    "ne": 2.748420553383875,
+    "seed": 627,
+    "spl": 73.08303627276173,
+    "split": "dev",
+    "sr": 75.60553633217994,
+    "tl": 9.105079587191833
+  },
+  "40000": {
+    "batch": 4,
+    "counts": {
+      "camera_aim_rotations": 14525,
+      "off_location_queries": 16957,
+      "physical_edges": 14153,
+      "physical_graph_actions": 3626,
+      "queries": 20746,
+      "real_panorama_acquisitions": 1172
+    },
+    "identity": "d70b095a154d0c588ffdf882bc80914c04dce8b39d6a386a60148a526ff22e08",
+    "n": 2890,
+    "ndtw": 80.6833705516246,
+    "ne": 2.5979840784258696,
+    "seed": 627,
+    "spl": 73.94080017993787,
+    "split": "dev",
+    "sr": 76.64359861591696,
+    "tl": 9.168594454950831
+  }
+}
