@@ -2,7 +2,7 @@
 
 ## GSA-R2R · GR-DUET B16 + Route Transformer
 
-[三顺序结果和 Memoir 对照](20261225-gsa-training/README.md) · [正式评测明细](20261225-gsa-training/metrics.csv) · [开发集消融](20261225-gsa-training/train-dev.csv) · [训练代码](../experiments/gsa-route-transformer/training/README.md) · [历史 627 报告](20261224-gsa-route-transformer/README.md) · [Mac 本机训练冒烟与恢复对照](20261226-gsa-mac-smoke/README.md) · [M5 上的 CPU 与 MPS 性能分析](20261226-gsa-mac-profile/README.md) · [MPS 分档训练与验证](20261226-gsa-mps-fix/README.md)
+[三顺序结果和 Memoir 对照](20261225-gsa-training/README.md) · [正式评测明细](20261225-gsa-training/metrics.csv) · [开发集消融](20261225-gsa-training/train-dev.csv) · [训练代码](../experiments/gsa-route-transformer/training/README.md) · [历史 627 报告](20261224-gsa-route-transformer/README.md) · [Mac 本机训练冒烟与恢复对照](20261226-gsa-mac-smoke/README.md) · [M5 上的 CPU 与 MPS 性能分析](20261226-gsa-mac-profile/README.md) · [MPS 分档训练与验证](20261226-gsa-mps-fix/README.md) · [Mac 2,000 步训练报告](20261226-gsa-mac-2000/README.md)
 
 按 batch 4、627/628/629 三种指令顺序和八个 Test 子集等权统计。已完整评测的 adapt 取得 **52.57% SR / 50.78% SPL**，combined 为 52.49% / 50.37%。anneal 只完成 627、628，两个顺序均值为 53.33% / 51.32%。629 的已完成分项单列。
 

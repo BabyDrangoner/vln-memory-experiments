@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>训练速度为何达到原来的 3.40 倍 · Route Transformer</title>
+<style>
+:root{--paper:#f5f5ee;--card:#fffefa;--ink:#162f32;--muted:#53696b;--cool:#00786c;--hot:#bb4b29;--blue:#486c9c;--rule:#cdd7d1;--soft:#e7ede6;--mint:#d7f2e7;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:0 40px 52px}header,footer,.split,.controls,.label,.title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:22px 0;border-bottom:1px solid var(--rule);font-size:13px}header b{display:flex;align-items:center;gap:10px}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:var(--cool);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.28;letter-spacing:-.03em}h1{font-size:clamp(36px,4.3vw,55px);font-weight:730;margin:18px 0}h2{font-size:clamp(24px,3vw,32px);margin:10px 0 12px}h3{font-size:19px}p{color:var(--muted)}p strong{color:var(--ink)}
+.hero{display:grid;grid-template-columns: .94fr 1.06fr;align-items:center;gap:4%;padding:48px 0 44px}
+.tag,.number,.stat,output,.time,.dim{font-family:var(--mono);letter-spacing:-.03em}.tag{font-size:12px;letter-spacing:.075em;color:var(--cool);font-weight:650}
+em{color:var(--cool);font-style:normal}.hero p{max-width:440px}.panel{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:24px}.hero .panel{box-shadow:0 10px 28px #293f3310}
+.seg{display:inline-flex;gap:3px;padding:3px;background:var(--soft);border-radius:10px}button,select{font:inherit;color:inherit;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--rule);background:var(--card);cursor:pointer}button:hover,select:hover{color:var(--cool);border-color:var(--cool)}.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--mono);min-height:32px}.seg [aria-pressed=true],.primary,.primary:hover{background:var(--ink);color:var(--card)}
+.row{margin:16px 0}.label{font-size:14px;gap:6px}.time{font-size:17px;font-weight:650}.track{height:12px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.fill{display:block;height:100%;border-radius:4px;transition:width .45s ease;background:var(--bar,var(--cool))}
+.small,small{font-size:13px;line-height:1.65;color:var(--muted)}.call{background:var(--mint);color:var(--ink);padding:12px 15px;border-radius:10px;font-size:14px}.call b{color:var(--cool)}
+section{padding:38px 0 44px;border-top:1px solid var(--rule)}section>p{max-width:830px;margin-bottom:22px}.lab{padding:0;overflow:hidden}.lab .controls{padding:16px 24px;border-bottom:1px solid var(--rule);background:var(--card)}.group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.group label{font-size:14px}.primary{min-width:84px}
+input[type=range]{width:100%;min-width:70px;accent-color:var(--cool);cursor:pointer;flex:1;min-height:28px}output{font-size:14px;min-width:70px;text-align:right}
+.pair{display:grid;grid-template-columns:1fr 1fr}.matrix{padding:22px 26px}.matrix+.matrix{border-left:1px solid var(--rule)}.matrix h3{font-size:16px}.matrix p{font-size:13px}.dim{font-size:clamp(16px,2vw,22px);line-height:1.3;margin:12px 0;font-weight:600;white-space:nowrap}.orange{color:var(--hot)}.green{color:var(--cool)}
+.grid{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;aspect-ratio:3.6;margin:15px 0 12px}.grid i{border-radius:2px;background:var(--soft);transition:background-color .26s}.grid i.active{background:var(--hot)}#packed i.active{background:var(--cool)}.grid i.pad,.hatch{background:repeating-linear-gradient(135deg,#c4d9d1 0 2px,#edf4ef 2px 5px)}
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--muted);margin:0 10px 14px}.legend i{height:12px;width:12px;border-radius:2px;display:inline-block;margin-left:6px}
+.readout{border-top:1px solid var(--rule);background:#eff5ef;padding:16px 24px;display:grid;grid-template-columns:140px 1fr;align-items:center;gap:18px}.readout p{color:var(--ink);font-size:14px}.number{font-size:26px;font-weight:700}.notes{margin-top:13px;font-size:13px}
+.device{background:#153538;color:#eff8f4;border-radius:18px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) 126px minmax(0,1fr);align-items:stretch}.node{padding:22px;background:#20474b;border:1px solid #44666a;border-radius:12px}.node p,.device .small{color:#c2d9d8}.node h3{margin:12px 0 8px}.node .tag{color:#8cedce}.node:last-child .tag{color:#fac6a4}.node p{font-size:14px}.node strong{color:white}.bridge{align-self:center;text-align:center;font-size:12px;color:#dbebe8}.arrow{height:2px;background:#8cedce;margin:12px 12px;position:relative}.arrow:after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid #8cedce;border-width:2px 2px 0 0;transform:rotate(45deg)}.arrow:before{content:"";position:absolute;width:7px;height:7px;background:white;border-radius:50%;top:-3px;animation:travel 2.6s infinite ease-in-out}@keyframes travel{from{left:0}to{left:96%}}
+.columns{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}.columns p{font-size:15px;margin-top:10px}.stat{font-size:30px;color:var(--cool);font-weight:650;margin:8px 0 0}.axis{display:grid;grid-template-columns:106px 1fr 64px 78px;gap:10px;align-items:center;font-size:14px;margin:14px 0}.axis .track{margin:0}.axis span:nth-last-child(-n+2){text-align:right}.axis span:last-child{font:600 14px var(--mono)}.axis:first-child{color:var(--muted);font-size:12px}.axis:first-child span:last-child{font:inherit}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px;font-size:14px}summary{font-weight:600;cursor:pointer}details p{margin:8px 0}footer{border-top:1px solid var(--rule);border-bottom:none;color:var(--muted)}footer nav{gap:15px}
+@media(max-width:860px){.hero,.columns{grid-template-columns:1fr;gap:22px}.hero p{max-width:none}main{padding:0 24px 30px}.hero{padding:34px 0}.device{grid-template-columns:1fr 90px 1fr;padding:16px}.node{padding:15px}.matrix{padding:20px 16px}}
+@media(max-width:650px){main{padding:0 16px 26px}.pair,.device,.readout{grid-template-columns:1fr}.readout{gap:2px;padding:13px 18px}.matrix+.matrix{border-left:0;border-top:1px solid var(--rule)}.matrix{padding:15px 17px}.dim{font-size:17px;margin:6px 0}.grid{aspect-ratio:4.6;gap:2px;margin:10px 0}.panel:not(.lab){padding:17px}.lab .controls{padding:12px 16px;gap:6px}.controls .group{width:100%}.controls select{margin-left:auto}.axis{grid-template-columns:92px minmax(24px,1fr) 41px 60px;gap:4px;font-size:12px}.axis span:last-child{font-size:12px}.bridge{display:flex;justify-content:center;align-items:center;gap:6px;padding:10px}.arrow{width:28px;transform:rotate(90deg);margin:12px 0}.small,small{font-size:12px}.hero{padding:28px 0}header{padding:16px 0}section{padding:28px 0}button,select{min-height:42px}.seg button{min-height:38px}.number{font-size:22px}h1{font-size:34px}.time{font-size:15px}.label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<main>
+<header><b><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 21L14 5 26 21H4" stroke="#00786c" stroke-width="2.2" fill="none"/><g fill="#00786c"><circle cx="4" cy="21" r="4"/><circle cx="14" cy="5" r="4"/></g><circle cx="26" cy="21" r="4" fill="#bb4b29"/></svg>Route Transformer　/　GSA-R2R</b><nav><a href="#shapes">尺寸回放</a><a href="#devices">设备分工</a><a href="#proof">实验依据</a></nav></header>
+<div class="hero">
+<div><div class="tag">APPLE M5　·　16 GB　 /　 FARSTOP</div><h1>同样的导航任务，<br>训练速度 <em id="factor">3.40</em>×</h1>
+<p>机器人每走一步，可选动作和还在移动的轨迹数都可能改变。我们让 GPU 反复使用几种常见尺寸，再把小批量的路线决策交给 CPU。<strong>两项调整都保留了原有模型和训练目标。</strong></p></div>
+<div class="panel"><div class="split"><h3>每次参数更新用时</h3><div class="seg" aria-label="PyTorch 版本"><button aria-pressed="true">2.13.0</button><button aria-pressed="false">2.5.1</button></div></div><div id="bars"></div><div class="call" id="saving" aria-live="polite"></div><p class="notes" id="condition"></p></div></div>
+<section id="shapes"><div class="tag">01　/　SHAPE BUCKETING</div><h2>导航在变，GPU 看到的尺寸可以不变</h2>
+<p>MPS 会针对张量的尺寸准备执行图。频繁遇到新尺寸时，准备和调度可能比真正的计算更费时。<strong>把输入补到几个固定尺寸，虽然多算了部分空位，却让 GPU 更容易复用准备好的执行图。</strong></p><p>橙色表示原始输入，绿色表示全 MPS 分档。比如有一条轨迹结束，同时发现了更多路口，输入会从 8 行 × 7 列变成 7 行 × 12 列。分档后两步都使用 8 行 × 24 列，多出的格子由掩码排除。</p>
+<div class="panel lab">
+<div class="controls"><div class="group"><button id="play" class="primary">▶ 播放</button><label for="batch">训练批次</label><select id="batch"></select></div><div class="group" style="flex:1;min-width:min(100%,230px)"><label for="frame">决策步</label><input type="range" min="1" max="7" value="2" id="frame"><output id="step" for="frame"></output></div></div>
+<div class="pair">
+<div class="matrix"><div class="split"><h3>原始输入</h3><small id="newshape" class="orange"></small></div><div class="dim orange" id="rawSize"></div><div class="grid" id="raw" aria-hidden="true"></div><p id="description"></p></div>
+<div class="matrix"><div class="split"><h3>全 MPS 分档</h3><small id="reuse" class="green"></small></div><div class="dim green" id="packedSize"></div><div class="grid" id="packed" aria-hidden="true"></div><p id="padded"></p></div>
+</div>
+<div class="legend"><i style="background:var(--hot)"></i>原始范围<i style="background:var(--cool)"></i>分档中的原始范围<i class="hatch"></i>额外填充</div>
+<div class="readout"><div><div class="number" id="combos"></div><small>累计尺寸组合数</small></div><p id="why"></p></div>
+</div>
+<p class="notes">回放取自 PyTorch 2.5.1 原始 MPS 的前 6 次更新，共 47 次决策前向。矩形展示当前批次的外部尺寸，行表示活跃轨迹，列表示全局动作槽位。每条轨迹还会单独屏蔽无效动作。四维顺序为轨迹、文本、全局动作、局部动作。分档值根据当前代码计算，超出一档会向上扩容。</p>
+</section>
+<section id="devices"><div class="tag">02　/　DEVICE PLACEMENT</div><h2>大模型做编码，小模型做决策</h2><p>在这台 M5 上，编码器有约 1.78 亿个冻结参数，Router 只有约 186 万个可训练参数。两部分适合的计算方式不同。下面是最终采用的混合方案。</p>
+<div class="device"><div class="node"><div class="tag">GPU　/　MPS</div><h3>GR-DUET 编码器</h3><p>语言、全景与多模态图编码都在 GPU 上完成。活跃轨迹向上补到 2、4、6、8 行，文本、全景、图节点分别按 80、40、32 的倍数分档。<strong>同一档可以复用更多执行准备工作。</strong></p></div><div class="bridge">有效特征<div class="arrow"></div>保留掩码</div><div class="node"><div class="tag">CPU　/　4 THREADS</div><h3>Router 与梯度更新</h3><p>CPU 只处理有效轨迹及实际动作宽度，运行路线打分、固定参考策略、反向传播和 AdamW。<strong>小而多变的计算不再反复提交给 GPU。</strong></p></div></div>
+<div class="columns"><div class="panel"><h3>只看 Router，CPU 为何占优？</h3><p>同一批 47 组变长输入，CPU 做完首次前向和反向用时 <strong>0.217 秒</strong>，MPS 用时 <strong>16.241 秒</strong>。即使 MPS 统一尺寸，仍需 1.836 秒。这个小批量任务里，GPU 的并行能力难以抵消准备和调度成本。</p></div><div class="panel"><h3>连同数据搬运一起算，还快吗？</h3><div class="stat">20.0% <small>每个状态耗时降幅</small></div><p>PyTorch 2.13.0 连续累计 100 步，纯 CPU 每个状态 13.20 毫秒，混合方案 10.56 毫秒。两组分别访问 5,544 和 5,208 个状态，按状态比较更公平。</p></div></div>
+</section>
+<section id="proof"><div class="tag">03　/　CONTROLLED REPLAY</div><h2>怎么知道是尺寸变化拖慢了训练？</h2>
+<p>先重放相同的 6 次更新。MPS 首轮平均 5.04 秒，再跑一次降到 1.06 秒。为分离输入尺寸的影响，我们又从 CPU 轨迹中取出 47 组输入，固定权重和上游梯度，在 MPS 上逐一改变允许变化的维度。</p>
+<div class="panel"><div class="split"><h3>Router 首次前向与反向总用时</h3><small>PyTorch 2.5.1　·　47 组输入</small></div>
+<div id="ablation"></div>
+<div class="call"><b>统一尺寸后，这段计算加速 8.85 倍。</b> 单独放开全局动作数就要 6.66 秒，说明候选数量变化尤其值得处理。各维度相互影响，不能把各行节省的时间直接相加。</div>
+<p class="notes">这里按样本面板的上限 8 × 80 × 23 × 13 补齐，未计补齐、复制、编码及参数更新。CPU 采集的 47 次输入有 47 种尺寸，上方 MPS 轨迹的 47 次前向有 46 种。调用栈中出现过 MPSGraph 执行图特化，计时还包含小算子调度等开销，无法把全部差值归为编译时间。</p></div>
+<details open><summary>短测的 0.465 秒能代表整场训练吗？</summary><p>前 24 次更新平均每步处理 42.9 个状态。之后从第 100 步续至第 2,000 步，平均每步要处理 67.7 个状态，耗时为 <strong>0.622 秒/步</strong>。换算到单个导航状态，耗时从 10.84 毫秒降到 9.19 毫秒。工作量变大时，每步用时也会变长。</p><p>这组 1,900 步续训实际用时 19 分 53 秒，含初始化和断点写入。整场没有同时跑未优化基线，3.40 倍仅用于最上面的同版本 24 步对照。</p></details>
+<details><summary>怎样确认提速没有减少有效训练量？</summary><p>PyTorch 2.13.0 的三条路径在前 24 步都处理了 1,030 个状态，逐步状态数、记忆读写数和最终记忆摘要一致。原始与混合路径的训练损失最大绝对差约为 1.72 × 10⁻⁵。浮点计算存在微小差异。本页只比较训练效率，不据此判断导航 SR 或 SPL。</p><p>整步计时包含数据读取、导航、记忆、编码、采样、反向传播与参数更新，排除启动、资产校验和保存。峰值指 macOS 进程内存占用。机器为 Apple M5 16 GB，4 个 CPU 线程，seed 627，每次更新 4 条教师轨迹与 4 条策略轨迹。</p></details>
+</section>
+<footer><span>实测记录　/　GSA-R2R · train_fit</span><nav><a href="https://github.com/BabyDrangoner/vln-memory-experiments/tree/codex/gsa-r2r-mac-train/results/20261226-gsa-mac-profile">性能分析 ↗</a><a href="https://github.com/BabyDrangoner/vln-memory-experiments/tree/codex/gsa-r2r-mac-train/results/20261226-gsa-mps-fix">分档对照 ↗</a><a href="https://github.com/BabyDrangoner/vln-memory-experiments/tree/codex/gsa-r2r-mac-train/results/20261226-gsa-mac-2000">2,000 步训练 ↗</a></nav></footer>
+</main>
+<script>
+const data={"shapes":[[[8,79,7,7,8,37],[7,79,12,10,14,39],[6,79,17,13,20,39],[6,79,18,11,22,38],[5,79,19,12,24,38],[3,79,20,8,26,36],[2,79,10,5,17,37]],[[8,80,11,11,12,37],[7,80,15,11,17,39],[6,80,16,6,19,36],[4,80,18,6,22,37],[4,80,19,6,24,37],[2,80,14,5,20,36],[1,80,14,4,21,36]],[[8,64,10,10,11,37],[7,64,12,8,14,38],[6,64,14,10,17,39],[5,64,15,8,19,39],[5,64,16,10,21,38],[4,64,23,13,29,38],[3,64,22,6,29,36]],[[8,38,9,9,10,38],[7,38,11,9,13,38],[6,38,14,9,17,38],[6,38,17,9,21,38],[6,38,20,9,25,37],[5,38,21,6,27,36],[4,38,23,6,30,37]],[[8,40,13,13,14,38],[7,40,13,10,15,37],[7,40,13,7,16,36],[6,40,13,7,17,38],[6,40,14,8,19,37],[4,40,13,7,19,37],[3,40,16,8,23,37],[1,40,5,8,13,37],[1,40,5,3,14,36]],[[8,57,7,7,8,38],[8,57,11,12,13,38],[6,57,13,9,16,37],[6,57,18,12,22,38],[5,57,20,9,25,37],[3,57,19,8,25,37],[2,57,20,9,27,37],[1,57,5,3,13,36],[1,57,5,4,14,36],[1,57,5,3,15,36]]],"runs":[[[1.58225,5.72],[0.813378,2.53],[0.465424,2.51]],[[7.99875,15.67],[1.264519,2.85],[0.620323,2.47]]],"ablate":[["",47,16.24128],["BTL",18,6.65562],["TAL",8,5.48739],["BTA",10,4.22908],["BAL",6,2.44146],["BTAL",1,1.83562]]};
+const $=id=>document.getElementById(id),colors=['var(--hot)','var(--blue)','var(--cool)'];
+const versions=document.querySelectorAll('.seg button');
+const tags=['原始 MPS','MPS 输入分档','分档编码 + CPU Router'];
+function version(v){
+  const a=data.runs[v],base=a[0][0],mid=a[1][0],last=a[2][0],speed=(base/last).toFixed(2);
+  versions.forEach((b,i)=>b.setAttribute('aria-pressed',i===v));
+  $('factor').textContent=speed;document.title='训练速度为何达到原来的 '+speed+' 倍 · Route Transformer';
+  $('bars').innerHTML=a.map(([t],i)=>'<div class="row"><div class="label"><span>'+tags[i]+'</span><span class="time">'+t.toFixed(3)+' 秒</span></div><div class="track"><i class="fill" style="--bar:'+colors[i]+';width:'+t/base*100+'%"></i></div></div>').join('');
+  $('saving').innerHTML='每步分档节省 <b>'+(base-mid).toFixed(3)+' 秒</b>，再把 Router 移到 CPU 节省 <b>'+(mid-last).toFixed(3)+' 秒</b>。总用时减少 <b>'+((1-last/base)*100).toFixed(1)+'%</b>。';
+  $('condition').textContent='PyTorch '+versions[v].textContent+'，每组 24 步，均为 '+(v?'1,061':'1,030')+' 个状态。进程峰值内存从 '+a[0][1].toFixed(2)+' 降到 '+a[2][1].toFixed(2)+' GiB。';
+}
+versions.forEach((b,i)=>b.onclick=()=>version(i));version(0);
+const frames=data.shapes.flatMap((batch,b)=>batch.map((s,i)=>({b,i,s})));
+const batch=$('batch'),slider=$('frame'),play=$('play');
+data.shapes.forEach((series,i)=>batch.add(new Option('第 '+(i+1)+' 批 · '+series.length+' 步',i)));
+for(const el of [$('raw'),$('packed')])el.innerHTML='<i></i>'.repeat(192);
+let current=1,timer=null;
+const pack=s=>s.slice(0,4).map((size,i)=>Math.ceil(size/[8,80,24,16][i])*[8,80,24,16][i]);
+function display(idx){
+ current=idx;
+ const {b,i,s}=frames[idx], [r,t,c,l,g,p]=s, prev=i?frames[idx-1].s:null;
+ batch.value=b;slider.max=data.shapes[b].length;slider.value=i+1;
+ $('step').textContent=(i+1)+' / '+slider.max;
+ $('rawSize').textContent=s.slice(0,4).join(' × ');$('packedSize').textContent=pack(s).join(' × ');
+ const seen=frames.slice(0,idx+1),count=f=>new Set(seen.map(({s})=>f(s).join(','))).size;
+ const raw=count(s=>s.slice(0,4)),packed=count(pack);
+ $('combos').textContent=raw+' → '+packed;
+ $('newshape').textContent=seen.slice(0,-1).some(a=>a.s.slice(0,4).join()==s.slice(0,4).join())?'已出现':'新尺寸';
+ $('reuse').textContent=idx?'可复用尺寸':'首次出现';
+ for(let n=0;n<192;n++){
+   const on=Math.floor(n/24)<r && n%24<c;
+   $('raw').children[n].className=on?'active':'';
+   $('packed').children[n].className=on?'active':'pad';
+ }
+ $('description').textContent=r+' 条活跃轨迹 × '+c+' 个全局动作槽位';
+ $('padded').textContent='8 × 24 固定容量，额外填充 '+(192-r*c)+' 个位置';
+ const d=prev?'上一决策步为 '+prev[0]+' 行 × '+prev[2]+' 列。本步':'新批次开始，文本宽度为 '+t+'。本步';
+ $('why').textContent=d+'图中有 '+g+' 个节点槽位，全景长度为 '+p+'。混合方案中，编码器按 '+Math.ceil(r/2)*2+' 行处理，图节点补到 '+Math.ceil(g/32)*32+'，全景补到 '+Math.ceil(p/40)*40+'。CPU Router 只接收 '+r+' 行。';
+}
+function stop(){clearInterval(timer);timer=null;play.textContent='▶ 播放'}
+function move(){stop();display(data.shapes.slice(0,+batch.value).reduce((a,b)=>a+b.length,0)+Number(slider.value)-1)}
+slider.oninput=move;batch.onchange=()=>{slider.value=1;move()};
+play.onclick=()=>{if(timer){stop();return}if(current===frames.length-1)display(0);play.textContent='Ⅱ 暂停';timer=setInterval(()=>{display(current+1);if(current===frames.length-1)stop()},1250)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});display(1);
+const names=['全部变化','仅全局动作数','仅活跃轨迹数','仅局部动作数','仅指令长度','全部固定'];
+$('ablation').innerHTML='<div class="axis"><span>变化维度</span><span></span><span>尺寸数</span><span>总用时</span></div>'+data.ablate.map(([,n,v],i)=>'<div class="axis"><span>'+names[i]+'</span><div class="track"><i class="fill" style="width:'+100*v/data.ablate[0][2]+'%;--bar:'+colors[i===0?0:i===5?2:1]+'"></i></div><span>'+n+'</span><span>'+v.toFixed(2)+' 秒</span></div>').join('');
+</script></body></html>

@@ -1,0 +1,3 @@
+stream,updates,first,last,states,seconds,seconds_per_step,ms_per_state,loss_per_state,action_accuracy_pct,memory_hits,memory_hit_pct,remote_hits,writes,corrections,far_eligible,far_high,grad_median
+train_fit,1000,1,1999,64876,602.30409,0.6023,9.28393,0.3505704,50.9325,61899,95.4112,54456,2977,7635,8000,77,51.2414
+aug_fit,1000,2,2000,68972,634.571708,0.63457,9.20042,0.4075034,43.1088,65650,95.1836,58193,3322,10170,8000,63,58.417

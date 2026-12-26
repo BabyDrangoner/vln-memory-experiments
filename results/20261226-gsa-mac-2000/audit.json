@@ -1,0 +1,41 @@
+{
+  "full_restore_step": 2000,
+  "identity_sha256": "a88c813545d951483b0ee1a14e58bf093025077cb24f3a99ee1124ddd9a2044e",
+  "logs": [
+    {
+      "bytes": 10519,
+      "sha256": "7561f271f66ba1a68cbd02951e12304e7366c499dfc3f46c67e52edf6bdf465a"
+    },
+    {
+      "bytes": 33515,
+      "sha256": "67262f48e475654e3b632e330fe06295981eb46c6c671e4a87c6fd728490e1f1"
+    },
+    {
+      "bytes": 822233,
+      "sha256": "d6c2295e5d7ea150e68855ce1e98d114a8d97e4137c295afd3cd119303be8100"
+    }
+  ],
+  "panel_sha256": "44ed17f4e1085ee338dfcdb838ebc85982a6fbdfe6b226f02fb89f943d7b0f75",
+  "summary": {
+    "action_accuracy_pct": 46.901,
+    "corrections": 17805,
+    "far_eligible": 16000,
+    "far_high": 140,
+    "first": 1,
+    "grad_median": 55.269,
+    "last": 2000,
+    "loss_per_state": 0.379908,
+    "memory_hit_pct": 95.2939,
+    "memory_hits": 127549,
+    "ms_per_state": 9.2409,
+    "remote_hits": 112649,
+    "seconds": 1236.875798,
+    "seconds_per_step": 0.61844,
+    "states": 133848,
+    "updates": 2000,
+    "writes": 6299
+  },
+  "train_fit_teacher_examples": 128,
+  "train_fit_views": 6328,
+  "updates_above_clip": 1655
+}

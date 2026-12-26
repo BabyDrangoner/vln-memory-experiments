@@ -1,0 +1,21 @@
+{
+  "created": "2026-12-26T10:52:44.591126+00:00",
+  "head": "c6077e8c55f0c91ecb2271dcf8140c3f74d48c79",
+  "experiment": "Mac GSA-R2R FarStop, MPS encoder and CPU Router",
+  "seed": 627,
+  "start": 100,
+  "target": 2000,
+  "save_every": 320,
+  "limit": 0,
+  "parent": "fix-20261226/bench-packed-cpu",
+  "source_files": {
+    "identity.json": "a88c813545d951483b0ee1a14e58bf093025077cb24f3a99ee1124ddd9a2044e",
+    "metrics-1798277704810314000.jsonl": "7561f271f66ba1a68cbd02951e12304e7366c499dfc3f46c67e52edf6bdf465a",
+    "metrics-1798277856193006000.jsonl": "67262f48e475654e3b632e330fe06295981eb46c6c671e4a87c6fd728490e1f1",
+    "step-00000100/state.pt": "55953ea59be4909a22c7c8de3ee8ba1d5ba571125d700569db47fdfd13e4b32f",
+    "step-00000100/checkpoint.json": "5e6d296082e1cbbb73b1c08eff4e4589810b072ad7fee950661320c902ea07ac"
+  },
+  "checkpoint": "55953ea59be4909a22c7c8de3ee8ba1d5ba571125d700569db47fdfd13e4b32f",
+  "train_fit_scans": 49,
+  "official_evaluation": false
+}
