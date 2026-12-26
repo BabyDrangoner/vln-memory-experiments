@@ -19,13 +19,13 @@ def heads(x: Tensor, w: Tensor, b: Tensor):
 
 @torch.jit.script
 def attention(x: Tensor, context: Tensor, mask: Tensor, p: List[Tensor], offset: int):
-    q = heads(x.bfloat16(), p[offset], p[offset + 1])
+    q = heads(x.to(torch.bfloat16), p[offset], p[offset + 1])
     k = heads(context, p[offset + 2], p[offset + 3])
     v = heads(context, p[offset + 4], p[offset + 5])
     scores = torch.matmul(q, k.transpose(-1, -2)) / 8.0 + mask
     prob = torch.softmax(scores, dim=-1)
     y = (
-        torch.matmul(prob.bfloat16(), v)
+        torch.matmul(prob.to(torch.bfloat16), v)
         .permute(0, 2, 1, 3)
         .contiguous()
         .view(x.size(0), x.size(1), 768)
@@ -38,11 +38,11 @@ def attention(x: Tensor, context: Tensor, mask: Tensor, p: List[Tensor], offset:
 def layers(
     text: Tensor, tm: Tensor, x: Tensor, vm: Tensor, weights: List[List[Tensor]]
 ) -> Tensor:
-    ctx = text.bfloat16()
+    ctx = text.to(torch.bfloat16)
     for p in weights:
         cross = attention(x, ctx, tm, p, 0)
-        mix = attention(cross, cross.bfloat16(), vm, p, 10)
-        hidden = F.linear(mix.bfloat16(), p[20], p[21])
+        mix = attention(cross, cross.to(torch.bfloat16), vm, p, 10)
+        hidden = F.linear(mix.to(torch.bfloat16), p[20], p[21])
         y = hidden * 0.5 * (1.0 + torch.erf(hidden / 1.4142135623730951))
         y = F.linear(y, p[22], p[23])
         x = F.layer_norm(y + mix, [768], p[24], p[25], 1e-12)
