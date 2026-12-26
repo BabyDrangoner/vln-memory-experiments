@@ -108,8 +108,10 @@ def measure(job, layout, n):
         return x, scores
 
     def finish(panels, *args):
-        target = reference(job, ref_inputs, *args)
+        # Capture before the reference forward attaches the same parameters
+        # to a live autograd graph on the default stream.
         actual, stats = new_finish(panels, *args)
+        target = reference(job, ref_inputs, *args)
         params = tuple(job.net.parameters())
 
         def gradient(loss, keep):
