@@ -15,6 +15,7 @@ from fork_signals import ranking
 from halfstop_loss import near_ce
 from native_shape import freeze_casts
 from panels import fill, layout
+from probe_shapes import LAYOUTS, dims, pad
 from restart import Decisions
 from router_graph import capacity, fits, stage
 from verify import same
@@ -92,6 +93,29 @@ class LossTests(unittest.TestCase):
 
 
 class BufferTests(unittest.TestCase):
+    def test_shape_probe_preserves_valid_rows(self):
+        x = {
+            k: torch.ones(
+                sh, dtype=torch.bool if k in ("tm", "gm", "lm") else torch.float32
+            )
+            for k, sh in capacity(2).items()
+        }
+        maxima = (4, 88, 43, 18)
+        for axes in LAYOUTS:
+            y = pad(x, maxima, axes)
+            expected = tuple(
+                hi if letter in axes else old
+                for old, hi, letter in zip(dims(x), maxima, "BTAL", strict=True)
+            )
+            self.assertEqual(dims(y), expected)
+            for k, z in y.items():
+                self.assertTrue(
+                    torch.equal(z[tuple(slice(n) for n in x[k].shape)], x[k])
+                )
+            for k in ("tm", "gm", "lm"):
+                self.assertEqual(int(y[k].sum()), x[k].numel() + expected[0] - 2)
+            self.assertTrue((y["d"][2:] == -1).all())
+
     def test_staging_reuses_buffers(self):
         sizes = capacity(8)
         fields = ("tm", "lm", "gm", "d", "dist")
