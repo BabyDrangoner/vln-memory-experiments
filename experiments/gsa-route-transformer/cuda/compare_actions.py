@@ -36,6 +36,7 @@ def check_actions(job, checkpoints):
         nets.append(net)
     scores = [Counter() for _ in nets]
     gaps = [Counter() for _ in nets[1:]]
+    changes = [[] for _ in nets[1:]]
     digest = hashlib.sha256()
     for i in range(320):
         examples = draw(learner.streams[i % 2], job.fit)[:4]
@@ -87,12 +88,41 @@ def check_actions(job, checkpoints):
                 )
                 if k == 0:
                     orig = y
+                    baseline = logits
                     dist = prob
                 else:
                     err = (dist - prob).abs()
                     gap = gaps[k - 1]
+                    different = int((orig != y).sum())
+                    if different:
+                        for row in (orig != y).nonzero(as_tuple=True)[0].tolist():
+                            before = int(orig[row])
+                            after = int(y[row])
+
+                            def choice(values, probabilities):
+                                return dict(
+                                    p_before=probabilities[row, before].item(),
+                                    p_after=probabilities[row, after].item(),
+                                    logit_before=values[row, before].item(),
+                                    logit_after=values[row, after].item(),
+                                )
+
+                            changes[k - 1].append(
+                                dict(
+                                    update=i + 1,
+                                    slot=slots[row],
+                                    decision=t + 1,
+                                    stream="original" if i % 2 == 0 else "augmented",
+                                    actions=int(x["gm"][row].sum()),
+                                    teacher=gold[row],
+                                    before=before,
+                                    after=after,
+                                    base=choice(baseline, dist),
+                                    candidate=choice(logits, prob),
+                                )
+                            )
                     gap.update(
-                        top1_changes=int((orig != y).sum()),
+                        top1_changes=different,
                         tv_sum=0.5 * err.sum().item(),
                     )
                     gap["max_probability_abs"] = max(
@@ -122,6 +152,7 @@ def check_actions(job, checkpoints):
         decisions=digest.hexdigest(),
         scores=list(map(dict, scores)),
         versus_first=list(map(dict, gaps)),
+        changes=changes,
     )
 
 
