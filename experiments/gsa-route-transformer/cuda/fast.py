@@ -83,10 +83,17 @@ class Rollout:
         self.layout = layout
         self.encoder = None
         self.train_graph = None
-        if layout in ("policy", "replay", "throughput", "script", "kv"):
+        if layout in (
+            "policy",
+            "replay",
+            "throughput",
+            "script",
+            "kv",
+            "policy-script",
+        ):
             from router_graph import RouterGraph
 
-            if layout != "policy":
+            if layout not in ("policy", "policy-script"):
                 self.train_graph = RouterGraph(job, True)
             layout = "cached-split" if layout == "throughput" else "dynamic"
         self.cache = layout in ("cache", "dynamic", "cached-graph", "cached-split")
@@ -95,7 +102,7 @@ class Rollout:
 
             self.encoder = Dynamic(
                 job,
-                self.layout in ("policy", "replay", "script", "kv"),
+                self.layout in ("policy", "replay", "script", "kv", "policy-script"),
             )
         elif layout not in ("batch", "cache"):
             from panels import Encoder
@@ -149,7 +156,7 @@ class Rollout:
             from native_shape import freeze_casts
 
             cache = freeze_casts(j.model)
-            if self.layout in ("script", "kv"):
+            if self.layout in ("script", "kv", "policy-script"):
                 from frozen_layers import install, LanguageCache
 
                 self.encoder.bank = LanguageCache() if self.layout == "kv" else None

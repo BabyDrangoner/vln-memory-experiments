@@ -38,6 +38,7 @@ OPTIMIZED = (
     "policy",
     "replay",
     "script",
+    "policy-script",
     "kv",
 )
 PADDED = ("packed", "graph", "split", "cached-graph", "cached-split", "throughput")
