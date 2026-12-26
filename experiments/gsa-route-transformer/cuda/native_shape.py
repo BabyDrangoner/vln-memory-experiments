@@ -31,7 +31,10 @@ def freeze_casts(model):
 
 
 class Dynamic:
-    def __init__(self, job):
+    def __init__(self, job, policy):
+        from router_graph import RouterGraph
+
+        self.router = RouterGraph(job, False) if policy else None
         self.job = job
         self.calls = 0
         self.panels = {}
@@ -92,4 +95,5 @@ class Dynamic:
             a=b["a"],
             dist=dist.half().float(),
         )
-        return x, self.job.net(x)["f"].masked_fill(~x["gm"], -torch.inf)
+        scores = self.router(x) if self.router else self.job.net(x)["f"]
+        return x, scores.masked_fill(~x["gm"], -torch.inf)

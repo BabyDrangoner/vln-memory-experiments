@@ -199,6 +199,12 @@ def run(args):
         end.update(
             online_calls=enc.calls, fallback=enc.fallback, capacities=sorted(enc.panels)
         )
+        for k, route in [
+            ("policy", getattr(enc, "router", None)),
+            ("training", step.__self__.train_graph),
+        ]:
+            if route is not None:
+                end[k] = dict(calls=route.calls, misses=route.misses)
     write(out / "summary.json", end)
     print("finished", end, flush=True)
 

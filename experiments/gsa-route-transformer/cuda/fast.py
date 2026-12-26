@@ -82,11 +82,18 @@ class Rollout:
         self.job = job
         self.layout = layout
         self.encoder = None
+        self.train_graph = None
+        if layout in ("policy", "replay", "throughput"):
+            from router_graph import RouterGraph
+
+            if layout != "policy":
+                self.train_graph = RouterGraph(job, True)
+            layout = "cached-split" if layout == "throughput" else "dynamic"
         self.cache = layout in ("cache", "dynamic", "cached-graph", "cached-split")
         if layout in ("dynamic", "transfer"):
             from native_shape import Dynamic
 
-            self.encoder = Dynamic(job)
+            self.encoder = Dynamic(job, self.layout in ("policy", "replay"))
         elif layout not in ("batch", "cache"):
             from panels import Encoder
 
@@ -119,10 +126,14 @@ class Rollout:
     def finish(self, panels, slots, times, gold, roles, allowed):
         j = self.job
         x = batch.stack_batches(panels)
-        with torch.no_grad():
-            reference = j.anchor(x)["f"]
+        if self.train_graph:
+            student, reference = self.train_graph(x)
+        else:
+            with torch.no_grad():
+                reference = j.anchor(x)["f"]
+            student = j.net(x)["f"]
         return objective(
-            j.net(x)["f"], reference, x["gm"], slots, times, gold, roles, allowed
+            student, reference, x["gm"], slots, times, gold, roles, allowed
         )
 
     def advance(self):
