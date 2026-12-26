@@ -92,7 +92,12 @@ def install(model, cache):
             vm = extend_neg_masks(img_masks)
             if graph_sprels is not None:
                 vm = vm + graph_sprels
-            with torch.autocast("cuda", enabled=False):
+            # In the pinned build, the optimizing JIT rewrites this BF16 path
+            # after its first invocation. Preserve eager operation ordering.
+            with (
+                torch.autocast("cuda", enabled=False),
+                torch.jit.optimized_execution(False),
+            ):
                 return layers(txt_embeds, tm, img_embeds, vm, weights)
 
         return forward

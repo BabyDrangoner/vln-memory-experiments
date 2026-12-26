@@ -74,7 +74,10 @@ class Dynamic:
             finally:
                 torch._C._jit_set_autocast_mode(prev)
         # The trace already contains the casts selected by eager autocast.
-        with torch.autocast("cuda", enabled=False):
+        with (
+            torch.autocast("cuda", enabled=False),
+            torch.jit.optimized_execution(False),
+        ):
             return self.compiled(*inputs)
 
     def features(self, states, photos, text, mask, history, slots, t, images=None):
