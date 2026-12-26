@@ -13,7 +13,7 @@ import subprocess
 import time
 
 import torch
-from profile_tools import Phases, activities
+from profile_tools import Phases
 
 HERE = Path(__file__).resolve().parent
 PARENT_SHA = "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188"
@@ -141,11 +141,14 @@ def run(args):
         start = time.perf_counter()
         for k in range(1, args.steps + 1):
             phases = Phases() if args.mode == "phases" else None
-            events = {}
+
             with phases.install(j, impl) if phases else nullcontext():
                 tick = time.perf_counter()
                 if args.mode == "kernels" and k == args.steps:
-                    m, events = activities(step)
+                    torch.cuda.cudart().cudaProfilerStart()
+                    m = step()
+                    torch.cuda.synchronize()
+                    torch.cuda.cudart().cudaProfilerStop()
                 else:
                     m = step()
                 torch.cuda.synchronize()
@@ -161,8 +164,7 @@ def run(args):
             row = dict(step=k, ms=ms, metrics=m)
             if phases:
                 row.update(phases.report(ms))
-            if events:
-                row["events"] = events
+
             rows.append(row)
             f.write(json.dumps(row, allow_nan=False) + "\n")
             if k in (1, 6, 24, 100, args.steps) or k % 50 == 0:

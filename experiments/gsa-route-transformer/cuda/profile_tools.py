@@ -3,9 +3,6 @@
 from collections import Counter
 from contextlib import ExitStack, contextmanager
 from functools import wraps
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from time import perf_counter
 from unittest.mock import patch
 
@@ -76,51 +73,3 @@ class Phases:
             calls=dict(self.calls),
             shapes=self.shapes,
         )
-
-
-def activities(step):
-    """One instrumented update. Summarize CUDA activity without retaining large traces."""
-    with torch.profiler.profile(
-        activities=[
-            torch.profiler.ProfilerActivity.CPU,
-            torch.profiler.ProfilerActivity.CUDA,
-        ]
-    ) as prof:
-        metrics = step()
-        torch.cuda.synchronize()
-    with TemporaryDirectory(dir="/dev/shm") as tmp:
-        f = Path(tmp) / "trace.json"
-        prof.export_chrome_trace(str(f))
-        events = json.loads(f.read_bytes())["traceEvents"]
-    counts = Counter()
-    runtime = Counter()
-    work = Counter()
-    busy = []
-    kernels = Counter()
-    for e in events:
-        cat = e.get("cat")
-        if e.get("ph") != "X":
-            continue
-        name = e["name"]
-        if cat in ("cuda_runtime", "cuda_driver"):
-            counts[name] += 1
-            runtime[name] += e["dur"]
-        elif cat in ("kernel", "gpu_memcpy", "gpu_memset"):
-            work[cat] += e["dur"]
-            busy.append((e["ts"], e["ts"] + e["dur"]))
-            if cat == "kernel":
-                kernels[name] += 1
-    if not kernels:
-        raise RuntimeError("no CUDA kernel events captured")
-    total = end = 0
-    for start, stop in sorted(busy):
-        total += max(0, stop - max(start, end))
-        end = max(end, stop)
-    return metrics, dict(
-        kernel_count=kernels.total(),
-        gpu_busy_us=round(total, 2),
-        gpu_span_us=round(end - min(busy)[0], 2),
-        work_us=work,
-        runtime_calls=counts,
-        runtime_us=runtime,
-    )
