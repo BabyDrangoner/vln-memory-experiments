@@ -63,11 +63,19 @@ class Dynamic:
             encoder = GraphEncoders(self.job.model).eval()
             # This arch always builds masks of the same length as their tokens.
             # There are no prompts and no data-dependent control flow.
-            with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
-                self.compiled = torch.jit.trace(encoder, inputs, check_trace=False)
-        return self.compiled(*inputs)
+            if inputs[0].shape[:2] != inputs[1].shape:
+                raise ValueError("prompted graph unsupported")
+            prev = torch._C._jit_set_autocast_mode(False)
+            try:
+                with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+                    self.compiled = torch.jit.trace(encoder, inputs, check_trace=False)
+            finally:
+                torch._C._jit_set_autocast_mode(prev)
+        # The trace already contains the casts selected by eager autocast.
+        with torch.autocast("cuda", enabled=False):
+            return self.compiled(*inputs)
 
-    def __call__(self, states, photos, text, mask, history, slots, t):
+    def features(self, states, photos, text, mask, history, slots, t, images=None):
         n = len(states)
         nodes = max(len(s.all) for s in states)
         v = max(len(s.ids) for s in states)
@@ -82,7 +90,8 @@ class Dynamic:
         fill(cpu, states, photos, slots, t)
         device.copy_(host, non_blocking=True)
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            images = self.job.learner.images.index_select(0, b["photos"])
+            if images is None:
+                images = self.job.learner.images.index_select(0, b["photos"])
             y = gather(images, b["id"])
             pano, pm = panorama(
                 self.job.model, F.dropout(y, p=RECIPE["dropout"], training=True), b
@@ -121,5 +130,35 @@ class Dynamic:
             a=b["a"],
             dist=dist.half().float(),
         )
+        return x
+
+    def __call__(self, states, photos, text, mask, history, slots, t):
+        x = self.features(states, photos, text, mask, history, slots, t)
         scores = self.router(x) if self.router else self.job.net(x)["f"]
         return x, scores.masked_fill(~x["gm"], -torch.inf)
+
+
+def faithful(job):
+    """Use original FarStopTrial.advance, replacing only the frozen observations.
+
+    The parent hands us the already retrieved raw panoramas. Each bench runs
+    in its own process. Restore the feature hook immediately after the update.
+    """
+    from unittest.mock import patch
+
+    dynamic = Dynamic(job, False)
+
+    def features(model, states, raw, ctx, mask, history, slots, t, drop):
+        if model is not job.model or drop != RECIPE["dropout"]:
+            raise ValueError("unexpected feature path")
+        if not dynamic.calls:
+            freeze_casts(model)
+        return dynamic.features(
+            states, [0] * len(states), ctx, mask, history, slots, t, raw
+        )
+
+    def advance():
+        with patch.object(batch.features, "__wrapped__", features):
+            return job.advance()
+
+    return advance

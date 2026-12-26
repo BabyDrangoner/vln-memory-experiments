@@ -112,7 +112,11 @@ def run(args):
     out = args.output
     impl = farstop_trial
     step = j.advance
-    if args.layout != "native":
+    if args.layout == "faithful":
+        from native_shape import faithful
+
+        step = faithful(j)
+    elif args.layout != "native":
         import fast
 
         impl = fast
@@ -204,7 +208,7 @@ def run(args):
         metrics_sha=sha(out / "steps.jsonl"),
         identity_sha=sha(out / "identity.json"),
     )
-    if args.layout != "native" and step.__self__.encoder is not None:
+    if impl is not farstop_trial and step.__self__.encoder is not None:
         enc = step.__self__.encoder
         end.update(
             online_calls=enc.calls, fallback=enc.fallback, capacities=sorted(enc.panels)
