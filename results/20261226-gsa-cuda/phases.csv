@@ -1,0 +1,3 @@
+run,layout,first,last,states,text,other_online,graph_encoders,targets_loss,backward,clip_optimizer,residual
+phase-native,native,2,24,1301,7.2767,87.4328,124.3486,70.5034,145.1791,2.7252,21.9163
+phase-script,script,2,24,1301,6.9165,55.0342,91.4724,18.6819,12.9404,2.5329,6.3749

@@ -1,0 +1,6 @@
+reference,candidate,steps,same_decisions,first_changed_step,same_metrics,max_loss_delta,mean_loss_delta,same_memory,same_rng,same_router,speedup,throughput_ratio
+det-n1,det-n2,64,64,,64,0.0,0.0,1,1,1,0.95567,0.95567
+det-n1,det-f1,64,64,,64,0.0,0.0,1,1,1,1.07983,1.07983
+det-n1,det-fs,64,64,,64,0.0,0.0,1,1,1,1.10786,1.10786
+det-n1,det-fkv,64,64,,64,0.0,0.0,1,1,1,1.09741,1.09741
+det-n1,det-rep,64,64,,0,8.001923561096191e-06,1.0870397204598703e-06,1,1,0,2.10019,2.10019
