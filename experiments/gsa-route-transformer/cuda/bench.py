@@ -1,0 +1,214 @@
+"""Train_fit profiling only. Each invocation starts from the original verified anneal snapshot."""
+
+import argparse
+from collections import Counter
+from contextlib import nullcontext
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import time
+
+import torch
+from profile_tools import Phases, activities
+
+HERE = Path(__file__).resolve().parent
+PARENT_SHA = "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188"
+
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def checkpoint_source():
+    path = Path(os.environ["A"])
+    check(
+        sha(path / "plan.json")
+        == "7fdf78f1b827d14bc24db59b8fe14c5ba1bb7b5c1185d8e4efa0d701df03640f",
+        "archive identity",
+    )
+    check(
+        sha(path / "source.sha256")
+        == "935258848e16a2857b681e47d8e7b46055a8ca3df5c9391cd7effa7e354554b9",
+        "archive manifest",
+    )
+    for line in (path / "source.sha256").read_text().splitlines():
+        h, f = line.split()
+        check(sha(path / "code" / f) == h, f)
+    for k, h in json.loads((HERE / "pinned.json").read_text()).items():
+        check(sha(path / "code" / k) == h, k)
+    return path
+
+
+def restore():
+    path = checkpoint_source()
+    import farstop_trial
+    from anchor_loss import frozen_parent
+    from preserve_plan import previous, BEGIN
+
+    check(
+        Path(farstop_trial.__file__).resolve() == path / "code/farstop_trial.py",
+        "unexpected trainer",
+    )
+    f, y, z = [Path(os.environ[k]) for k in "FYZ"]
+    job = farstop_trial.FarStopTrial(
+        f, y, z, "anneal", "ranking", resume=previous(f, BEGIN)
+    )
+    check(
+        job.parent == PARENT_SHA
+        and job.step == 320
+        and job.memory.clock == 1856
+        and job.sampler is None,
+        "parent state",
+    )
+    job.anchor = frozen_parent(job.net)
+    job.result = Counter()
+    return job
+
+
+def tensor_sha(tensors):
+    h = hashlib.sha256()
+    for x in tensors:
+        h.update(x.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
+def write(path, data):
+    with path.open("x") as f:
+        json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
+        f.write("\n")
+
+
+def revision():
+    if (HERE / "REVISION").exists():
+        rev = (HERE / "REVISION").read_text().strip()
+    else:
+        rev = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=HERE, text=True
+        ).strip()
+    return dict(
+        revision=rev,
+        files={
+            p.name: sha(p)
+            for p in sorted(HERE.iterdir())
+            if p.suffix in (".py", ".json", ".sh")
+        },
+    )
+
+
+def run(args):
+    import farstop_trial
+
+    j = restore()
+    out = args.output
+    impl = farstop_trial
+    step = j.advance
+    if args.layout != "native":
+        import fast
+
+        impl = fast
+        step = fast.Rollout(j, args.layout).advance
+    cfg = dict(
+        **revision(),
+        parent=PARENT_SHA,
+        original=j.config,
+        device=torch.cuda.get_device_name(),
+        cuda=torch.version.cuda,
+        torch=str(torch.__version__),
+        python=platform.python_version(),
+        threads=torch.get_num_threads(),
+        layout=args.layout,
+        mode=args.mode,
+        seed=627,
+        steps=args.steps,
+        tf32=torch.backends.cuda.matmul.allow_tf32,
+    )
+    out.mkdir(parents=True, exist_ok=False)
+    write(out / "identity.json", cfg)
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    rows = []
+    with (out / "steps.jsonl").open("x", buffering=1) as f:
+        start = time.perf_counter()
+        for k in range(1, args.steps + 1):
+            phases = Phases() if args.mode == "phases" else None
+            events = {}
+            with phases.install(j, impl) if phases else nullcontext():
+                tick = time.perf_counter()
+                if args.mode == "kernels" and k == args.steps:
+                    m, events = activities(step)
+                else:
+                    m = step()
+                torch.cuda.synchronize()
+                ms = (time.perf_counter() - tick) * 1000
+            check(
+                m["states"] == m["mem_queries"]
+                and m["examples"] == 8
+                and m["grad"] > 0
+                and j.step == 320 + k
+                and j.memory.clock == 1856 + k,
+                "update",
+            )
+            row = dict(step=k, ms=ms, metrics=m)
+            if phases:
+                row.update(phases.report(ms))
+            if events:
+                row["events"] = events
+            rows.append(row)
+            f.write(json.dumps(row, allow_nan=False) + "\n")
+            if k in (1, 6, 24, 100, args.steps) or k % 50 == 0:
+                print(
+                    args.layout,
+                    k,
+                    round(ms, 2),
+                    m["states"],
+                    round(m["loss"], 5),
+                    flush=True,
+                )
+    elapsed = time.perf_counter() - start
+    st = sum(r["metrics"]["states"] for r in rows)
+    ms = sum(r["ms"] for r in rows) if args.mode != "phases" else elapsed * 1000
+    end = dict(
+        steps=args.steps,
+        wall_s=elapsed,
+        ms_per_update=ms / args.steps,
+        ms_per_state=ms / st,
+        states=st,
+        allocated=torch.cuda.max_memory_allocated(),
+        reserved=torch.cuda.max_memory_reserved(),
+        final_memory=j.memory.state_dict()["sha256"],
+        router=tensor_sha(j.net.parameters()),
+        anchor=tensor_sha(j.anchor.parameters()),
+        rng=tensor_sha([j.action_rng.get_state(), torch.cuda.get_rng_state()]),
+        metrics_sha=sha(out / "steps.jsonl"),
+        identity_sha=sha(out / "identity.json"),
+    )
+    write(out / "summary.json", end)
+    print("finished", end, flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("output", type=Path)
+    p.add_argument("--layout", default="native")
+    p.add_argument("--mode", choices=("plain", "phases", "kernels"), default="plain")
+    p.add_argument("--steps", type=int, default=24)
+    args = p.parse_args()
+    check(__debug__ and 1 <= args.steps <= 320, "1..320 updates")
+    checkpoint_source()
+    with (Path("/dev/shm") / f"farstop-cuda-{os.getuid()}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        run(args)
+
+
+if __name__ == "__main__":
+    main()
