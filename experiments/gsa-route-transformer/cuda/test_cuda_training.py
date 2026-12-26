@@ -1,4 +1,4 @@
-"""Small CPU checks in the GSA training environment, no assets or rollouts required."""
+"""Small checks in the GSA training environment. No assets or rollouts required."""
 
 import unittest
 from types import SimpleNamespace
@@ -145,6 +145,30 @@ class BufferTests(unittest.TestCase):
         self.assertTrue(same(a, a))
         self.assertFalse(same(a, [a[0], dict(m=a[1]["m"].double())]))
         self.assertFalse(same(a, [np.array([2, 1]), a[1]]))
+
+
+@unittest.skipUnless(torch.cuda.is_available(), "requires a CUDA runtime")
+class FrozenTests(unittest.TestCase):
+    @torch.no_grad()
+    def test_scripted_repeated_dynamic_lengths(self):
+        from transformers import BertConfig
+        from vlnbert.vilmodel import GraphLXRTXLayer
+        from frozen_layers import layers, parameters
+
+        torch.manual_seed(627)
+        m = GraphLXRTXLayer(BertConfig()).eval().requires_grad_(False).cuda()
+        weights = [parameters(m, freeze_casts(m))]
+        for n, t, v in ((8, 46, 10), (8, 46, 10), (1, 55, 3), (4, 19, 17)):
+            ctx = torch.randn(n, t, 768, device="cuda")
+            img = torch.randn(n, v, 768, device="cuda")
+            tm = torch.zeros(n, 1, 1, t, device="cuda")
+            tm[:, :, :, -2:] = -10000
+            vm = torch.randn(n, 1, v, v, device="cuda")
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                native = m(ctx, tm, img, vm)
+            with torch.jit.optimized_execution(False):
+                result = layers(ctx, tm, img, vm, weights)
+            torch.testing.assert_close(native, result, rtol=0, atol=0)
 
 
 if __name__ == "__main__":
