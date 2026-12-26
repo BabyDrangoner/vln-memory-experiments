@@ -133,6 +133,10 @@ def run(args):
         layout=args.layout,
         mode=args.mode,
         seed=627,
+        deterministic=torch.are_deterministic_algorithms_enabled(),
+        cublas_workspace=os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+        trainable=j.net.__class__.__name__,
+        precision="BF16 encoder autocast, FP32 Router",
         steps=args.steps,
         tf32=torch.backends.cuda.matmul.allow_tf32,
     )
@@ -235,9 +239,18 @@ def main():
     p.add_argument(
         "--save", action="store_true", help="write complete state at the target"
     )
+    p.add_argument(
+        "--deterministic",
+        action="store_true",
+        help="Require deterministic algorithms for both matched trials",
+    )
     p.add_argument("--resume", type=Path)
     p.add_argument("--sha256")
     args = p.parse_args()
+    if args.deterministic:
+        check(not torch.cuda.is_initialized(), "set cuBLAS workspace before CUDA init")
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        torch.use_deterministic_algorithms(True)
     check(
         (args.resume is None) == (args.sha256 is None),
         "supply both resume and its SHA-256",
