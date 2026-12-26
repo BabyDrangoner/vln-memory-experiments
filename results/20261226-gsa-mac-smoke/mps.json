@@ -1,0 +1,129 @@
+{
+  "revision": "7a257e1f1a812278449853570f6a38a20bac2e38",
+  "device": "mps",
+  "identity_sha256": "53131d8c7621ee629d7e036d79ce0ef4df67445be26dd9e3c7de52fd97a01272",
+  "matches": {
+    "identity": true,
+    "step": true,
+    "router": true,
+    "anchor": true,
+    "optimizer": true,
+    "sampler": true,
+    "memory": true,
+    "python": true,
+    "numpy": true,
+    "torch_cpu": true,
+    "actions": true,
+    "mps": true,
+    "metrics": true
+  },
+  "max_router_abs_diff": 0.0,
+  "continuous": {
+    "checkpoint": {
+      "bytes": 33757628,
+      "sha256": "d4c0088dc10990baadae3ef57c2e10ad407bb44e19e6fd861242ac9782b526a2",
+      "step": 4
+    },
+    "seconds": [
+      4.897,
+      4.769,
+      5.369,
+      3.878
+    ]
+  },
+  "restarted": {
+    "checkpoint": {
+      "bytes": 33758204,
+      "sha256": "88664e2cf8bc44eb7252b887664e9725c14cc69bd164c56259f3267c86786128",
+      "step": 4
+    },
+    "seconds": [
+      8.852,
+      11.127,
+      6.688,
+      5.592
+    ]
+  },
+  "metrics": [
+    {
+      "accuracy": 0.08108108108108109,
+      "anchor_accepted": 3,
+      "grad_norm": 92.43704223632812,
+      "hard_far_episodes": 8,
+      "hard_far_high": 0,
+      "hard_far_loss": 0.5230265855789185,
+      "loss": 9.927555084228516,
+      "mem_corrected": 0,
+      "mem_hits": 0,
+      "mem_meters": 64.16459244892744,
+      "mem_policy": 14,
+      "mem_queries": 37,
+      "mem_remote": 0,
+      "mem_writes": 37,
+      "states": 37,
+      "step": 1,
+      "stream": "train_fit",
+      "update_l2": 0.013638891279697418
+    },
+    {
+      "accuracy": 0.09375,
+      "anchor_accepted": 2,
+      "grad_norm": 107.0676040649414,
+      "hard_far_episodes": 8,
+      "hard_far_high": 0,
+      "hard_far_loss": 0.5370180606842041,
+      "loss": 7.506663799285889,
+      "mem_corrected": 0,
+      "mem_hits": 0,
+      "mem_meters": 52.54937746484287,
+      "mem_policy": 9,
+      "mem_queries": 32,
+      "mem_remote": 0,
+      "mem_writes": 32,
+      "states": 32,
+      "step": 2,
+      "stream": "aug_fit",
+      "update_l2": 0.011846961453557014
+    },
+    {
+      "accuracy": 0.05263157894736842,
+      "anchor_accepted": 2,
+      "grad_norm": 93.19304656982422,
+      "hard_far_episodes": 8,
+      "hard_far_high": 1,
+      "hard_far_loss": 0.6361727118492126,
+      "loss": 9.95808219909668,
+      "mem_corrected": 0,
+      "mem_hits": 0,
+      "mem_meters": 68.34403221288267,
+      "mem_policy": 13,
+      "mem_queries": 38,
+      "mem_remote": 0,
+      "mem_writes": 38,
+      "states": 38,
+      "step": 3,
+      "stream": "train_fit",
+      "update_l2": 0.01111763808876276
+    },
+    {
+      "accuracy": 0.14285714285714285,
+      "anchor_accepted": 4,
+      "grad_norm": 71.26528930664062,
+      "hard_far_episodes": 8,
+      "hard_far_high": 1,
+      "hard_far_loss": 0.5725088715553284,
+      "loss": 12.916227340698242,
+      "mem_corrected": 3,
+      "mem_hits": 1,
+      "mem_meters": 82.79455281607981,
+      "mem_policy": 17,
+      "mem_queries": 42,
+      "mem_remote": 1,
+      "mem_writes": 41,
+      "states": 42,
+      "step": 4,
+      "stream": "aug_fit",
+      "update_l2": 0.010739020071923733
+    }
+  ]
+}

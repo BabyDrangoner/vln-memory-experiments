@@ -1,0 +1,6 @@
+reference,candidate,steps,steps_with_different_counts,same_memory,max_loss_delta,max_parameter_delta,speedup
+old-mps,compat-mps,24,0,True,4.9591064453125e-05,0.00012008007615804672,6.325529189317053
+old-mps,compat-cpu,24,0,True,4.1961669921875e-05,0.00010155607014894485,12.894490330777899
+bench-base-mps,bench-packed-mps,24,0,True,1.52587890625e-05,7.932540029287338e-05,1.945283509677906
+bench-base-mps,bench-packed-cpu,24,0,True,1.71661376953125e-05,1.279544085264206e-05,3.3995886367044386
+bench-packed-mps,bench-packed-cpu,100,0,True,3.814697265625e-06,0.0002303868532180786,1.9367355969573803
