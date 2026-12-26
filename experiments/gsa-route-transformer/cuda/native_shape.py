@@ -30,8 +30,22 @@ def freeze_casts(model):
             m.forward = cached_linear(m)
 
 
+class GraphEncoders(torch.nn.Module):
+    """Global and local encoders for a fixed GR-DUET architecture, dynamic extents."""
+
+    def __init__(self, model):
+        super().__init__()
+        self.global_encoder = model.global_encoder
+        self.local_encoder = model.local_encoder
+
+    def forward(self, text, tm, img, step, pos, gm, dist, visited, local, loc_pos, lm):
+        return batch.evaluate.encode_batch(
+            self, text, tm, img, step, pos, gm, dist, visited, local, loc_pos, lm
+        )
+
+
 class Dynamic:
-    def __init__(self, job, policy):
+    def __init__(self, job, policy, trace=False):
         from router_graph import RouterGraph
 
         self.router = RouterGraph(job, False) if policy else None
@@ -39,6 +53,19 @@ class Dynamic:
         self.calls = 0
         self.panels = {}
         self.fallback = 0
+        self.trace = trace
+        self.compiled = None
+
+    def encode(self, *inputs):
+        if not self.trace:
+            return batch.evaluate.encode_batch(self.job.model, *inputs)
+        if self.compiled is None:
+            encoder = GraphEncoders(self.job.model).eval()
+            # This arch always builds masks of the same length as their tokens.
+            # There are no prompts and no data-dependent control flow.
+            with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+                self.compiled = torch.jit.trace(encoder, inputs, check_trace=False)
+        return self.compiled(*inputs)
 
     def __call__(self, states, photos, text, mask, history, slots, t):
         n = len(states)
@@ -67,8 +94,7 @@ class Dynamic:
             glob = b["mapping"].flatten(2) @ history[rows, : t + 1].reshape(n, -1, 768)
             txt = text[rows]
             tm = mask[rows]
-            g, local = batch.evaluate.encode_batch(
-                self.job.model,
+            g, local = self.encode(
                 txt,
                 tm,
                 glob,

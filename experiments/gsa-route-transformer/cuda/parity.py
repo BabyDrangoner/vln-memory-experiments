@@ -31,11 +31,11 @@ def reference(job, panels, slots, times, gold, roles, allowed):
         take = slice(start, last)
         labels = torch.tensor(gold[take], device="cuda")
         logits = job.net(x)["f"].masked_fill(~x["gm"], -torch.inf)
+        pair = ranking(logits, labels, allowed[take])
         with torch.no_grad():
             parent = job.anchor(x)["f"]
         ce, _ = near_ce(logits, parent, x["gm"], labels, roles[take])
         kl, _ = masked_anchor(logits, parent, x["gm"], labels)
-        pair = ranking(logits, labels, allowed[take])
         aux = ce + RECIPE["rank_weight"] * pair + WEIGHT * kl
         nt = sum(i < 4 for i in slots[take])
         losses.append((RECIPE["teacher_weight"] * aux[:nt].sum() + aux[nt:].sum()) / 4)
