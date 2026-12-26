@@ -194,6 +194,11 @@ def run(args):
         metrics_sha=sha(out / "steps.jsonl"),
         identity_sha=sha(out / "identity.json"),
     )
+    if args.layout != "native" and step.__self__.encoder is not None:
+        enc = step.__self__.encoder
+        end.update(
+            online_calls=enc.calls, fallback=enc.fallback, capacities=sorted(enc.panels)
+        )
     write(out / "summary.json", end)
     print("finished", end, flush=True)
 
