@@ -1,6 +1,6 @@
 # GSA-R2R · GR-DUET B16 + Route Transformer
 
-[后续训练和消融](training/README.md) · [三顺序结果](../../results/20261225-gsa-training/README.md) · [历史 627 结果与论文对照](../../results/20261224-gsa-route-transformer/README.md) · [训练配置](../../results/20261224-gsa-route-transformer/config.json) · [源码映射和校验值](sources.json)
+[后续训练和消融](training/README.md) · [三顺序结果](../../results/20261225-gsa-training/README.md) · [历史 627 结果与论文对照](../../results/20261224-gsa-route-transformer/README.md) · [训练配置](../../results/20261224-gsa-route-transformer/config.json) · [源码映射和校验值](sources.json) · [Mac 本机训练](local/README.md)
 
 本页记录最初的冻结编码器实验，在 GSA-R2R 上单独训练动作策略。沿用 Memoir 发布的 GR-DUET 编码器和 CLIP ViT-B/16 特征。冻结 177,927,170 个编码参数，从随机初始化训练 1,864,129 个决策参数。未加载 H14 权重、IR2R 下游权重或 Memoir 世界模型。
 
