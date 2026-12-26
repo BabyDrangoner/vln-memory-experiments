@@ -55,6 +55,7 @@ class Dynamic:
         self.calls = 0
         self.panels = {}
         self.fallback = 0
+        self.bank = None
         self.trace = trace
         self.compiled = None
 
@@ -81,6 +82,8 @@ class Dynamic:
             return self.compiled(*inputs)
 
     def features(self, states, photos, text, mask, history, slots, t, images=None):
+        if self.bank is not None:
+            self.bank.begin(slots, t)
         n = len(states)
         nodes = max(len(s.all) for s in states)
         v = max(len(s.ids) for s in states)
@@ -143,7 +146,7 @@ class Dynamic:
         return x, scores.masked_fill(~x["gm"], -torch.inf)
 
 
-def faithful(job, script=False):
+def faithful(job, script=False, kv=False):
     """Use original FarStopTrial.advance, replacing only the frozen observations.
 
     The parent hands us the already retrieved raw panoramas. Each bench runs
@@ -159,9 +162,10 @@ def faithful(job, script=False):
         if not dynamic.calls:
             cache = freeze_casts(model)
             if script:
-                from frozen_layers import install
+                from frozen_layers import install, LanguageCache
 
-                install(model, cache)
+                dynamic.bank = LanguageCache() if kv else None
+                install(model, cache, dynamic.bank)
         return dynamic.features(
             states, [0] * len(states), ctx, mask, history, slots, t, raw
         )

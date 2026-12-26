@@ -5,7 +5,7 @@ The visual graph and local view encoder share the algorithm, never the weights.
 Use a scripted loop to cut Python dispatch without freezing token lengths.
 """
 
-from typing import List
+from typing import List, Optional
 
 import torch
 from torch import Tensor
@@ -18,10 +18,10 @@ def heads(x: Tensor, w: Tensor, b: Tensor):
 
 
 @torch.jit.script
-def attention(x: Tensor, context: Tensor, mask: Tensor, p: List[Tensor], offset: int):
+def attention(
+    x: Tensor, k: Tensor, v: Tensor, mask: Tensor, p: List[Tensor], offset: int
+):
     q = heads(x.to(torch.bfloat16), p[offset], p[offset + 1])
-    k = heads(context, p[offset + 2], p[offset + 3])
-    v = heads(context, p[offset + 4], p[offset + 5])
     scores = torch.matmul(q, k.transpose(-1, -2)) / 8.0 + mask
     prob = torch.softmax(scores, dim=-1)
     y = (
@@ -35,13 +35,31 @@ def attention(x: Tensor, context: Tensor, mask: Tensor, p: List[Tensor], offset:
 
 
 @torch.jit.script
-def layers(
-    text: Tensor, tm: Tensor, x: Tensor, vm: Tensor, weights: List[List[Tensor]]
-) -> Tensor:
+def projections(text: Tensor, weights: List[List[Tensor]]) -> List[Tensor]:
     ctx = text.to(torch.bfloat16)
+    kv = torch.jit.annotate(List[Tensor], [])
     for p in weights:
-        cross = attention(x, ctx, tm, p, 0)
-        mix = attention(cross, cross.to(torch.bfloat16), vm, p, 10)
+        kv.append(heads(ctx, p[2], p[3]))
+        kv.append(heads(ctx, p[4], p[5]))
+    return kv
+
+
+@torch.jit.script
+def layers(
+    text: Tensor,
+    tm: Tensor,
+    x: Tensor,
+    vm: Tensor,
+    weights: List[List[Tensor]],
+    memory: Optional[List[Tensor]] = None,
+) -> Tensor:
+    kv = projections(text, weights) if memory is None else memory
+    for i, p in enumerate(weights):
+        cross = attention(x, kv[2 * i], kv[2 * i + 1], tm, p, 0)
+        y = cross.to(torch.bfloat16)
+        mix = attention(
+            cross, heads(y, p[12], p[13]), heads(y, p[14], p[15]), vm, p, 10
+        )
         hidden = F.linear(mix.to(torch.bfloat16), p[20], p[21])
         y = hidden * 0.5 * (1.0 + torch.erf(hidden / 1.4142135623730951))
         y = F.linear(y, p[22], p[23])
@@ -76,7 +94,24 @@ def parameters(layer, cache):
     return p
 
 
-def install(model, cache):
+class LanguageCache:
+    """A hit requires the same instruction batch, same slots and same shapes."""
+
+    def __init__(self):
+        self.slots = ()
+        self.t = -1
+        self.keys = {}
+        self.reuses = 0
+
+    def begin(self, slots, t):
+        if t == 0 or tuple(slots) != self.slots or t != self.t + 1:
+            self.keys.clear()
+        else:
+            self.reuses += 1
+        self.slots, self.t = tuple(slots), t
+
+
+def install(model, cache, bank=None):
     from utils.ops import extend_neg_masks
 
     def encode(module):
@@ -98,7 +133,12 @@ def install(model, cache):
                 torch.autocast("cuda", enabled=False),
                 torch.jit.optimized_execution(False),
             ):
-                return layers(txt_embeds, tm, img_embeds, vm, weights)
+                memory = None
+                if bank is not None:
+                    if module not in bank.keys:
+                        bank.keys[module] = projections(txt_embeds, weights)
+                    memory = bank.keys[module]
+                return layers(txt_embeds, tm, img_embeds, vm, weights, memory)
 
         return forward
 

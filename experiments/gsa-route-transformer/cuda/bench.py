@@ -112,10 +112,10 @@ def run(args):
     out = args.output
     impl = farstop_trial
     step = j.advance
-    if args.layout in ("faithful", "faithful-script"):
+    if args.layout in ("faithful", "faithful-script", "faithful-kv"):
         from native_shape import faithful
 
-        step = faithful(j, args.layout == "faithful-script")
+        step = faithful(j, args.layout != "faithful", args.layout == "faithful-kv")
     elif args.layout != "native":
         import fast
 
@@ -217,6 +217,8 @@ def run(args):
         end.update(
             online_calls=enc.calls, fallback=enc.fallback, capacities=sorted(enc.panels)
         )
+        if getattr(enc, "bank", None) is not None:
+            end.update(kv_reuses=enc.bank.reuses)
         for k, route in [
             ("policy", getattr(enc, "router", None)),
             ("training", step.__self__.train_graph),

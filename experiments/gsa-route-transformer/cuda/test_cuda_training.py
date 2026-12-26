@@ -111,6 +111,21 @@ class BufferTests(unittest.TestCase):
         self.assertTrue((dst["d"][:, 3:] == -1).all())
         self.assertFalse(dst["dist"][2:].any())
 
+    def test_cache_expiry(self):
+        from frozen_layers import LanguageCache
+
+        cache = LanguageCache()
+        cache.begin([0, 1, 2], 0)
+        cache.keys[0] = True
+        cache.begin([0, 1, 2], 1)
+        self.assertTrue(cache.keys)
+        cache.begin([0, 2], 2)
+        self.assertFalse(cache.keys)
+        cache.keys[0] = True
+        cache.begin([0, 2], 0)
+        self.assertFalse(cache.keys)
+        self.assertEqual(cache.reuses, 1)
+
     def test_panel_rows(self):
         b = {k: np.zeros(v, dt) for k, (dt, v) in layout(4).items()}
         states = [Mock(), Mock()]
@@ -153,7 +168,7 @@ class FrozenTests(unittest.TestCase):
     def test_scripted_repeated_dynamic_lengths(self):
         from transformers import BertConfig
         from vlnbert.vilmodel import GraphLXRTXLayer
-        from frozen_layers import layers, parameters
+        from frozen_layers import layers, parameters, projections
 
         torch.manual_seed(627)
         m = GraphLXRTXLayer(BertConfig()).eval().requires_grad_(False).cuda()
@@ -168,7 +183,9 @@ class FrozenTests(unittest.TestCase):
                 native = m(ctx, tm, img, vm)
             with torch.jit.optimized_execution(False):
                 result = layers(ctx, tm, img, vm, weights)
+                reuse = layers(ctx, tm, img, vm, weights, projections(ctx, weights))
             torch.testing.assert_close(native, result, rtol=0, atol=0)
+            torch.testing.assert_close(native, reuse, rtol=0, atol=0)
 
 
 if __name__ == "__main__":
