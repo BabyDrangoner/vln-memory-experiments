@@ -1,6 +1,6 @@
 # Mac 本机训练 GSA-R2R
 
-[冒烟记录](../../../results/20261226-gsa-mac-smoke/README.md) · [FarStop 原实验](../training/farstop/README.md) · [M5 上的 CPU 与 MPS 性能分析](../../../results/20261226-gsa-mac-profile/README.md)
+[冒烟记录](../../../results/20261226-gsa-mac-smoke/README.md) · [FarStop 原实验](../training/farstop/README.md) · [M5 上的 CPU 与 MPS 性能分析](../../../results/20261226-gsa-mac-profile/README.md) · [MPS 分档训练与验证](mps/README.md)
 
 用真实的 B/16 全景、GR-DUET 和 Route Transformer 做闭环训练。只从 49 个 `train_fit` 场景采样，不调用开发集、Validation 或 Test。默认只跑两次更新，分别覆盖训练指令和 PREVALENT 增强指令。可以显式选择 CPU 或 Apple GPU 的 MPS 后端。
 
