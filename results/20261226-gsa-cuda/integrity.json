@@ -1,0 +1,210 @@
+{
+  "bad-layout": {
+    "error": "checkpoint identity",
+    "sha": "31b946925f38ad18dd30ff29614ff46dea36945d25afa8eed4059d244173aea5"
+  },
+  "bad-sha": {
+    "error": "checkpoint metadata",
+    "sha": "011f091865e7c23820e3b7ce8242882d75f871f89f2f05ff253b7ef2700865f2"
+  },
+  "fixed_actions": {
+    "decisions": "fd8aa5fddeb3dc8336e3e49a8e6e6d1359b19fe88627c4606b5cdb8705d44572",
+    "files": {
+      "bench.py": "8f3f922121a85a99dd27084083966cee8082836991a34894dea5cec563990b6c",
+      "compare_actions.py": "4e5baf78881da5b2c7c17efcf7f42610b05e11a35339e5f356d9c0b28a676180",
+      "fast.py": "c2709d029a5536d8fc25a6fa61f56477bbdee8c1de31f0a8dbec4c73a4752c7a",
+      "frozen_layers.py": "d2065b3668410a764ef34f436989bf296619c8f7fa73161dc7f4dcce452fa81d",
+      "matrix.py": "ac5b34148d33eb875fbef3472daa53a1ab8e138df8642dafdf732611e6a242f5",
+      "native_shape.py": "110dd4dacf573bd66c17ac88b66ce5a8d144b968ea7b6979227d723da21a1c1d",
+      "panels.py": "d7309cb0eceea1f8720c100945c9baa41ab6cabf536ee95a09c520edccc093bc",
+      "parity.py": "0014256393cf87a1dfd74a6c5beda807f3919b16a27688cc5fcb22e216bf1fe2",
+      "pinned.json": "3aaac868efe9cd5cc2b88cd4e7445147be50aa01c5fc124816c577cbf1627ae9",
+      "profile_tools.py": "9c6bd2780dfc7dacb8b043be26f4f1a9541757ed842e8a7336dd2f5e43ecdc37",
+      "restart.py": "eac8f84ed344b04e005901dc9a3173c043e24c73a267bda17103e2ebe7a6095e",
+      "router_graph.py": "8990287433d5b679a7bfa4d235cfbf8e1c44772bcaa0472d204e3f63503da4bb",
+      "runtime.sh": "7bc90849ce7c26768ad54744ee5f8bd4d95b551f8d01ac34e60cc6e95a64859d",
+      "test_cuda_training.py": "f641638dfe65a28a2aea946a8f4e05a099010c5ff6222477c37a4f9fe66cee5b",
+      "trace.sh": "50179a8dfc605034ab0a11262e40746665218e271de4ac04131ff9346a5a4fe9",
+      "verify.py": "3ddf4805f150b8c5389ba36ab373002650a241e816aaa343f7575f1b4f0c4c10"
+    },
+    "parent": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+    "revision": "5921095b0d9787bc8e0e6a5264848ec39b9df2d6",
+    "scores": [
+      {
+        "ce_total": 4312.628976508524,
+        "correct": 6258,
+        "states": 7700,
+        "stops": 1237
+      },
+      {
+        "ce_total": 4312.628980855938,
+        "correct": 6259,
+        "states": 7700,
+        "stops": 1237
+      }
+    ],
+    "snapshots": [
+      "aae5788cf472fd67d7643e58c1ac39c8208824a0a9f7d38e3c380f4b54032e9e",
+      "11bdf805277dbe30393466b869b25b6ab7a89810ebf9b25cd9b26b0f5fe19f06"
+    ],
+    "steps": 320,
+    "teacher_examples": 1280,
+    "versus_first": [
+      {
+        "max_probability_abs": 1.3709068298339844e-06,
+        "top1_changes": 1,
+        "tv_sum": 0.0006356436913683705
+      }
+    ]
+  },
+  "full_restart_steps": 64,
+  "original_reduction": {
+    "final_step": 42176,
+    "matched": {
+      "action_rng": true,
+      "arm": false,
+      "branch": true,
+      "config": false,
+      "counts": true,
+      "cpu": true,
+      "effect_totals": true,
+      "fork_sampler": true,
+      "gpu": true,
+      "memory": true,
+      "names": true,
+      "numpy": true,
+      "optimizer": true,
+      "parent": true,
+      "random": true,
+      "router": true,
+      "scheduler_step": true,
+      "step": true,
+      "stream": true,
+      "trained_steps": true
+    },
+    "max_parameter_abs": 0.0,
+    "parameters": 1864129,
+    "performance": {
+      "candidate": "strict-faithful",
+      "first_changed_step": "",
+      "max_loss_delta": 0.0,
+      "mean_loss_delta": 0.0,
+      "reference": "strict-native",
+      "same_decisions": 320,
+      "same_memory": 1,
+      "same_metrics": 320,
+      "same_rng": 1,
+      "same_router": 1,
+      "speedup": 1.1258,
+      "steps": 320,
+      "throughput_ratio": 1.1258
+    },
+    "relative_router_l2": 0.0
+  },
+  "resume": {
+    "final_step": 41920,
+    "matched": {
+      "action_rng": true,
+      "arm": true,
+      "branch": true,
+      "config": true,
+      "counts": true,
+      "cpu": true,
+      "effect_totals": true,
+      "fork_sampler": true,
+      "gpu": true,
+      "memory": true,
+      "names": true,
+      "numpy": true,
+      "optimizer": true,
+      "parent": true,
+      "random": true,
+      "router": true,
+      "scheduler_step": true,
+      "step": true,
+      "stream": true,
+      "trained_steps": true
+    },
+    "max_parameter_abs": 0.0,
+    "parameters": 1864129,
+    "relative_router_l2": 0.0
+  },
+  "speed": {
+    "final_step": 42176,
+    "largest_l2": [
+      {
+        "l2": 0.004278432362869728,
+        "max_abs": 0.0008483901619911194,
+        "parameter": "action_block.compare.in_proj_bias",
+        "size": 576
+      },
+      {
+        "l2": 0.001764356123925977,
+        "max_abs": 0.0003742361441254616,
+        "parameter": "action_block.read.in_proj_bias",
+        "size": 576
+      },
+      {
+        "l2": 0.001510263297673283,
+        "max_abs": 0.00042612523975549266,
+        "parameter": "local_block.compare.in_proj_bias",
+        "size": 576
+      },
+      {
+        "l2": 0.0005724886618304682,
+        "max_abs": 0.0001652110368013382,
+        "parameter": "global_block.read.in_proj_bias",
+        "size": 576
+      },
+      {
+        "l2": 0.000532516215487413,
+        "max_abs": 0.00011705048382282257,
+        "parameter": "global_block.compare.in_proj_bias",
+        "size": 576
+      },
+      {
+        "l2": 0.0005145178184919824,
+        "max_abs": 0.00013633491471409798,
+        "parameter": "local_block.read.in_proj_bias",
+        "size": 576
+      },
+      {
+        "l2": 0.00024944161590031473,
+        "max_abs": 6.815791130065918e-05,
+        "parameter": "action_block.ff.2.bias",
+        "size": 192
+      },
+      {
+        "l2": 0.00020322203636169434,
+        "max_abs": 0.00020322203636169434,
+        "parameter": "policy.bias",
+        "size": 1
+      }
+    ],
+    "matched": {
+      "action_rng": true,
+      "arm": false,
+      "branch": true,
+      "config": false,
+      "counts": true,
+      "cpu": true,
+      "effect_totals": false,
+      "fork_sampler": true,
+      "gpu": true,
+      "memory": true,
+      "names": true,
+      "numpy": true,
+      "optimizer": false,
+      "parent": true,
+      "random": true,
+      "router": false,
+      "scheduler_step": true,
+      "step": true,
+      "stream": true,
+      "trained_steps": true
+    },
+    "max_parameter_abs": 0.0008483901619911194,
+    "parameters": 1864129,
+    "relative_router_l2": 5.7077115329951314e-05
+  }
+}

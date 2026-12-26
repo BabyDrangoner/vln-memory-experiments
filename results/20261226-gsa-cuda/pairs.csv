@@ -1,0 +1,4 @@
+reference,candidate,steps,same_decisions,first_changed_step,same_metrics,max_loss_delta,mean_loss_delta,same_memory,same_rng,same_router,speedup,throughput_ratio
+r1-native,r1-script,320,320,,0,8.527189493179321e-06,1.1486018434148093e-06,1,1,0,2.4125,2.4125
+r2-native,r2-script,320,320,,0,8.527189493179321e-06,1.0656425676991433e-06,1,1,0,2.48592,2.48592
+r3-native,r3-script,320,320,,0,8.780509233474731e-06,1.2023983574138696e-06,1,1,0,2.37098,2.37098

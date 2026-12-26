@@ -1,0 +1,200 @@
+{
+  "checkpoint_order": [
+    "r1-native",
+    "a1-policy-script",
+    "r1-script",
+    "base320 pilot"
+  ],
+  "fixed_actions": {
+    "changes": [
+      [],
+      [
+        {
+          "actions": 5,
+          "after": 4,
+          "base": {
+            "logit_after": 4.540821075439453,
+            "logit_before": 4.540821075439453,
+            "p_after": 0.49993741512298584,
+            "p_before": 0.49993741512298584
+          },
+          "before": 3,
+          "candidate": {
+            "logit_after": 4.541024208068848,
+            "logit_before": 4.5410237312316895,
+            "p_after": 0.4999375343322754,
+            "p_before": 0.4999372959136963
+          },
+          "decision": 4,
+          "slot": 3,
+          "stream": "original",
+          "teacher": 4,
+          "update": 221
+        }
+      ],
+      [
+        {
+          "actions": 5,
+          "after": 4,
+          "base": {
+            "logit_after": 4.540821075439453,
+            "logit_before": 4.540821075439453,
+            "p_after": 0.49993741512298584,
+            "p_before": 0.49993741512298584
+          },
+          "before": 3,
+          "candidate": {
+            "logit_after": 4.540958881378174,
+            "logit_before": 4.540958404541016,
+            "p_after": 0.4999375343322754,
+            "p_before": 0.4999372959136963
+          },
+          "decision": 4,
+          "slot": 3,
+          "stream": "original",
+          "teacher": 4,
+          "update": 221
+        }
+      ]
+    ],
+    "decisions": "fd8aa5fddeb3dc8336e3e49a8e6e6d1359b19fe88627c4606b5cdb8705d44572",
+    "files": {
+      "bench.py": "6e1d2986e4f5b00196f00254cad1e70ca559a31110e12b5ae7c8641667722164",
+      "compare_actions.py": "afe48f192d38604f28400cb09ec0dcb9dfc87d16254195da40438e1eb28dac27",
+      "fast.py": "ab64b41f589a9deb6a458dbe25072feb1518235a1fca3054d5d0136e10fe430c",
+      "frozen_layers.py": "d2065b3668410a764ef34f436989bf296619c8f7fa73161dc7f4dcce452fa81d",
+      "matrix.py": "ac5b34148d33eb875fbef3472daa53a1ab8e138df8642dafdf732611e6a242f5",
+      "native_shape.py": "110dd4dacf573bd66c17ac88b66ce5a8d144b968ea7b6979227d723da21a1c1d",
+      "panels.py": "d7309cb0eceea1f8720c100945c9baa41ab6cabf536ee95a09c520edccc093bc",
+      "parity.py": "0014256393cf87a1dfd74a6c5beda807f3919b16a27688cc5fcb22e216bf1fe2",
+      "pinned.json": "3aaac868efe9cd5cc2b88cd4e7445147be50aa01c5fc124816c577cbf1627ae9",
+      "profile_tools.py": "9c6bd2780dfc7dacb8b043be26f4f1a9541757ed842e8a7336dd2f5e43ecdc37",
+      "restart.py": "eac8f84ed344b04e005901dc9a3173c043e24c73a267bda17103e2ebe7a6095e",
+      "router_graph.py": "8990287433d5b679a7bfa4d235cfbf8e1c44772bcaa0472d204e3f63503da4bb",
+      "runtime.sh": "7bc90849ce7c26768ad54744ee5f8bd4d95b551f8d01ac34e60cc6e95a64859d",
+      "test_cuda_training.py": "f641638dfe65a28a2aea946a8f4e05a099010c5ff6222477c37a4f9fe66cee5b",
+      "trace.sh": "50179a8dfc605034ab0a11262e40746665218e271de4ac04131ff9346a5a4fe9",
+      "verify.py": "3ddf4805f150b8c5389ba36ab373002650a241e816aaa343f7575f1b4f0c4c10"
+    },
+    "parent": "4574cc63f99ec4187a5724fe4dcdbff200c2c30f47c5dc435fdeb3214b59b188",
+    "revision": "764efae7c7e953c58605c1453363f865435f157f",
+    "scores": [
+      {
+        "ce_total": 4312.628976508524,
+        "correct": 6258,
+        "states": 7700,
+        "stops": 1237
+      },
+      {
+        "ce_total": 4312.628973642844,
+        "correct": 6258,
+        "states": 7700,
+        "stops": 1237
+      },
+      {
+        "ce_total": 4312.628980855938,
+        "correct": 6259,
+        "states": 7700,
+        "stops": 1237
+      },
+      {
+        "ce_total": 4312.628981771428,
+        "correct": 6259,
+        "states": 7700,
+        "stops": 1237
+      }
+    ],
+    "snapshots": [
+      "aae5788cf472fd67d7643e58c1ac39c8208824a0a9f7d38e3c380f4b54032e9e",
+      "dca965dcca241cf48cb877d0188e9586b85b62f49efe744ef4485293e14ed1ad",
+      "11bdf805277dbe30393466b869b25b6ab7a89810ebf9b25cd9b26b0f5fe19f06",
+      "707b782e01021b23d1f4491353b1c7cf5fcf09f3307a8c8208b82ffbb71e3828"
+    ],
+    "steps": 320,
+    "teacher_examples": 1280,
+    "versus_first": [
+      {
+        "max_probability_abs": 7.748603820800781e-07,
+        "top1_changes": 0,
+        "tv_sum": 0.0004739261724455712
+      },
+      {
+        "max_probability_abs": 1.3709068298339844e-06,
+        "top1_changes": 1,
+        "tv_sum": 0.0006356436913683705
+      },
+      {
+        "max_probability_abs": 8.940696716308594e-07,
+        "top1_changes": 1,
+        "tv_sum": 0.0004632613537067787
+      }
+    ]
+  },
+  "grad_relative": 5.8229466958437115e-05,
+  "logit_error": 2.86102294921875e-06,
+  "pairs": [
+    {
+      "candidate": "a1-policy-script",
+      "first_changed_step": "",
+      "max_loss_delta": 5.7220458984375e-06,
+      "mean_loss_delta": 7.763504981994629e-07,
+      "reference": "a1-script",
+      "same_decisions": 320,
+      "same_memory": 1,
+      "same_metrics": 0,
+      "same_rng": 1,
+      "same_router": 0,
+      "speedup": 0.90294,
+      "steps": 320,
+      "throughput_ratio": 0.90294
+    },
+    {
+      "candidate": "a2-policy-script",
+      "first_changed_step": "",
+      "max_loss_delta": 5.7220458984375e-06,
+      "mean_loss_delta": 8.052214980125427e-07,
+      "reference": "a2-script",
+      "same_decisions": 320,
+      "same_memory": 1,
+      "same_metrics": 0,
+      "same_rng": 1,
+      "same_router": 0,
+      "speedup": 0.905,
+      "steps": 320,
+      "throughput_ratio": 0.905
+    },
+    {
+      "candidate": "a3-policy-script",
+      "first_changed_step": "",
+      "max_loss_delta": 7.62939453125e-06,
+      "mean_loss_delta": 8.409842848777771e-07,
+      "reference": "a3-script",
+      "same_decisions": 320,
+      "same_memory": 1,
+      "same_metrics": 0,
+      "same_rng": 1,
+      "same_router": 0,
+      "speedup": 0.94371,
+      "steps": 320,
+      "throughput_ratio": 0.94371
+    }
+  ],
+  "pilot": {
+    "candidate": "base320",
+    "first_changed_step": "",
+    "max_loss_delta": 3.829598426818848e-06,
+    "mean_loss_delta": 5.333747806979261e-07,
+    "reference": "r1-native",
+    "same_decisions": 320,
+    "same_memory": 1,
+    "same_metrics": 37,
+    "same_rng": 1,
+    "same_router": 0,
+    "speedup": 0.98578,
+    "steps": 320,
+    "throughput_ratio": 0.98578
+  },
+  "revision": "cd0546609be218ae3cbb1f1370865132baf03f80",
+  "states": 3718,
+  "top1": 0
+}

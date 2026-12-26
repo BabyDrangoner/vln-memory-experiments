@@ -1,0 +1,9 @@
+{
+  "anchor_loss.py": "c199c5817c5cab668b589adcf8c280e604f855d56981ef29a45fc64cd3824beb",
+  "arrival_loss.py": "a9722de9b9d460cc1df09afff435482d3051525f7911efc4e5dfcccc1c7592e5",
+  "arrival_state.py": "c7daf53d4ec19b8c965956e659d0622dfeda07d7d4251d29526ae2981895a15d",
+  "halfstop_diagnostics.py": "29c2fb00ff889288e66c1bdad92223c862e8acc711573814274946ba52fbf5df",
+  "halfstop_loss.py": "0885616b85e8005db80c35dc119acbdbc1b68471e22a85de6dd8ef21c60609c7",
+  "preserve_plan.py": "a28061fa5ca423ebe0c24f3570e6998b4ffe912915c24eadca11f7e1b9d761f4",
+  "region_stats.py": "cd4eb7b139226d6ed780dafd6c671d0f7a932d22396a16c68903f104e6694019"
+}
