@@ -1,0 +1,9 @@
+torch==2.13.0
+transformers==4.44.2
+numpy==1.26.4
+networkx==3.6.1
+h5py==3.16.0
+ijson==3.6.0
+einops==0.8.2
+jsonlines==4.0.0
+gym==0.26.2
