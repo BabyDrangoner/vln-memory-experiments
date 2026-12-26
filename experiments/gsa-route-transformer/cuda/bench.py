@@ -132,14 +132,24 @@ def run(args):
         steps=args.steps,
         tf32=torch.backends.cuda.matmul.allow_tf32,
     )
+    import restart
+
+    start_at, prior = 0, 0.0
+    if args.resume is not None:
+        start_at, prior = restart.restore(j, cfg, args.resume, args.sha256)
+        check(start_at < args.steps, "target already reached")
+    cfg.update(start=start_at, resume=args.sha256)
+    tracker = restart.Decisions(j.memory)
     out.mkdir(parents=True, exist_ok=False)
+    if args.save:
+        restart.budget(out)
     write(out / "identity.json", cfg)
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     rows = []
     with (out / "steps.jsonl").open("x", buffering=1) as f:
         start = time.perf_counter()
-        for k in range(1, args.steps + 1):
+        for k in range(start_at + 1, args.steps + 1):
             phases = Phases() if args.mode == "phases" else None
 
             with phases.install(j, impl) if phases else nullcontext():
@@ -161,7 +171,7 @@ def run(args):
                 and j.memory.clock == 1856 + k,
                 "update",
             )
-            row = dict(step=k, ms=ms, metrics=m)
+            row = dict(step=k, ms=ms, metrics=m, decisions=tracker.take(m["states"]))
             if phases:
                 row.update(phases.report(ms))
 
@@ -178,11 +188,11 @@ def run(args):
                 )
     elapsed = time.perf_counter() - start
     st = sum(r["metrics"]["states"] for r in rows)
-    ms = sum(r["ms"] for r in rows) if args.mode != "phases" else elapsed * 1000
+    ms = sum(r["ms"] for r in rows)
     end = dict(
-        steps=args.steps,
+        steps=len(rows),
         wall_s=elapsed,
-        ms_per_update=ms / args.steps,
+        ms_per_update=ms / len(rows),
         ms_per_state=ms / st,
         states=st,
         allocated=torch.cuda.max_memory_allocated(),
@@ -205,6 +215,9 @@ def run(args):
         ]:
             if route is not None:
                 end[k] = dict(calls=route.calls, misses=route.misses)
+    if args.save:
+        marker = restart.save(out, j, cfg, prior + elapsed)
+        end["checkpoint_sha256"] = marker["sha256"]
     write(out / "summary.json", end)
     print("finished", end, flush=True)
 
@@ -215,7 +228,20 @@ def main():
     p.add_argument("--layout", default="native")
     p.add_argument("--mode", choices=("plain", "phases", "kernels"), default="plain")
     p.add_argument("--steps", type=int, default=24)
+    p.add_argument(
+        "--save", action="store_true", help="write complete state at the target"
+    )
+    p.add_argument("--resume", type=Path)
+    p.add_argument("--sha256")
     args = p.parse_args()
+    check(
+        (args.resume is None) == (args.sha256 is None),
+        "supply both resume and its SHA-256",
+    )
+    check(
+        args.mode == "plain" or not (args.save or args.resume),
+        "diagnostic run cannot publish state",
+    )
     check(__debug__ and 1 <= args.steps <= 320, "1..320 updates")
     checkpoint_source()
     with (Path("/dev/shm") / f"farstop-cuda-{os.getuid()}.lock").open("a") as lock:

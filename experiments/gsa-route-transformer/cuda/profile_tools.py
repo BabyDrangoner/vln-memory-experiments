@@ -19,6 +19,8 @@ class Phases:
     def wrap(self, fn, key):
         @wraps(fn)
         def call(*a, **kw):
+            if torch.cuda.is_current_stream_capturing():
+                return fn(*a, **kw)
             if key == "router":
                 x = a[0]
                 self.shapes.append([*x["tm"].shape, x["gm"].size(1), x["lm"].size(1)])
