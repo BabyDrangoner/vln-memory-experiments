@@ -82,10 +82,15 @@ class Rollout:
         self.job = job
         self.layout = layout
         self.encoder = None
-        if layout != "batch":
+        self.cache = layout in ("cache", "dynamic", "cached-graph", "cached-split")
+        if layout in ("dynamic", "transfer"):
+            from native_shape import Dynamic
+
+            self.encoder = Dynamic(job)
+        elif layout not in ("batch", "cache"):
             from panels import Encoder
 
-            self.encoder = Encoder(job, layout)
+            self.encoder = Encoder(job, layout.removeprefix("cached-"))
         for module in job.net.modules():
             if isinstance(module, torch.nn.Dropout):
                 require(not module.p, "stochastic Router")
@@ -126,6 +131,11 @@ class Rollout:
         i = j.step + 1
         j.opt.zero_grad(set_to_none=True)
         transition = j.change_mode(i)
+        if self.cache:
+            from native_shape import freeze_casts
+
+            freeze_casts(j.model)
+            self.cache = False
         if transition:
             require(
                 not j.model.training
