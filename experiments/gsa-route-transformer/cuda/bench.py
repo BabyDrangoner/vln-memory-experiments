@@ -29,6 +29,20 @@ def check(condition, message):
         raise ValueError(message)
 
 
+NATIVE = ("native", "faithful", "faithful-script", "faithful-kv")
+OPTIMIZED = (
+    "batch",
+    "cache",
+    "transfer",
+    "dynamic",
+    "policy",
+    "replay",
+    "script",
+    "kv",
+)
+PADDED = ("packed", "graph", "split", "cached-graph", "cached-split", "throughput")
+
+
 def checkpoint_source():
     path = Path(os.environ["A"])
     check(
@@ -107,6 +121,7 @@ def revision():
 
 def run(args):
     import farstop_trial
+    from fork_plan import RECIPE
 
     j = restore()
     out = args.output
@@ -136,6 +151,22 @@ def run(args):
         deterministic=torch.are_deterministic_algorithms_enabled(),
         cublas_workspace=os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
         trainable=j.net.__class__.__name__,
+        run_config=dict(
+            parent_step=41856,
+            teachers=4,
+            sampled=4,
+            horizon=15,
+            fit_scenes=len(j.fit),
+            dropout=RECIPE["dropout"],
+            gradient_clip=RECIPE["gradient_clip"],
+            teacher_weight=RECIPE["teacher_weight"],
+            rank_weight=RECIPE["rank_weight"],
+            far_weight=0.25,
+            parameters=sum(p.numel() for p in j.net.parameters()),
+            optimizer=type(j.opt).__name__,
+        ),
+        reference_plan=sha(Path(os.environ["A"]) / "plan.json"),
+        reference_source=sha(Path(os.environ["A"]) / "source.sha256"),
         precision="BF16 encoder autocast, FP32 Router",
         steps=args.steps,
         tf32=torch.backends.cuda.matmul.allow_tf32,
@@ -235,7 +266,12 @@ def run(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
-    p.add_argument("--layout", default="native")
+    p.add_argument(
+        "--layout",
+        default="native",
+        choices=NATIVE + OPTIMIZED + PADDED,
+        help="native baseline, script for fast training, faithful-script to keep per-step gradients. Padded encoder layouts may change sampled actions.",
+    )
     p.add_argument("--mode", choices=("plain", "phases", "kernels"), default="plain")
     p.add_argument("--steps", type=int, default=24)
     p.add_argument(
@@ -262,6 +298,8 @@ def main():
         "diagnostic run cannot publish state",
     )
     check(__debug__ and 1 <= args.steps <= 320, "1..320 updates")
+    if args.layout in PADDED:
+        print("Experimental BF16 encoder padding can change trajectories.", flush=True)
     checkpoint_source()
     with (Path("/dev/shm") / f"farstop-cuda-{os.getuid()}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

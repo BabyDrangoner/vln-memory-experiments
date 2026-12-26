@@ -32,22 +32,8 @@ def freeze_casts(model):
     return cache
 
 
-class GraphEncoders(torch.nn.Module):
-    """Global and local encoders for a fixed GR-DUET architecture, dynamic extents."""
-
-    def __init__(self, model):
-        super().__init__()
-        self.global_encoder = model.global_encoder
-        self.local_encoder = model.local_encoder
-
-    def forward(self, text, tm, img, step, pos, gm, dist, visited, local, loc_pos, lm):
-        return batch.evaluate.encode_batch(
-            self, text, tm, img, step, pos, gm, dist, visited, local, loc_pos, lm
-        )
-
-
 class Dynamic:
-    def __init__(self, job, policy, trace=False):
+    def __init__(self, job, policy):
         from router_graph import RouterGraph
 
         self.router = RouterGraph(job, False) if policy else None
@@ -56,30 +42,6 @@ class Dynamic:
         self.panels = {}
         self.fallback = 0
         self.bank = None
-        self.trace = trace
-        self.compiled = None
-
-    def encode(self, *inputs):
-        if not self.trace:
-            return batch.evaluate.encode_batch(self.job.model, *inputs)
-        if self.compiled is None:
-            encoder = GraphEncoders(self.job.model).eval()
-            # This arch always builds masks of the same length as their tokens.
-            # There are no prompts and no data-dependent control flow.
-            if inputs[0].shape[:2] != inputs[1].shape:
-                raise ValueError("prompted graph unsupported")
-            prev = torch._C._jit_set_autocast_mode(False)
-            try:
-                with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
-                    self.compiled = torch.jit.trace(encoder, inputs, check_trace=False)
-            finally:
-                torch._C._jit_set_autocast_mode(prev)
-        # The trace already contains the casts selected by eager autocast.
-        with (
-            torch.autocast("cuda", enabled=False),
-            torch.jit.optimized_execution(False),
-        ):
-            return self.compiled(*inputs)
 
     def features(self, states, photos, text, mask, history, slots, t, images=None):
         if self.bank is not None:
@@ -111,7 +73,8 @@ class Dynamic:
             glob = b["mapping"].flatten(2) @ history[rows, : t + 1].reshape(n, -1, 768)
             txt = text[rows]
             tm = mask[rows]
-            g, local = self.encode(
+            g, local = batch.evaluate.encode_batch(
+                self.job.model,
                 txt,
                 tm,
                 glob,

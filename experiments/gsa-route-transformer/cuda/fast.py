@@ -83,7 +83,7 @@ class Rollout:
         self.layout = layout
         self.encoder = None
         self.train_graph = None
-        if layout in ("policy", "replay", "throughput", "traced", "script", "kv"):
+        if layout in ("policy", "replay", "throughput", "script", "kv"):
             from router_graph import RouterGraph
 
             if layout != "policy":
@@ -95,8 +95,7 @@ class Rollout:
 
             self.encoder = Dynamic(
                 job,
-                self.layout in ("policy", "replay", "traced", "script", "kv"),
-                trace=self.layout == "traced",
+                self.layout in ("policy", "replay", "script", "kv"),
             )
         elif layout not in ("batch", "cache"):
             from panels import Encoder

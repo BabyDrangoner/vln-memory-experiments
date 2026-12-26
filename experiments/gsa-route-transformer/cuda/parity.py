@@ -12,7 +12,16 @@ from pathlib import Path
 
 import torch
 
-from bench import check, checkpoint_source, restore, revision, tensor_sha, write
+from bench import (
+    check,
+    checkpoint_source,
+    restore,
+    revision,
+    tensor_sha,
+    write,
+    OPTIMIZED,
+    PADDED,
+)
 
 
 def reference(job, panels, slots, times, gold, roles, allowed):
@@ -161,7 +170,7 @@ def measure(job, layout, n):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
-    p.add_argument("--layout", required=True)
+    p.add_argument("--layout", required=True, choices=OPTIMIZED + PADDED)
     p.add_argument("--steps", type=int, default=24)
     args = p.parse_args()
     check(
