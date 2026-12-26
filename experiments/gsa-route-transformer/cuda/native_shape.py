@@ -19,15 +19,17 @@ def cached_linear(layer):
             raise RuntimeError("cached BF16 projections require the frozen BF16 path")
         return F.linear(x, weight, bias)
 
-    return apply
+    return apply, (weight, bias)
 
 
 def freeze_casts(model):
     if model.training or any(p.requires_grad for p in model.parameters()):
         raise ValueError("cannot cache trainable parameters")
+    cache = {}
     for m in model.modules():
         if type(m) is torch.nn.Linear:
-            m.forward = cached_linear(m)
+            m.forward, cache[m] = cached_linear(m)
+    return cache
 
 
 class GraphEncoders(torch.nn.Module):
@@ -138,7 +140,7 @@ class Dynamic:
         return x, scores.masked_fill(~x["gm"], -torch.inf)
 
 
-def faithful(job):
+def faithful(job, script=False):
     """Use original FarStopTrial.advance, replacing only the frozen observations.
 
     The parent hands us the already retrieved raw panoramas. Each bench runs
@@ -152,7 +154,11 @@ def faithful(job):
         if model is not job.model or drop != RECIPE["dropout"]:
             raise ValueError("unexpected feature path")
         if not dynamic.calls:
-            freeze_casts(model)
+            cache = freeze_casts(model)
+            if script:
+                from frozen_layers import install
+
+                install(model, cache)
         return dynamic.features(
             states, [0] * len(states), ctx, mask, history, slots, t, raw
         )

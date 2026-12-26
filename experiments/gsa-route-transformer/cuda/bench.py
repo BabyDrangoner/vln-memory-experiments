@@ -112,10 +112,10 @@ def run(args):
     out = args.output
     impl = farstop_trial
     step = j.advance
-    if args.layout == "faithful":
+    if args.layout in ("faithful", "faithful-script"):
         from native_shape import faithful
 
-        step = faithful(j)
+        step = faithful(j, args.layout == "faithful-script")
     elif args.layout != "native":
         import fast
 

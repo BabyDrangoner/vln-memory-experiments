@@ -83,7 +83,7 @@ class Rollout:
         self.layout = layout
         self.encoder = None
         self.train_graph = None
-        if layout in ("policy", "replay", "throughput", "traced"):
+        if layout in ("policy", "replay", "throughput", "traced", "script"):
             from router_graph import RouterGraph
 
             if layout != "policy":
@@ -95,7 +95,7 @@ class Rollout:
 
             self.encoder = Dynamic(
                 job,
-                self.layout in ("policy", "replay", "traced"),
+                self.layout in ("policy", "replay", "traced", "script"),
                 trace=self.layout == "traced",
             )
         elif layout not in ("batch", "cache"):
@@ -149,7 +149,11 @@ class Rollout:
         if self.cache:
             from native_shape import freeze_casts
 
-            freeze_casts(j.model)
+            cache = freeze_casts(j.model)
+            if self.layout == "script":
+                from frozen_layers import install
+
+                install(j.model, cache)
             self.cache = False
         if transition:
             require(
